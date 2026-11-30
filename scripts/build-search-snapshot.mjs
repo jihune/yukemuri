@@ -47,11 +47,21 @@ const code=sql=>{
  let out='',i=0;
  const quoted=(q,from)=>{for(let j=from;;){const k=sql.indexOf(q,j);if(k<0)return sql.length;if(sql[k+1]===q){j=k+2;continue}return k+1}};
  const until=(close,from)=>{const end=sql.indexOf(close,from);return end<0?sql.length:end+close.length};
+ // A Tcl style variable, $name or $name(text): SQLite reads the text up to the first space or ) as part of the
+ // name, so a -- or /* or quote inside the brackets starts nothing. A bracket left open is not a variable
+ // (SQLite refuses the statement), so it is read on as code.
+ const variable=from=>{
+  let j=from+1;while(/[\w$]/.test(sql[j]??'')||sql[j]===':'&&sql[j+1]===':')j+=sql[j]===':'?2:1;
+  if(sql[j]!=='(')return j;
+  let k=j+1;while(k<sql.length&&!/[\s)]/.test(sql[k]))k++;
+  return sql[k]===')'?k+1:j;
+ };
  while(i<sql.length){
   const c=sql[i],next=sql[i+1];
   if(c==="'"){i=quoted("'",i+1);out+="''"}
   else if(c==='"'||c==='`'){i=quoted(c,i+1);out+='""'}
   else if(c==='['){i=until(']',i+1);out+='""'}
+  else if(c==='$'&&/[\w$]/.test(next??'')){i=variable(i);out+='?'}
   else if(c==='-'&&next==='-'){i=until('\n',i+2);out+=' '}
   else if(c==='/'&&next==='*'){i=until('*/',i+2);out+=' '}
   else{out+=c;i++}
@@ -126,8 +136,9 @@ export function compileLib(temp,entry='lib/search-snapshot-build.ts',more=[]){
 // site serves is still this commit's. Taken from the build, not a list kept by
 // hand: what tsc compiles for the builder (lib/ and the JSON it imports), the
 // scripts this one imports, the files snapshot-geo.mjs reads and the geocoder
-// folder, the migrations (a deploy that applies one builds afresh) and the
-// lockfile. check-search-snapshot-worker.mjs fails when a build reads a
+// folder, the migrations (a deploy that applies one builds afresh), the
+// lockfile and cloudflare-deploy.json (its databaseId is the D1 the build
+// reads). check-search-snapshot-worker.mjs fails when a build reads a
 // repository file outside them.
 export function snapshotInputs(){
  const r=spawnSync(process.execPath,[join(ROOT,'node_modules/typescript/bin/tsc'),join(ROOT,'lib/search-snapshot-build.ts'),'--listFilesOnly',...TSC],{encoding:'utf8'});
@@ -136,7 +147,7 @@ export function snapshotInputs(){
  const scripts=[fileURLToPath(import.meta.url)];
  for(const script of scripts)for(const m of readFileSync(script,'utf8').matchAll(/\bfrom\s*['"](\.{1,2}\/[^'"]+)['"]|\bimport\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g)){const p=resolve(dirname(script),m[1]??m[2]);if(!scripts.includes(p))scripts.push(p)}
  const folder=dir=>readdirSync(dir,{recursive:true}).map(f=>join(dir,f)).filter(f=>!f.includes('__pycache__')&&statSync(f).isFile());
- for(const f of [...scripts,WIKIDATA_FILE,OVERTURE_FILE,...folder(GEOCODER_DIR),...folder(join(ROOT,'drizzle')),join(ROOT,'pnpm-lock.yaml')])files.add(f);
+ for(const f of [...scripts,WIKIDATA_FILE,OVERTURE_FILE,...folder(GEOCODER_DIR),...folder(join(ROOT,'drizzle')),join(ROOT,'pnpm-lock.yaml'),join(ROOT,'cloudflare-deploy.json')])files.add(f);
  const list=[...files].map(f=>relative(ROOT,f)).sort(),hash=createHash('sha256');
  for(const f of list)hash.update(f+'\t'+createHash('sha256').update(readFileSync(join(ROOT,f))).digest('hex')+'\n');
  return{hash:hash.digest('hex'),files:list};

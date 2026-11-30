@@ -301,6 +301,10 @@ try{
  assert.doesNotThrow(()=>guard.prepare("SELECT 'DELETE FROM hotels' AS a -- UPDATE\n"));
  for(const sql of ["SELECT 'it''s DELETE' AS a",'SELECT "UPDATE", [INSERT], `DROP` FROM hotels','SELECT 1 /* DELETE */ FROM hotels -- UPDATE','SELECT "a""DELETE" FROM hotels'])assert.doesNotThrow(()=>guard.prepare(sql),sql);
  await assert.rejects(guard.prepare('SELECT 1').run(),/read-only/);
+ // V01-8: SQLite reads $name(text) as one variable, so a -- or /* or quote inside the brackets starts nothing
+ // there and the words after them still run. They are checked; a variable that hides nothing still passes.
+ for(const sql of ['WITH x AS (SELECT $a(--)) DELETE FROM hotels','WITH x AS (SELECT $a(/*)) DELETE FROM hotels',"WITH x AS (SELECT $a(')) DELETE FROM hotels WHERE name='"])assert.throws(()=>guard.prepare(sql),/read-only/,sql);
+ for(const sql of ['SELECT $a(--) AS v FROM hotels','SELECT $a(x) AS v',"SELECT $b AS v WHERE '$a(--)' <> ''"])assert.doesNotThrow(()=>guard.prepare(sql),sql);
 
  // The Cloudflare API source: same files from the same rows, string parameters,
  // one retry after 429 that waits as long as Retry-After asks, and failures
@@ -385,6 +389,7 @@ try{
   const unread=[...readdirSync('drizzle',{recursive:true}).map(f=>join('drizzle',String(f))).filter(f=>statSync(f).isFile()),'pnpm-lock.yaml'].sort();
   const missing=list=>unread.filter(f=>!list.includes(f));
   assert.deepEqual(missing(inputs.files),[],'snapshotInputs() lists every migration and the lockfile');
+  assert(inputs.files.includes('cloudflare-deploy.json'),'snapshotInputs() lists the file that names the D1 the build reads (V01-9)');
   assert.deepEqual(missing(inputs.files.filter(f=>!f.startsWith('drizzle/')&&f!=='pnpm-lock.yaml')),unread);
   // The check can fail: with the Wikidata file left out of the list, that read is reported.
   assert.deepEqual(outside(inputs.files.filter(f=>f!=='data/wikidata-trip-hotels.json')),['data/wikidata-trip-hotels.json']);
