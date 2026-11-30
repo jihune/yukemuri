@@ -301,10 +301,11 @@ try{
  assert.doesNotThrow(()=>guard.prepare("SELECT 'DELETE FROM hotels' AS a -- UPDATE\n"));
  for(const sql of ["SELECT 'it''s DELETE' AS a",'SELECT "UPDATE", [INSERT], `DROP` FROM hotels','SELECT 1 /* DELETE */ FROM hotels -- UPDATE','SELECT "a""DELETE" FROM hotels'])assert.doesNotThrow(()=>guard.prepare(sql),sql);
  await assert.rejects(guard.prepare('SELECT 1').run(),/read-only/);
- // V01-8: SQLite reads $name(text) as one variable, so a -- or /* or quote inside the brackets starts nothing
- // there and the words after them still run. They are checked; a variable that hides nothing still passes.
- for(const sql of ['WITH x AS (SELECT $a(--)) DELETE FROM hotels','WITH x AS (SELECT $a(/*)) DELETE FROM hotels',"WITH x AS (SELECT $a(')) DELETE FROM hotels WHERE name='"])assert.throws(()=>guard.prepare(sql),/read-only/,sql);
- for(const sql of ['SELECT $a(--) AS v FROM hotels','SELECT $a(x) AS v',"SELECT $b AS v WHERE '$a(--)' <> ''"])assert.doesNotThrow(()=>guard.prepare(sql),sql);
+ // V01-8: the builder binds with ? only. A SQLite variable ($ @ : #, whose (...) tail may hold -- /* or a quote, in a name
+ // of any letters) is refused, and so is a $ inside a name, which SQLite reads as part of the name (#341 reviews). The same
+ // text inside a string or a comment passes.
+ for(const sql of ['WITH x AS (SELECT $a(--)) DELETE FROM hotels','WITH x AS (SELECT $a(/*)) DELETE FROM hotels',"WITH x AS (SELECT $a(')) DELETE FROM hotels WHERE name='",'WITH x AS (SELECT @a(--)) DELETE FROM hotels','WITH x AS (SELECT :a(--)) DELETE FROM hotels','WITH x AS (SELECT #a(--)) DELETE FROM hotels','WITH x AS (SELECT $한(--)) DELETE FROM hotels','WITH x AS (SELECT $é(--)) DELETE FROM hotels',"WITH x$a(')x') AS (SELECT 1) DELETE FROM hotels",'SELECT $a(x) AS v'])assert.throws(()=>guard.prepare(sql),/read-only/,sql);
+ for(const sql of ["SELECT 1 AS v WHERE '$a(--)' <> ''","SELECT 1 AS v -- $a(x) @b :c #d\n","SELECT 1 /* $a */ AS v"])assert.doesNotThrow(()=>guard.prepare(sql),sql);
 
  // The Cloudflare API source: same files from the same rows, string parameters,
  // one retry after 429 that waits as long as Retry-After asks, and failures

@@ -47,21 +47,11 @@ const code=sql=>{
  let out='',i=0;
  const quoted=(q,from)=>{for(let j=from;;){const k=sql.indexOf(q,j);if(k<0)return sql.length;if(sql[k+1]===q){j=k+2;continue}return k+1}};
  const until=(close,from)=>{const end=sql.indexOf(close,from);return end<0?sql.length:end+close.length};
- // A Tcl style variable, $name or $name(text): SQLite reads the text up to the first space or ) as part of the
- // name, so a -- or /* or quote inside the brackets starts nothing. A bracket left open is not a variable
- // (SQLite refuses the statement), so it is read on as code.
- const variable=from=>{
-  let j=from+1;while(/[\w$]/.test(sql[j]??'')||sql[j]===':'&&sql[j+1]===':')j+=sql[j]===':'?2:1;
-  if(sql[j]!=='(')return j;
-  let k=j+1;while(k<sql.length&&!/[\s)]/.test(sql[k]))k++;
-  return sql[k]===')'?k+1:j;
- };
  while(i<sql.length){
   const c=sql[i],next=sql[i+1];
   if(c==="'"){i=quoted("'",i+1);out+="''"}
   else if(c==='"'||c==='`'){i=quoted(c,i+1);out+='""'}
   else if(c==='['){i=until(']',i+1);out+='""'}
-  else if(c==='$'&&/[\w$]/.test(next??'')){i=variable(i);out+='?'}
   else if(c==='-'&&next==='-'){i=until('\n',i+2);out+=' '}
   else if(c==='/'&&next==='*'){i=until('*/',i+2);out+=' '}
   else{out+=c;i++}
@@ -70,10 +60,12 @@ const code=sql=>{
 };
 
 // A D1 binding that only reads: every statement is checked before it runs.
+// The builder binds with ? only, so a $ @ # or : left outside strings and comments (a SQLite variable,
+// whose Tcl style (...) tail may hold -- /* or a quote, in a name of any letters) is refused (V01-8).
 // rowsRead adds up meta.rows_read where the source reports it (D1, Miniflare).
 export function readOnly(db){
  const stats={rowsRead:0,queries:0};
- const check=sql=>{const bare=code(sql);if(!READ_ONLY.test(bare)||WRITES.test(bare)||/;\s*\S/.test(bare.trim().replace(/;$/,'')))throw new Error('Snapshot sources are read-only: '+sql.slice(0,60))};
+ const check=sql=>{const bare=code(sql);if(!READ_ONLY.test(bare)||WRITES.test(bare)||/[$@#:]/.test(bare)||/;\s*\S/.test(bare.trim().replace(/;$/,'')))throw new Error('Snapshot sources are read-only: '+sql.slice(0,60))};
  const count=r=>{stats.queries++;stats.rowsRead+=Number(r?.meta?.rows_read??0);if(process.env.SNAPSHOT_TRACE)console.error('rows',r?.meta?.rows_read,r?.__sql);return r};
  const wrap=(stmt,sql)=>({bind:(...a)=>wrap(stmt.bind(...a),sql),all:async()=>count(Object.assign(await stmt.all(),{__sql:sql.replace(/\s+/g,' ').slice(0,90)})),first:async c=>{const r=count(await stmt.all()),row=r.results[0]??null;return c===undefined?row:row?row[c]??null:null},run:async()=>{throw new Error('Snapshot sources are read-only')},raw:async()=>{throw new Error('raw() is not used')},__inner:stmt});
  return{stats,db:{prepare:sql=>{check(sql);return wrap(db.prepare(sql),sql)},batch:async list=>{const out=[];for(const s of list)out.push(await s.all());return out},exec:async()=>{throw new Error('Snapshot sources are read-only')}}};

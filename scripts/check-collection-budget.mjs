@@ -34,6 +34,10 @@ for(let read=0;read<=4_250_000;read++){
  const {pages}=pagesFor({rowsRead:read,rowsWritten:0});
  assert.ok(pages===0||read+pages*READS_A_PAGE+BUDGET.snapshotReads+BUDGET.runReads<=4_250_000,'reads '+read);
 }
+// The repeated check above takes its fixed term from BUDGET, so it only judges readsPerPage. What BUDGET sets aside
+// for the snapshot and the run must still cover the costliest snapshot build of 11-16..11-22 (157,293 rows,
+// docs/C07R-20261123.md) and the run's own 9 + 14 + 4 + 10 reads (C07 plan 2).
+assert.ok(BUDGET.snapshotReads>=157_293&&BUDGET.runReads>=9+14+4+10,'the budget sets aside the costliest snapshot build and the run itself');
 // Reads decide: 4,250,000 - 3,800,000 - 168,000 - 100 = 281,900 rows -> 46 pages.
 assert.equal(pagesFor({rowsRead:3_800_000,rowsWritten:0}).pages,46);
 // 2026-10-13 05:36Z (87,579 written): over 85% of the writes, so the run skips.

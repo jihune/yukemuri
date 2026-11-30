@@ -112,7 +112,8 @@ jobs:
       after_collection: true
       collected_on: ${{ needs.collect.outputs.collected_on }}
     secrets: inherit
-  # C06: GitHub drops most of the runner's hourly dispatches, so a run that
+  # C06: GitHub drops most of the hourly dispatches (the runner's at first,
+  # collect-spare.yml's since O02), so a run that
   # collected and deployed starts the wait for the next one (collect-chain.yml,
   # outside this run's lock). Only this job may dispatch; a failed dispatch
   # ends the chain without failing the collection, and the next spare dispatch
