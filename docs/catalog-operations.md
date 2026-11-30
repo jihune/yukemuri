@@ -27,7 +27,7 @@
 python scripts/catalog-checkpoint.py export --out /absolute/private/checkpoint.jsonl.gz
 ```
 
-터미널의 숨긴 입력 안내가 나온 뒤 현재 Site 접근 정보 JSON을 표준입력으로 전달한다. 비밀은 명령 인자·파일·자동 작업 설명에 넣지 않는다. 내보낸 파일은 0600으로 생성하고 기존 파일 덮어쓰기를 거절한다. 다른 호스트로 리디렉션되면 비밀을 전달하지 않고 중단한다.
+터미널의 숨긴 입력 안내가 나온 뒤 접근 정보 JSON(`{"url": "<publicOrigin 값>", "token": "<크롤 키 값>"}`의 꼴, 꺾쇠 자리에 실제 값을 문자열로 넣는다)을 한 줄로 표준입력에 전달한다(`url`은 `cloudflare-deploy.json`의 `publicOrigin`과 같은 Worker 주소여야 하고, 토큰은 Worker가 받는 크롤 키다). 비밀은 명령 인자·파일·자동 작업 설명에 넣지 않는다. 내보낸 파일은 0600으로 생성하고 기존 파일 덮어쓰기를 거절한다. 다른 호스트로 리디렉션되면 비밀을 전달하지 않고 중단한다.
 
 ```bash
 python scripts/catalog-checkpoint.py restore --archive /absolute/private/checkpoint.jsonl.gz --out /absolute/private/recovery.sqlite

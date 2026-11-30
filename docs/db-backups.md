@@ -1,6 +1,6 @@
 # 운영 DB와 자동 백업
 
-2026-10-09. 운영 DB는 기존 Sites D1이다. 실행기는 `jihune/yukemuri-script-runner`의 `maintenance/catalog-backup/`에 있다. 읽기 전용 백업 실행기와 v49/0012 복원 스키마를 별도로 관리한다. `site/` 과거 사본이나 전체 앱의 개발 기준이 아니다.
+2026-10-09 기록. 이 문서를 쓸 때 운영 DB는 기존 Sites D1이었고, 2026-10-13 H01 전환 뒤에는 Cloudflare D1 `yukemuri`다(`cloudflare-deploy.json`). 실행기는 `jihune/yukemuri-script-runner`의 `maintenance/catalog-backup/`에 있다. 읽기 전용 백업 실행기와 v49/0012 복원 스키마를 별도로 관리한다. `site/` 과거 사본이나 전체 앱의 개발 기준이 아니다.
 
 - 매일 00:13 UTC / 09:13 KST에 기존 `YUKEMURI_ACCESS_JSON` Secret으로 `/api/catalog-export`를 읽는다. UTC 하루가 시작될 때 돌아 전날 마지막 상태를 담고, 그 읽기가 그날 수집 예산에 먼저 잡힌다(실행기 #19, 2026-11-03 병합, 그 전에는 19:23 UTC). 실행기의 예약 Worker `yukemuri-scheduler`가 제시각에 부르고, 6시간쯤 늦게 오는 GitHub 예약(11-04–11-09 실측 5시간 44분–6시간 31분)은 예비로 남아 이미 백업한 날을 건너뛴다(O04). 새 LLM 작업이나 유료 API를 쓰지 않는다.
 - `db/schema.ts`의 표 16개 가운데 13개(`lib/catalog-export.ts` `EXPORT_TABLES`)를 내보낸 뒤 새 임시 SQLite에 복원하여 스키마·해시·행 수·무결성을 확인한다. 운영 DB에 쓰지 않는다. 검사가 성공한 파일만 private Actions artifact에 보관한다.
