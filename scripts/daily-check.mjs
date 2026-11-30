@@ -145,10 +145,10 @@ export async function gentleRuns({fetch=globalThis.fetch,token,api='https://api.
    const stored=parseLog(await gh(ctx,`/repos/${repo}/actions/jobs/${snapshot.id}/logs`,true));
    log.pending=stored.pending;log.completed=stored.completed;
   }
-  // The job's time runs from its first step to its last: on 2026-11-01 GitHub gave the job times of
+  // The job's time runs from its first step to its last that has an end: on 2026-11-01 GitHub gave the job times of
   // 08:00-09:00Z an hour late (a 78-minute job whose steps took 18), while its step times were right.
   out.push({id:r.id,createdAt:r.created_at,status:r.status,conclusion:r.conclusion,
-   jobSeconds:seconds(job?.steps?.[0]?.started_at,job?.steps?.at(-1)?.completed_at),stepSeconds:seconds(step?.started_at,step?.completed_at),...log});
+   jobSeconds:seconds(job?.steps?.find(s=>s.started_at)?.started_at,job?.steps?.findLast(s=>s.completed_at)?.completed_at),stepSeconds:seconds(step?.started_at,step?.completed_at),...log});
  }
  return out;
 }

@@ -56,7 +56,7 @@ async function main(){
  const result=freshness(await get(`${WORKFLOW}/runs?status=success&per_page=100`),Date.now());
  console.log(JSON.stringify(result));
  if(result.state==='none')console.log('No successful gentle collection yet; passing until the first one.');
- if(!result.ok)console.log(`::error::Last successful collection is ${result.ageHours} hours old (limit ${LIMIT_HOURS}). Check the runner schedule (YUKEMURI_ENABLED) and recent collect.yml runs.`);
+ if(!result.ok)console.log(`::error::Last successful collection is ${result.ageHours} hours old (limit ${LIMIT_HOURS}). Check that the Yukemuri collection spare workflow (collect-spare.yml) is on (GitHub turns a public schedule off after 60 days without repository activity), the runner (YUKEMURI_ENABLED) and recent collect.yml runs.`);
  const check=checkFreshness(await get(`${CHECK_WORKFLOW}/runs?per_page=100`),Date.now());
  console.log(JSON.stringify({dailyCheck:check}));
  if(check.state==='none')console.log('No daily check run yet; passing until the first one.');
