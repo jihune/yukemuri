@@ -1,0 +1,424 @@
+{
+ "measuredAt": "2026-11-30T12:58:04.785Z",
+ "snapshot": "3aab1028784c203c",
+ "mergedTargetsTotal": 47,
+ "mergedTargetsNotInCore": 0,
+ "mergedJalan": {
+  "ids": 47,
+  "rows": 47,
+  "missing": 0,
+  "withYears": 41,
+  "yearsFromTrip": 41
+ },
+ "curated": {
+  "ids": 20,
+  "rows": 20,
+  "missing": 0,
+  "withYears": 7,
+  "yearsFromTrip": 7
+ },
+ "rows": [
+  {
+   "group": "mergedJalan",
+   "id": "jalan-300340",
+   "years": true,
+   "yearsSourceId": "trip-2510894"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-300680",
+   "years": true,
+   "yearsSourceId": "trip-68564677"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-302008",
+   "years": true,
+   "yearsSourceId": "trip-1465318"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-302112",
+   "years": true,
+   "yearsSourceId": "trip-9549832"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-306978",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-311988",
+   "years": true,
+   "yearsSourceId": "trip-1679082"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-312928",
+   "years": true,
+   "yearsSourceId": "trip-703896"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-322566",
+   "years": true,
+   "yearsSourceId": "trip-21161311"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-322730",
+   "years": true,
+   "yearsSourceId": "trip-2804070"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-323565",
+   "years": true,
+   "yearsSourceId": "trip-21145043"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-324363",
+   "years": true,
+   "yearsSourceId": "trip-45987505"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-326989",
+   "years": true,
+   "yearsSourceId": "trip-21145046"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-329525",
+   "years": true,
+   "yearsSourceId": "trip-46781686"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-332057",
+   "years": true,
+   "yearsSourceId": "trip-703931"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-333756",
+   "years": true,
+   "yearsSourceId": "trip-704525"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-334419",
+   "years": true,
+   "yearsSourceId": "trip-21826626"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-334551",
+   "years": true,
+   "yearsSourceId": "trip-94081236"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-337962",
+   "years": true,
+   "yearsSourceId": "trip-704928"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-339141",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-346170",
+   "years": true,
+   "yearsSourceId": "trip-39030609"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-358240",
+   "years": true,
+   "yearsSourceId": "trip-85583291"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-358247",
+   "years": true,
+   "yearsSourceId": "trip-35588669"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-358719",
+   "years": true,
+   "yearsSourceId": "trip-124724922"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-359879",
+   "years": true,
+   "yearsSourceId": "trip-22421912"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-360776",
+   "years": true,
+   "yearsSourceId": "trip-2509133"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-361490",
+   "years": true,
+   "yearsSourceId": "trip-111414778"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-364246",
+   "years": true,
+   "yearsSourceId": "trip-57685883"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-366093",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-369656",
+   "years": true,
+   "yearsSourceId": "trip-56976008"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-370328",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-371812",
+   "years": true,
+   "yearsSourceId": "trip-23193175"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-372728",
+   "years": true,
+   "yearsSourceId": "trip-11152564"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-374410",
+   "years": true,
+   "yearsSourceId": "trip-2199456"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-374496",
+   "years": true,
+   "yearsSourceId": "trip-12591944"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-375498",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-382463",
+   "years": true,
+   "yearsSourceId": "trip-121760956"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-383707",
+   "years": true,
+   "yearsSourceId": "trip-55210543"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-384494",
+   "years": true,
+   "yearsSourceId": "trip-46153791"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-384635",
+   "years": true,
+   "yearsSourceId": "trip-21121698"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-385536",
+   "years": true,
+   "yearsSourceId": "trip-46761832"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-386927",
+   "years": true,
+   "yearsSourceId": "trip-24386350"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-388125",
+   "years": true,
+   "yearsSourceId": "trip-10718324"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-389445",
+   "years": true,
+   "yearsSourceId": "trip-21864572"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-389840",
+   "years": true,
+   "yearsSourceId": "trip-688228"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-390973",
+   "years": true,
+   "yearsSourceId": "trip-6649943"
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-395012",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "mergedJalan",
+   "id": "jalan-395344",
+   "years": true,
+   "yearsSourceId": "trip-115179210"
+  },
+  {
+   "group": "curated",
+   "id": "akan-tsuruga",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "bourou-hakodate",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "bourou-noboribetsu",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "chalet-ivy-jozankei",
+   "years": true,
+   "yearsSourceId": "trip-41629389"
+  },
+  {
+   "group": "curated",
+   "id": "daiichi-takimotokan",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "furukawa",
+   "years": true,
+   "yearsSourceId": "trip-1647178"
+  },
+  {
+   "group": "curated",
+   "id": "ginrinsou",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "hanamomiji",
+   "years": true,
+   "yearsSourceId": "trip-704133"
+  },
+  {
+   "group": "curated",
+   "id": "hinanoza",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "konosumika",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "moku-no-sho",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "noboribetsu-grand",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "nonokaze",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "shiosaitei",
+   "years": true,
+   "yearsSourceId": "trip-1488016"
+  },
+  {
+   "group": "curated",
+   "id": "sounkaku",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "suizantei",
+   "years": true,
+   "yearsSourceId": "trip-705279"
+  },
+  {
+   "group": "curated",
+   "id": "takinoya",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "toya-manseikaku",
+   "years": false,
+   "yearsSourceId": null
+  },
+  {
+   "group": "curated",
+   "id": "wakamatsu",
+   "years": true,
+   "yearsSourceId": "trip-1485145"
+  },
+  {
+   "group": "curated",
+   "id": "yuen-sapporo",
+   "years": true,
+   "yearsSourceId": "trip-57831126"
+  }
+ ]
+}
