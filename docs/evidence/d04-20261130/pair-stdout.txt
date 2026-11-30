@@ -1,0 +1,43 @@
+{
+ "summary": {
+  "sampled": 100,
+  "missing": 0,
+  "detail": 99,
+  "parsedByD04": 99,
+  "withYears": 81,
+  "opened": 77,
+  "renovated": 22,
+  "yearsBeforeRelease": 0,
+  "yearsFromOtherSource": 0
+ },
+ "snapshot": {
+  "id": "3aab1028784c203c",
+  "generatedAt": "2026-11-30T05:01:18.726Z",
+  "tripRecords": 2485,
+  "fill": {
+   "filled": 1942,
+   "none": 0,
+   "empty": 543
+  },
+  "detail": {
+   "filled": 2485,
+   "none": 0,
+   "empty": 0
+  },
+  "pages": {
+   "detail": {
+    "done": 2555,
+    "pending": 0,
+    "retry": 0,
+    "failed": 1
+   },
+   "list": {
+    "done": 100,
+    "pending": 0,
+    "retry": 0,
+    "failed": 1
+   },
+   "detailChecked24h": 111
+  }
+ }
+}
