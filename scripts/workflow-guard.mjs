@@ -8,14 +8,20 @@ import assert from 'node:assert/strict';
 export const MAIN_ONLY="github.ref == 'refs/heads/main'";
 const PREFIX='V01-5 main-only guard';
 
+// A job key line, with the comment YAML allows after it (`  later: # x`).
+const KEY_END=String.raw`:[ \t]*(?:#.*)?\n`;
 // [start,end) of one job in the file text: from its key under jobs: to the next job.
 function jobRange(text,job){
  const jobs=text.indexOf('\njobs:\n');
- const start=jobs<0?-1:text.indexOf(`\n  ${job}:\n`,jobs);
- if(start<0)return null;
- const next=text.slice(start+1).search(/\n  [\w-]+:\n/);
+ const found=jobs<0?-1:text.slice(jobs).search(new RegExp(String.raw`\n  ${job}`+KEY_END));
+ if(found<0)return null;
+ const start=jobs+found;
+ const next=text.slice(start+1).search(new RegExp(String.raw`\n  [\w-]+`+KEY_END));
  return [start+1,next<0?text.length:start+1+next+1];
 }
+// One piece of a condition read as plain: a context path, alone or compared with a quoted text. Brackets,
+// negation and anything else may hide the main-only guard inside something that is not required.
+const PLAIN=/^[\w.]+(?: (?:==|!=) '[^']*')?$/;
 // What is wrong with the job-level if: of each job; an empty list when every job runs on main only.
 export function mainOnlyProblems(text,jobs){
  const out=[];
@@ -24,7 +30,7 @@ export function mainOnlyProblems(text,jobs){
   if(!range){out.push(`${job}: no such job`);continue}
   const condition=text.slice(...range).match(/^    if: (.+)$/m)?.[1];
   if(condition===undefined)out.push(`${job}: no job-level if`);
-  else if(condition.includes('||')||!condition.split(' && ').includes(MAIN_ONLY))out.push(`${job}: the if is not ${MAIN_ONLY} AND the other conditions (${condition})`);
+  else if(condition.includes('||')||!condition.split(' && ').includes(MAIN_ONLY)||!condition.split(' && ').every(piece=>PLAIN.test(piece)))out.push(`${job}: the if is not ${MAIN_ONLY} AND plain other conditions (${condition})`);
  }
  return out;
 }
@@ -40,11 +46,16 @@ export function assertMainOnly(file,text,jobs){
   for(const [label,changed] of [
    ['cut out',line===alone?'':line.replace(`${MAIN_ONLY} && `,'').replace(` && ${MAIN_ONLY}`,'')],
    ['another branch',line.replace('refs/heads/main','refs/heads/dev')],
-   ['or true',line.replace(/\n$/,' || true\n')]]){
+   ['or true',line.replace(/\n$/,' || true\n')],
+   // The guard inside a negated bracket, which is not required to hold.
+   ['negated bracket',`    if: !(inputs.a && ${MAIN_ONLY} && inputs.b)\n`]]){
    const copy=text.slice(0,start)+body.replace(line,changed)+text.slice(end);
    assert.notEqual(copy,text,`control ${label} on ${job} changed nothing`);
    assert(mainOnlyProblems(copy,[job]).some(p=>p.startsWith(job+':')),`${PREFIX} control: ${file} ${job} "${label}" is not reported`);controls++;
   }
+ // A job without its own if, followed by one whose key carries a comment and has the guard: the guard is not this job's.
+  const bare=text.slice(0,start)+body.replace(line,'')+`  zz-next: # a comment on the key\n    if: ${MAIN_ONLY}\n`+text.slice(end);
+  assert(mainOnlyProblems(bare,[job]).some(p=>p.startsWith(job+':')),`${PREFIX} control: ${file} ${job} "if of the next job with a commented key" is not reported`);controls++;
  }
  return controls;
 }

@@ -27,14 +27,17 @@ export const BUDGET=Object.freeze({
  readsPerPage:6100,    // 2026-11-23 (C07R, docs/C07R-20261123.md): the account's reads between two "Size the
                        // run" lines of the collect.yml runs of 11-20..11-22, less the snapshot builds in
                        // between, were at most 6,065.9 rows a page (run 44846126076, 120 pages: 885,044 -
-                       // 157,136 = 727,908 rows; median of the 10 intervals 5,898.4). With 4,600 a day's last
+                       // 157,136 = 727,908 rows; median of the 10 intervals 5,898.4). The one interval that
+                       // held the 00:13Z backup (8,652.6) is left out (the C07R 2nd-stage rule). With 4,600 a day's last
                        // run passed 85% (11-17: 4,357,258 read, 87.1%). 4,600 was measured on a
                        // production-size D1 on 2026-10-18 (3,481 + 525 + 582); since then the Jalan bath
                        // claim (docs/C07-20261019.md) reads more as details are completed. Measure again
                        // after that query is fixed and lower the value by the rules written then.
- snapshotReads:168000, // 2026-10-18: the last snapshot build read 122,302 rows (23,784 hotels, after
-                       // P04), plus 10,000 for D07's names (D07-20261019.md) and two days of hotel
-                       // growth (5.73 rows a hotel, 3,051 hotels on 10-17)
+ snapshotReads:168000, // 2026-10-18: set from a snapshot build of 122,302 rows (23,784 hotels, after
+                       // P04) plus 10,000 for D07's names (D07-20261019.md) and two days of hotel
+                       // growth (5.73 rows a hotel, 3,051 hotels on 10-17). Builds read 155,113-157,293
+                       // rows on 11-16..11-22 (docs/C07R-20261123.md V2); that document's rule keeps
+                       // 168,000 while the largest build times 1.05 stays under it
  runReads:100          // 2026-10-20 (C07 plan 2): a run's own preparation and readback (9 + 14 rows on
                        // the 10-18 D1) and, in its snapshot deploy, the counter and sequence read and the
                        // stored count (4 + 10 rows, docs/evidence/c07-20261019/progress-normal.json). The run-end queue

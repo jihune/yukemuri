@@ -20,9 +20,10 @@ assert.equal(pagesFor({rowsRead:3_170_016,rowsWritten:77_828}).pages,38);
 // Whatever today's usage, a run's pages stay within 85% at the costliest costs measured:
 // 179.5 rows written a page (2026-10-18; a round of a Jalan detail and a new Jalan list page; runs wrote
 // at most 56.0 a page) and 4 a run (the stored count); 6,066 rows read a page (2026-11-23, C07R: the
-// costliest of the 10 intervals of 120 pages on 11-20..11-22, 6,065.9, docs/C07R-20261123.md; 4,588 on
-// 2026-10-18); the run's own 9 + 14 reads and its stored count's 4 + 10 (C07 plan 2); and a snapshot after
-// the run of 122,302 rows plus 10,000 for D07's names and two days of growth (2 x 3,051 x 5.73).
+// costliest of the 10 intervals of 120 pages on 11-20..11-22, 6,065.9, docs/C07R-20261123.md, with the one
+// interval that held the 00:13Z backup (8,652.6) left out; 4,588 on 2026-10-18); and what the budget sets
+// aside for the run's own reads and its stored count's (runReads, C07 plan 2) and for the snapshot after the
+// run (snapshotReads: its builds read 155,113-157,293 rows on 11-16..11-22, docs/C07R-20261123.md).
 // A run of 0 pages skips the collector and the snapshot.
 for(let written=0;written<=85_000;written++){
  const {pages}=pagesFor({rowsRead:0,rowsWritten:written});
@@ -31,7 +32,7 @@ for(let written=0;written<=85_000;written++){
 const READS_A_PAGE=6_066;
 for(let read=0;read<=4_250_000;read++){
  const {pages}=pagesFor({rowsRead:read,rowsWritten:0});
- assert.ok(pages===0||read+pages*READS_A_PAGE+9+14+4+10+122_302+10_000+2*3_051*5.73<=4_250_000,'reads '+read);
+ assert.ok(pages===0||read+pages*READS_A_PAGE+BUDGET.snapshotReads+BUDGET.runReads<=4_250_000,'reads '+read);
 }
 // Reads decide: 4,250,000 - 3,800,000 - 168,000 - 100 = 281,900 rows -> 46 pages.
 assert.equal(pagesFor({rowsRead:3_800_000,rowsWritten:0}).pages,46);
