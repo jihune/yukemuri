@@ -1,0 +1,61 @@
+===== NEW
+a total 100 missing 0 notInSnapshot 0
+detail keys other: []
+b d 100
+afterRelease mismatches (detail rows): []
+afterRelease mismatches (all rows w/ retrievedAt): []
+detail false rows 0 with retrievedAt 0
+c p0 0 p1 100
+d y1 76 opened 73 renovated 24 both 21
+  odd keys: {'note', 'sourceId', 'opened', 'verifiedAt', 'renovated'}
+  empty-dict facilityYears: 0
+e p0 with years 0
+f y1/p1 76.0% Wilson 66.8%-83.3% 0.6676748127670786 0.8330878873454004
+distinct ids 100
+===== PAIR
+a total 100 missing 0 notInSnapshot 1
+detail keys other: []
+b d 99
+afterRelease mismatches (detail rows): []
+afterRelease mismatches (all rows w/ retrievedAt): []
+detail false rows 0 with retrievedAt 0
+c p0 0 p1 99
+d y1 81 opened 77 renovated 22 both 18
+  odd keys: {'note', 'sourceId', 'opened', 'verifiedAt', 'renovated'}
+  empty-dict facilityYears: 0
+e p0 with years 0
+f y1/p1 81.8% Wilson 73.1%-88.2% 0.7308102684012943 0.8817823011425481
+distinct ids 100
+===== OLD
+a total 100 missing 0 notInSnapshot 0
+detail keys other: []
+b d 97
+afterRelease mismatches (detail rows): []
+afterRelease mismatches (all rows w/ retrievedAt): []
+detail false rows 3 with retrievedAt 3
+c p0 45 p1 52
+d y1 45 opened 42 renovated 11 both 8
+  odd keys: {'note', 'sourceId', 'opened', 'verifiedAt', 'renovated'}
+  empty-dict facilityYears: 0
+e p0 with years 0
+f y1/p1 86.5% Wilson 74.7%-93.3% 0.7472642307950509 0.9332320300570737
+distinct ids 100
+===== UNION NEW+PAIR
+union 196 overlap 3
+retrievedAt differ: []
+union p0 (NEW value preferred) 0
+union p0 (PAIR value preferred) 0
+p0 ids []
+===== PAIRED
+OLD0 45
+{'p0': 0, 'p1': 44, 'nodetail': 0, 'missing': 0, 'nis': 1, 'absent': 0} sum 45 = 45
+p1 with years 35
+pair ids not in OLD set at all: 0 OLD ids absent from pair 0
+notInSnapshot ids [('trip-115179210', True)]
+===== SNAPSHOT
+rows object: {"detail": {"filled": 2485, "none": 0, "empty": 0}, "bath": {"filled": 0, "none": 0, "empty": 2485}, "rooms": {"filled": 2458, "none": 0, "empty": 27}, "years": {"filled": 1942, "none": 0, "empty": 543}, "rating": {"filled": 2436, "none": 49, "empty": 0}, "photo": {"filled": 2485, "none": 0, "empty": 0}, "nameKo": {"filled": 2456, "none": 29, "empty": 0}, "descKo": {"filled": 2485, "none": 0, "empty": 0}}
+tripIdsInCore 2485
+D 2485 Y 1942 Y/D 78.1%
+Wilson new 0.6676748127670786 0.8330878873454004 inside True
+p0 new 0 d 100
+Wilson 0/d upper 3.6995% 0.03699480747600191 hotels 91.93209657786474
