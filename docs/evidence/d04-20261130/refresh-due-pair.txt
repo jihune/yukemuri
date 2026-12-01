@@ -1,0 +1,2 @@
+Trip.com records by refresh days: {7: 137, 14: 399, 21: 458, 30: 821, 45: 670}
+Sampled pre-release observations by due date: {}

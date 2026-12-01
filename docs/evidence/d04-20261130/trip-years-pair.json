@@ -1,0 +1,1424 @@
+{
+ "measuredAt": "2026-11-30T12:52:40.285Z",
+ "origin": "https://yukemuri.jihune.workers.dev",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+ "snapshot": {
+  "id": "3aab1028784c203c",
+  "generatedAt": "2026-11-30T05:01:18.726Z",
+  "tripRecords": 2485,
+  "fill": {
+   "filled": 1942,
+   "none": 0,
+   "empty": 543
+  },
+  "detail": {
+   "filled": 2485,
+   "none": 0,
+   "empty": 0
+  },
+  "pages": {
+   "detail": {
+    "done": 2555,
+    "pending": 0,
+    "retry": 0,
+    "failed": 1
+   },
+   "list": {
+    "done": 100,
+    "pending": 0,
+    "retry": 0,
+    "failed": 1
+   },
+   "detailChecked24h": 111
+  }
+ },
+ "sample": {
+  "size": 100,
+  "seed": 20261019,
+  "d04Release": "2026-10-15T02:14:00Z"
+ },
+ "summary": {
+  "sampled": 100,
+  "missing": 0,
+  "detail": 99,
+  "parsedByD04": 99,
+  "withYears": 81,
+  "opened": 77,
+  "renovated": 22,
+  "yearsBeforeRelease": 0,
+  "yearsFromOtherSource": 0
+ },
+ "requests": [
+  {
+   "at": "2026-11-30T12:51:07.859Z",
+   "status": 200,
+   "ids": [
+    "trip-100916471",
+    "trip-102592177",
+    "trip-104603217",
+    "trip-10522767"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:11.878Z",
+   "status": 200,
+   "ids": [
+    "trip-1060936",
+    "trip-106827878",
+    "trip-106978548",
+    "trip-109056007"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:15.647Z",
+   "status": 200,
+   "ids": [
+    "trip-11025956",
+    "trip-110978560",
+    "trip-111780160",
+    "trip-111882193"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:19.433Z",
+   "status": 200,
+   "ids": [
+    "trip-114046190",
+    "trip-114727270",
+    "trip-116623971",
+    "trip-117153265"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:23.210Z",
+   "status": 200,
+   "ids": [
+    "trip-120175830",
+    "trip-120599112",
+    "trip-12162781",
+    "trip-122204260"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:26.968Z",
+   "status": 200,
+   "ids": [
+    "trip-128565521",
+    "trip-131625245",
+    "trip-132173849",
+    "trip-132800325"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:30.799Z",
+   "status": 200,
+   "ids": [
+    "trip-132912318",
+    "trip-133213595",
+    "trip-133843537",
+    "trip-134498515"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:34.619Z",
+   "status": 200,
+   "ids": [
+    "trip-134924375",
+    "trip-135487031",
+    "trip-15790719",
+    "trip-1740777"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:38.408Z",
+   "status": 200,
+   "ids": [
+    "trip-17446872",
+    "trip-17511223",
+    "trip-21145078",
+    "trip-21831219"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:42.326Z",
+   "status": 200,
+   "ids": [
+    "trip-2196828",
+    "trip-2199655",
+    "trip-23200756",
+    "trip-23857210"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:46.124Z",
+   "status": 200,
+   "ids": [
+    "trip-24167026",
+    "trip-2510713",
+    "trip-25195213",
+    "trip-2612104"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:49.909Z",
+   "status": 200,
+   "ids": [
+    "trip-26522502",
+    "trip-28528614",
+    "trip-28828458",
+    "trip-30012752"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:53.736Z",
+   "status": 200,
+   "ids": [
+    "trip-31315741",
+    "trip-42572779",
+    "trip-44402748",
+    "trip-44406266"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:51:57.529Z",
+   "status": 200,
+   "ids": [
+    "trip-4641981",
+    "trip-47438723",
+    "trip-48967307",
+    "trip-4977705"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:01.334Z",
+   "status": 200,
+   "ids": [
+    "trip-50215136",
+    "trip-50216002",
+    "trip-54392693",
+    "trip-54668131"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:05.122Z",
+   "status": 200,
+   "ids": [
+    "trip-54796734",
+    "trip-57686110",
+    "trip-59482256",
+    "trip-60161497"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:08.879Z",
+   "status": 200,
+   "ids": [
+    "trip-60317414",
+    "trip-6147577",
+    "trip-61961748",
+    "trip-6272221"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:12.855Z",
+   "status": 200,
+   "ids": [
+    "trip-6442586",
+    "trip-66777412",
+    "trip-66784819",
+    "trip-68096090"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:16.588Z",
+   "status": 200,
+   "ids": [
+    "trip-686270",
+    "trip-688197",
+    "trip-688203",
+    "trip-688250"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:20.359Z",
+   "status": 200,
+   "ids": [
+    "trip-688630",
+    "trip-69328610",
+    "trip-703876",
+    "trip-704194"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:24.096Z",
+   "status": 200,
+   "ids": [
+    "trip-704264",
+    "trip-704384",
+    "trip-705299",
+    "trip-706180"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:27.872Z",
+   "status": 200,
+   "ids": [
+    "trip-706306",
+    "trip-7066321",
+    "trip-7072695",
+    "trip-71677949"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:31.624Z",
+   "status": 200,
+   "ids": [
+    "trip-71965416",
+    "trip-73423284",
+    "trip-736845",
+    "trip-77695624"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:35.406Z",
+   "status": 200,
+   "ids": [
+    "trip-86017922",
+    "trip-91137429",
+    "trip-91299134",
+    "trip-976800"
+   ]
+  },
+  {
+   "at": "2026-11-30T12:52:39.160Z",
+   "status": 200,
+   "ids": [
+    "trip-98760519",
+    "trip-987919",
+    "trip-994929"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "trip-115179210",
+   "notInSnapshot": true
+  },
+  {
+   "id": "trip-100916471",
+   "detail": true,
+   "retrievedAt": "2026-11-21T02:02:27+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-102592177",
+   "detail": true,
+   "retrievedAt": "2026-11-21T02:04:12+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2023,
+    "sourceId": "trip-102592177",
+    "verifiedAt": "2026-11-21",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2023"
+   }
+  },
+  {
+   "id": "trip-104603217",
+   "detail": true,
+   "retrievedAt": "2026-10-18T16:17:43+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2023,
+    "sourceId": "trip-104603217",
+    "verifiedAt": "2026-10-18",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2023"
+   }
+  },
+  {
+   "id": "trip-10522767",
+   "detail": true,
+   "retrievedAt": "2026-11-21T01:11:03+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-1060936",
+   "detail": true,
+   "retrievedAt": "2026-11-28T04:50:57+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1979,
+    "renovated": 2015,
+    "sourceId": "trip-1060936",
+    "verifiedAt": "2026-11-28",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1979 / 리모델링 연도: 2015"
+   }
+  },
+  {
+   "id": "trip-106827878",
+   "detail": true,
+   "retrievedAt": "2026-11-27T01:50:07+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-106978548",
+   "detail": true,
+   "retrievedAt": "2026-11-24T02:50:37+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2023,
+    "sourceId": "trip-106978548",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2023"
+   }
+  },
+  {
+   "id": "trip-109056007",
+   "detail": true,
+   "retrievedAt": "2026-11-21T02:00:42+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "renovated": 2023,
+    "sourceId": "trip-109056007",
+    "verifiedAt": "2026-11-21",
+    "note": "Trip.com 숙소 정보: 리모델링 연도: 2023"
+   }
+  },
+  {
+   "id": "trip-11025956",
+   "detail": true,
+   "retrievedAt": "2026-11-24T03:54:21+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2017,
+    "sourceId": "trip-11025956",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2017"
+   }
+  },
+  {
+   "id": "trip-110978560",
+   "detail": true,
+   "retrievedAt": "2026-11-23T03:52:01+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2023,
+    "sourceId": "trip-110978560",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2023"
+   }
+  },
+  {
+   "id": "trip-111780160",
+   "detail": true,
+   "retrievedAt": "2026-11-24T04:00:06+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-111882193",
+   "detail": true,
+   "retrievedAt": "2026-11-26T02:00:53+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-114046190",
+   "detail": true,
+   "retrievedAt": "2026-11-29T00:58:40+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-114727270",
+   "detail": true,
+   "retrievedAt": "2026-11-21T03:06:47+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-114727270",
+    "verifiedAt": "2026-11-21",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-116623971",
+   "detail": true,
+   "retrievedAt": "2026-11-25T02:56:53+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2024,
+    "sourceId": "trip-116623971",
+    "verifiedAt": "2026-11-25",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2024"
+   }
+  },
+  {
+   "id": "trip-117153265",
+   "detail": true,
+   "retrievedAt": "2026-11-20T03:29:05+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2024,
+    "sourceId": "trip-117153265",
+    "verifiedAt": "2026-11-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2024"
+   }
+  },
+  {
+   "id": "trip-120175830",
+   "detail": true,
+   "retrievedAt": "2026-11-21T03:07:40+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-120175830",
+    "verifiedAt": "2026-11-21",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-120599112",
+   "detail": true,
+   "retrievedAt": "2026-10-20T17:41:58+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-120599112",
+    "verifiedAt": "2026-10-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-12162781",
+   "detail": true,
+   "retrievedAt": "2026-10-16T05:12:49+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1982,
+    "renovated": 2008,
+    "sourceId": "trip-12162781",
+    "verifiedAt": "2026-10-16",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1982 / 리모델링 연도: 2008"
+   }
+  },
+  {
+   "id": "trip-122204260",
+   "detail": true,
+   "retrievedAt": "2026-11-09T00:51:34+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2024,
+    "sourceId": "trip-122204260",
+    "verifiedAt": "2026-11-09",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2024"
+   }
+  },
+  {
+   "id": "trip-128565521",
+   "detail": true,
+   "retrievedAt": "2026-11-18T04:52:15+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-128565521",
+    "verifiedAt": "2026-11-18",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-131625245",
+   "detail": true,
+   "retrievedAt": "2026-11-22T02:02:13+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-131625245",
+    "verifiedAt": "2026-11-22",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-132173849",
+   "detail": true,
+   "retrievedAt": "2026-11-27T03:49:09+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-132173849",
+    "verifiedAt": "2026-11-27",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-132800325",
+   "detail": true,
+   "retrievedAt": "2026-10-20T06:37:53+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2026,
+    "sourceId": "trip-132800325",
+    "verifiedAt": "2026-10-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2026"
+   }
+  },
+  {
+   "id": "trip-132912318",
+   "detail": true,
+   "retrievedAt": "2026-11-20T03:38:31+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-132912318",
+    "verifiedAt": "2026-11-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-133213595",
+   "detail": true,
+   "retrievedAt": "2026-11-22T02:41:18+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-133213595",
+    "verifiedAt": "2026-11-22",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-133843537",
+   "detail": true,
+   "retrievedAt": "2026-11-21T00:14:45+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1985,
+    "sourceId": "trip-133843537",
+    "verifiedAt": "2026-11-21",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1985"
+   }
+  },
+  {
+   "id": "trip-134498515",
+   "detail": true,
+   "retrievedAt": "2026-11-22T02:49:49+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2026,
+    "sourceId": "trip-134498515",
+    "verifiedAt": "2026-11-22",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2026"
+   }
+  },
+  {
+   "id": "trip-134924375",
+   "detail": true,
+   "retrievedAt": "2026-11-20T03:41:58+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2025,
+    "sourceId": "trip-134924375",
+    "verifiedAt": "2026-11-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2025"
+   }
+  },
+  {
+   "id": "trip-135487031",
+   "detail": true,
+   "retrievedAt": "2026-11-22T02:55:10+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2026,
+    "sourceId": "trip-135487031",
+    "verifiedAt": "2026-11-22",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2026"
+   }
+  },
+  {
+   "id": "trip-15790719",
+   "detail": true,
+   "retrievedAt": "2026-11-27T01:51:51+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2018,
+    "sourceId": "trip-15790719",
+    "verifiedAt": "2026-11-27",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2018"
+   }
+  },
+  {
+   "id": "trip-1740777",
+   "detail": true,
+   "retrievedAt": "2026-11-22T03:52:43+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2014,
+    "sourceId": "trip-1740777",
+    "verifiedAt": "2026-11-22",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2014"
+   }
+  },
+  {
+   "id": "trip-17446872",
+   "detail": true,
+   "retrievedAt": "2026-11-23T03:48:28+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-17511223",
+   "detail": true,
+   "retrievedAt": "2026-10-19T11:14:33+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2018,
+    "sourceId": "trip-17511223",
+    "verifiedAt": "2026-10-19",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2018"
+   }
+  },
+  {
+   "id": "trip-21145078",
+   "detail": true,
+   "retrievedAt": "2026-11-23T03:00:56+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2000,
+    "renovated": 2026,
+    "sourceId": "trip-21145078",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2000 / 리모델링 연도: 2026"
+   }
+  },
+  {
+   "id": "trip-21831219",
+   "detail": true,
+   "retrievedAt": "2026-11-27T04:03:31+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-2196828",
+   "detail": true,
+   "retrievedAt": "2026-10-16T17:15:16+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1999,
+    "renovated": 2017,
+    "sourceId": "trip-2196828",
+    "verifiedAt": "2026-10-16",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1999 / 리모델링 연도: 2017"
+   }
+  },
+  {
+   "id": "trip-2199655",
+   "detail": true,
+   "retrievedAt": "2026-11-28T03:53:28+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2007,
+    "renovated": 2020,
+    "sourceId": "trip-2199655",
+    "verifiedAt": "2026-11-28",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2007 / 리모델링 연도: 2020"
+   }
+  },
+  {
+   "id": "trip-23200756",
+   "detail": true,
+   "retrievedAt": "2026-11-23T03:49:09+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2018,
+    "sourceId": "trip-23200756",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2018"
+   }
+  },
+  {
+   "id": "trip-23857210",
+   "detail": true,
+   "retrievedAt": "2026-11-25T01:00:30+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-23857210",
+    "verifiedAt": "2026-11-25",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-24167026",
+   "detail": true,
+   "retrievedAt": "2026-11-17T04:58:01+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-24167026",
+    "verifiedAt": "2026-11-17",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-2510713",
+   "detail": true,
+   "retrievedAt": "2026-11-25T02:53:22+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-2510713",
+    "verifiedAt": "2026-11-25",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-25195213",
+   "detail": true,
+   "retrievedAt": "2026-11-23T04:04:49+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "renovated": 2019,
+    "sourceId": "trip-25195213",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 리모델링 연도: 2019"
+   }
+  },
+  {
+   "id": "trip-2612104",
+   "detail": true,
+   "retrievedAt": "2026-11-27T00:49:07+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1964,
+    "sourceId": "trip-2612104",
+    "verifiedAt": "2026-11-27",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1964"
+   }
+  },
+  {
+   "id": "trip-26522502",
+   "detail": true,
+   "retrievedAt": "2026-11-27T04:50:01+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2018,
+    "sourceId": "trip-26522502",
+    "verifiedAt": "2026-11-27",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2018"
+   }
+  },
+  {
+   "id": "trip-28528614",
+   "detail": true,
+   "retrievedAt": "2026-11-23T04:55:01+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-28528614",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-28828458",
+   "detail": true,
+   "retrievedAt": "2026-11-28T03:02:06+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-28828458",
+    "verifiedAt": "2026-11-28",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-30012752",
+   "detail": true,
+   "retrievedAt": "2026-10-17T00:00:40+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-30012752",
+    "verifiedAt": "2026-10-17",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-31315741",
+   "detail": true,
+   "retrievedAt": "2026-11-23T02:54:37+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-31315741",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-42572779",
+   "detail": true,
+   "retrievedAt": "2026-11-24T01:04:42+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-42572779",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-44402748",
+   "detail": true,
+   "retrievedAt": "2026-11-23T02:56:55+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2023,
+    "sourceId": "trip-44402748",
+    "verifiedAt": "2026-11-23",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2023"
+   }
+  },
+  {
+   "id": "trip-44406266",
+   "detail": true,
+   "retrievedAt": "2026-11-24T01:05:16+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-44406266",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-4641981",
+   "detail": true,
+   "retrievedAt": "2026-11-24T01:54:46+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2016,
+    "sourceId": "trip-4641981",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2016"
+   }
+  },
+  {
+   "id": "trip-47438723",
+   "detail": true,
+   "retrievedAt": "2026-11-29T00:56:51+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2019,
+    "sourceId": "trip-47438723",
+    "verifiedAt": "2026-11-29",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2019"
+   }
+  },
+  {
+   "id": "trip-48967307",
+   "detail": true,
+   "retrievedAt": "2026-11-24T03:52:04+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-48967307",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-4977705",
+   "detail": true,
+   "retrievedAt": "2026-11-26T02:57:13+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "renovated": 2024,
+    "sourceId": "trip-4977705",
+    "verifiedAt": "2026-11-26",
+    "note": "Trip.com 숙소 정보: 리모델링 연도: 2024"
+   }
+  },
+  {
+   "id": "trip-50215136",
+   "detail": true,
+   "retrievedAt": "2026-11-28T00:56:55+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-50216002",
+   "detail": true,
+   "retrievedAt": "2026-11-29T01:41:26+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1995,
+    "renovated": 2017,
+    "sourceId": "trip-50216002",
+    "verifiedAt": "2026-11-29",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1995 / 리모델링 연도: 2017"
+   }
+  },
+  {
+   "id": "trip-54392693",
+   "detail": true,
+   "retrievedAt": "2026-11-28T00:58:52+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-54392693",
+    "verifiedAt": "2026-11-28",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-54668131",
+   "detail": true,
+   "retrievedAt": "2026-11-24T04:50:09+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-54668131",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-54796734",
+   "detail": true,
+   "retrievedAt": "2026-11-08T00:54:23+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-57686110",
+   "detail": true,
+   "retrievedAt": "2026-11-24T03:04:44+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-57686110",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-59482256",
+   "detail": true,
+   "retrievedAt": "2026-11-29T04:41:17+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "sourceId": "trip-59482256",
+    "verifiedAt": "2026-11-29",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020"
+   }
+  },
+  {
+   "id": "trip-60161497",
+   "detail": true,
+   "retrievedAt": "2026-11-24T03:49:46+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-60161497",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-60317414",
+   "detail": true,
+   "retrievedAt": "2026-11-25T01:49:30+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-6147577",
+   "detail": true,
+   "retrievedAt": "2026-10-20T12:07:35+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-61961748",
+   "detail": true,
+   "retrievedAt": "2026-11-24T00:55:13+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-6272221",
+   "detail": true,
+   "retrievedAt": "2026-11-24T03:52:39+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1988,
+    "renovated": 2025,
+    "sourceId": "trip-6272221",
+    "verifiedAt": "2026-11-24",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1988 / 리모델링 연도: 2025"
+   }
+  },
+  {
+   "id": "trip-6442586",
+   "detail": true,
+   "retrievedAt": "2026-11-26T03:03:31+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-66777412",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:03:49+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-66784819",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:05:39+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-66784819",
+    "verifiedAt": "2026-11-08",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-68096090",
+   "detail": true,
+   "retrievedAt": "2026-11-20T02:43:45+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2020,
+    "renovated": 2025,
+    "sourceId": "trip-68096090",
+    "verifiedAt": "2026-11-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2020 / 리모델링 연도: 2025"
+   }
+  },
+  {
+   "id": "trip-686270",
+   "detail": true,
+   "retrievedAt": "2026-11-25T02:01:08+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1997,
+    "sourceId": "trip-686270",
+    "verifiedAt": "2026-11-25",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1997"
+   }
+  },
+  {
+   "id": "trip-688197",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:49:32+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2000,
+    "sourceId": "trip-688197",
+    "verifiedAt": "2026-11-08",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2000"
+   }
+  },
+  {
+   "id": "trip-688203",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:51:27+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1988,
+    "renovated": 2017,
+    "sourceId": "trip-688203",
+    "verifiedAt": "2026-11-08",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1988 / 리모델링 연도: 2017"
+   }
+  },
+  {
+   "id": "trip-688250",
+   "detail": true,
+   "retrievedAt": "2026-11-25T01:52:21+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1984,
+    "sourceId": "trip-688250",
+    "verifiedAt": "2026-11-25",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1984"
+   }
+  },
+  {
+   "id": "trip-688630",
+   "detail": true,
+   "retrievedAt": "2026-10-20T17:36:41+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1988,
+    "renovated": 2021,
+    "sourceId": "trip-688630",
+    "verifiedAt": "2026-10-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1988 / 리모델링 연도: 2021"
+   }
+  },
+  {
+   "id": "trip-69328610",
+   "detail": true,
+   "retrievedAt": "2026-11-20T04:32:11+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-703876",
+   "detail": true,
+   "retrievedAt": "2026-11-17T00:51:32+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1995,
+    "renovated": 2023,
+    "sourceId": "trip-703876",
+    "verifiedAt": "2026-11-17",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1995 / 리모델링 연도: 2023"
+   }
+  },
+  {
+   "id": "trip-704194",
+   "detail": true,
+   "retrievedAt": "2026-11-20T04:33:45+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2000,
+    "sourceId": "trip-704194",
+    "verifiedAt": "2026-11-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2000"
+   }
+  },
+  {
+   "id": "trip-704264",
+   "detail": true,
+   "retrievedAt": "2026-11-27T00:57:44+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "renovated": 2020,
+    "sourceId": "trip-704264",
+    "verifiedAt": "2026-11-27",
+    "note": "Trip.com 숙소 정보: 리모델링 연도: 2020"
+   }
+  },
+  {
+   "id": "trip-704384",
+   "detail": true,
+   "retrievedAt": "2026-11-12T01:50:30+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1988,
+    "renovated": 2024,
+    "sourceId": "trip-704384",
+    "verifiedAt": "2026-11-12",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1988 / 리모델링 연도: 2024"
+   }
+  },
+  {
+   "id": "trip-705299",
+   "detail": true,
+   "retrievedAt": "2026-11-27T02:56:07+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1991,
+    "renovated": 2016,
+    "sourceId": "trip-705299",
+    "verifiedAt": "2026-11-27",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1991 / 리모델링 연도: 2016"
+   }
+  },
+  {
+   "id": "trip-706180",
+   "detail": true,
+   "retrievedAt": "2026-11-26T04:00:27+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1984,
+    "renovated": 2023,
+    "sourceId": "trip-706180",
+    "verifiedAt": "2026-11-26",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1984 / 리모델링 연도: 2023"
+   }
+  },
+  {
+   "id": "trip-706306",
+   "detail": true,
+   "retrievedAt": "2026-11-13T01:01:12+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2018,
+    "sourceId": "trip-706306",
+    "verifiedAt": "2026-11-13",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2018"
+   }
+  },
+  {
+   "id": "trip-7066321",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:57:02+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-7072695",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:57:39+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2016,
+    "sourceId": "trip-7072695",
+    "verifiedAt": "2026-11-08",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2016"
+   }
+  },
+  {
+   "id": "trip-71677949",
+   "detail": true,
+   "retrievedAt": "2026-11-08T02:59:34+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-71677949",
+    "verifiedAt": "2026-11-08",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-71965416",
+   "detail": true,
+   "retrievedAt": "2026-11-17T04:53:39+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-71965416",
+    "verifiedAt": "2026-11-17",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-73423284",
+   "detail": true,
+   "retrievedAt": "2026-11-30T04:47:15+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-73423284",
+    "verifiedAt": "2026-11-30",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-736845",
+   "detail": true,
+   "retrievedAt": "2026-11-26T03:56:56+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1941,
+    "renovated": 2024,
+    "sourceId": "trip-736845",
+    "verifiedAt": "2026-11-26",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1941 / 리모델링 연도: 2024"
+   }
+  },
+  {
+   "id": "trip-77695624",
+   "detail": true,
+   "retrievedAt": "2026-11-28T02:54:35+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2021,
+    "sourceId": "trip-77695624",
+    "verifiedAt": "2026-11-28",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2021"
+   }
+  },
+  {
+   "id": "trip-86017922",
+   "detail": true,
+   "retrievedAt": "2026-10-16T00:11:36+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2024,
+    "sourceId": "trip-86017922",
+    "verifiedAt": "2026-10-16",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2024"
+   }
+  },
+  {
+   "id": "trip-91137429",
+   "detail": true,
+   "retrievedAt": "2026-10-16T05:18:06+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2022,
+    "sourceId": "trip-91137429",
+    "verifiedAt": "2026-10-16",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2022"
+   }
+  },
+  {
+   "id": "trip-91299134",
+   "detail": true,
+   "retrievedAt": "2026-11-20T04:34:34+00:00",
+   "afterRelease": true,
+   "facilityYears": null
+  },
+  {
+   "id": "trip-976800",
+   "detail": true,
+   "retrievedAt": "2026-11-08T04:45:23+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2003,
+    "renovated": 2025,
+    "sourceId": "trip-976800",
+    "verifiedAt": "2026-11-08",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2003 / 리모델링 연도: 2025"
+   }
+  },
+  {
+   "id": "trip-98760519",
+   "detail": true,
+   "retrievedAt": "2026-11-20T04:36:11+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 2022,
+    "sourceId": "trip-98760519",
+    "verifiedAt": "2026-11-20",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 2022"
+   }
+  },
+  {
+   "id": "trip-987919",
+   "detail": true,
+   "retrievedAt": "2026-10-17T05:10:06+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1981,
+    "renovated": 2006,
+    "sourceId": "trip-987919",
+    "verifiedAt": "2026-10-17",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1981 / 리모델링 연도: 2006"
+   }
+  },
+  {
+   "id": "trip-994929",
+   "detail": true,
+   "retrievedAt": "2026-11-18T03:58:12+00:00",
+   "afterRelease": true,
+   "facilityYears": {
+    "opened": 1999,
+    "renovated": 2014,
+    "sourceId": "trip-994929",
+    "verifiedAt": "2026-11-18",
+    "note": "Trip.com 숙소 정보: 호텔 설립연도: 1999 / 리모델링 연도: 2014"
+   }
+  }
+ ]
+}
