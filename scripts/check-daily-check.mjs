@@ -169,13 +169,13 @@ const env={CLOUDFLARE_API_TOKEN:CF_TOKEN,CLOUDFLARE_ACCOUNT_ID:ACCOUNT,GH_TOKEN,
 const now=new Date('2026-10-18T01:30:00Z');
 const check=(extra={})=>dailyCheck({env:{...env,...extra},fetch,now,config});
 let id=0;
-function addRun(pages,{created='2026-10-17T05:05:17Z',title=GENTLE_TITLE,conclusion='success',status='completed',jobMinutes=18,stepMinutes=16,states,log=true,allow=pages,stored=false,snapshot='success',paused,jobLate=0}={}){
+function addRun(pages,{created='2026-10-17T05:05:17Z',title=GENTLE_TITLE,conclusion='success',status='completed',jobMinutes=18,stepMinutes=16,states,log=true,allow=pages,stored=false,snapshot='success',paused,jobLate=0,lastOpen=false,firstOpen=false}={}){
  const run=++id,job=1000+run;
  runs.push({id:run,display_title:title,created_at:created,run_started_at:created,status,conclusion});
  const at=m=>new Date(Date.parse(created)+m*60000).toISOString().replace('.000','');
  jobs[run]=[{id:job,name:COLLECT_JOB,status,conclusion,started_at:at(0),completed_at:status==='completed'?at(jobMinutes+jobLate):null,
-  steps:[{name:'Set up job',started_at:at(0),completed_at:at(0)},{name:'Size the run within the free D1 limits',started_at:at(0),completed_at:at(0)},{name:COLLECTOR_STEP,started_at:at(0),completed_at:at(stepMinutes)},
-   {name:'Complete job',started_at:status==='completed'?at(jobMinutes):null,completed_at:status==='completed'?at(jobMinutes):null}]},{id:job+500,name:SNAPSHOT_JOB,status,conclusion:snapshot}];
+  steps:[{name:'Set up job',started_at:firstOpen?null:at(0),completed_at:at(0)},{name:'Size the run within the free D1 limits',started_at:at(0),completed_at:at(0)},{name:COLLECTOR_STEP,started_at:at(0),completed_at:at(stepMinutes)},
+   {name:'Complete job',started_at:status==='completed'?at(jobMinutes):null,completed_at:status==='completed'&&!lastOpen?at(jobMinutes):null}]},{id:job+500,name:SNAPSHOT_JOB,status,conclusion:snapshot}];
  if(log)logs[job]=logText(pages,{states,allow,stored,paused});
  if(log&&stored&&snapshot!=='skipped')logs[job+500]=snapshotLog(20900,3010+run);
  return run;
@@ -252,6 +252,16 @@ try{
  assert.match(result.lines.join('\n'),new RegExp(`\\| ${rested} \\| 11:00Z \\| success \\| 5 \\|.*\\| 5 \\| done 2, retry 3; 쉼: jalan\\(503 3번 잇달아\\) \\|.*\\| 통과 \\|$`,'m'),'the paused provider in the table');
  assert.match(result.lines.join('\n'),new RegExp(`\\| ${skewed} \\| 08:47Z \\| success \\| 120 \\|.*\\| 16분 0초 \\| 18분 0초 \\|.*\\| 통과 \\|$`,'m'),'job time from its steps');
  runs=runs.filter(r=>![roomy,slow,failed,running,flaky,rested,skewed].includes(r.id));
+ // #314 Claude review P3-2: a job whose last step never got an end still has its time, from the steps that did.
+ {const open=addRun(120,{created:'2026-10-17T06:00:00Z',jobMinutes:30,stepMinutes:29,conclusion:'cancelled',lastOpen:true});
+  const opened=await check();
+  assert.deepEqual(opened.failures,[`gentle run ${open}: 결과 cancelled`,`gentle run ${open}: collect job 29분(26분 이상)`],'the job time of a run whose last step has no end');
+  runs=runs.filter(r=>r.id!==open);}
+ // The same for a first step with no start (a skipped step): the job's time starts at the first step that has one.
+ {const open=addRun(120,{created:'2026-10-17T06:00:00Z',jobMinutes:30,stepMinutes:29,firstOpen:true});
+  const opened=await check();
+  assert.deepEqual(opened.failures,[`gentle run ${open}: collect job 30분(26분 이상)`],'the job time of a run whose first step has no start');
+  runs=runs.filter(r=>r.id!==open);}
  result=await check();assert.deepEqual(result.failures,[]);
  assert.ok(result.lines.includes('**통과**: 90% 이상인 한도와 exceededResources가 없다. gentle 실행은 실패 조건(예산이 남았는데 0쪽, 그날 모두 0쪽, 26분 이상, 성공하지 않음, 끝나지 않음, 절반 넘게 retry·failed)에 들지 않는다.'),'the pass line does not deny a budget-spent 0-page run');
  runs=runs.filter(r=>r.id!==zero);

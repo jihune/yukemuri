@@ -64,7 +64,7 @@ const base={after,runs:[run(90,120),after],budget,now};
 const CASES={
  'not-gentle-main':[{after:{...after,head_branch:'feature'}},{after:{...after,display_title:'Yukemuri collection (check-access)'}},{after:{...after,path:'.github/workflows/deploy.yml'}}],
  'newer-run':[{runs:[after,run(101,30)]},{runs:[after,run(101,30,{status:'completed',conclusion:'failure'})]},{runs:[after,run(101,5,{status:'queued',conclusion:null})]},{runs:[after,{...after,id:101}]}],
- 'day-limit':[{runs:[after,...Array.from({length:23},(_,i)=>run(200+i,63+i))]},{runs:[after,...Array.from({length:23},(_,i)=>run(200+i,63+i,{head_branch:'feature'}))]}],
+ 'day-limit':[{runs:[after,...Array.from({length:23},(_,i)=>run(50-i,63+i))]},{runs:[after,...Array.from({length:23},(_,i)=>run(50-i,63+i,{head_branch:'feature'}))]}],
  'usage-unreadable':[{budget:pagesFor(null)},{budget:pagesFor({rowsRead:'x',rowsWritten:0})}],
  'small-budget':[{budget:pagesFor({rowsRead:4_060_000,rowsWritten:0})},{budget:pagesFor({rowsRead:5_000_000,rowsWritten:0})}]
 };
@@ -74,10 +74,14 @@ const check=(decide,label)=>{
  assert.equal(decide({...base,after:{...after,path:'.github/workflows/collect.yml@main'}}).dispatch,true,label+': a path with a ref (#190 Codex review P1)');
  for(const status of ['completed','in_progress'])
   assert.equal(decide({...base,runs:[after,run(101,30,{head_branch:'feature',status})]}).dispatch,true,label+': a newer '+status+' gentle run off main cannot carry the chain (#190 Codex review 2 P2)');
- assert.equal(decide({...base,runs:[after,...Array.from({length:22},(_,i)=>run(200+i,63+i))]}).dispatch,true,label+': the 24th run of the day');
+ assert.equal(decide({...base,runs:[after,...Array.from({length:22},(_,i)=>run(50-i,63+i))]}).dispatch,true,label+': the 24th run of the day');
  assert.equal(decide({...base,runs:[after,run(101,30,{display_title:'Yukemuri collection (check-access)',status:'in_progress'})]}).dispatch,true,label+': a newer check-access run does not stop the chain');
  assert.equal(decide({...base,runs:[{...after,id:99},after]}).dispatch,true,label+': a run made in the same second with a lower id is the older one');
- assert.equal(decide({...base,runs:[run(102,24*60+30),after]}).dispatch,true,label+': yesterday\'s runs do not count');
+ // 2026-11-01: GitHub's clock was an hour off, so the run before can carry a created_at in the future. The run
+ // made after it (a higher id) is still the newer one and carries the chain (#314 Claude review P3-1).
+ {const skewed={...after,created_at:at(-50)};
+  assert.equal(decide({...base,after:skewed,runs:[skewed,run(101,30)]}).rule,'newer-run',label+': a run made after one with a future created_at carries the chain');}
+ assert.equal(decide({...base,runs:[run(97,24*60+30),after]}).dispatch,true,label+': yesterday\'s runs do not count');
  // Runs that waited together may end in either order (queue: max, cloudflare-deploy.md): only the
  // newer run's wait dispatches (#190 Codex review 3 P2).
  const older=run(99,70);
@@ -144,7 +148,7 @@ const env={GITHUB_REPOSITORY:'jihune/yukemuri',GH_TOKEN:TOKEN,AFTER_RUN:'100',GI
 }
 {
  // Just after midnight the list reaches back to the run before, which does not count toward the new day.
- const late={...after,created_at:'2026-10-20T23:40:00Z'},api=stand({after:late,runs:[late,...Array.from({length:23},(_,i)=>({...run(300+i,0),created_at:`2026-10-20T${String(i).padStart(2,'0')}:05:00Z`}))]});
+ const late={...after,created_at:'2026-10-20T23:40:00Z'},api=stand({after:late,runs:[late,...Array.from({length:23},(_,i)=>({...run(50-i,0),created_at:`2026-10-20T${String(i).padStart(2,'0')}:05:00Z`}))]});
  const d=await chainAfter({env,fetch:api.fetch,sleep:async()=>{},clock:()=>Date.parse('2026-10-21T00:40:00Z'),budget:async()=>budget,log:()=>{}});
  assert.equal(d.dispatch,true,d.reason);assert.match(api.calls[1].path,/created=%3E%3D2026-10-20T23%3A40%3A00Z&/);
 }
@@ -290,10 +294,10 @@ try{
   assert.fail('control without '+rule+' still passed');
  }
  // The clause #190 Codex review 3 found: an older run still queued or running stopped the newer run's wait.
- // And a run made in the same second as the one before (#190 Claude review 1 P3): ordered by id.
+ // And runs ordered by id, not created_at (a future created_at hid the run after it, #314 Claude review P3-1).
  // And the overlap rule (C06, user 2026-10-21): without it, or with runs that only repeat another
 // holding up the runs after them.
- for(const [name,from,to] of [['older-running','r.id!==after.id&&order(after,r)<0)',"r.id!==after.id&&(order(after,r)<0||r.status!=='completed'))"],['same-second','||a.id-b.id',''],
+ for(const [name,from,to] of [['older-running','r.id!==after.id&&order(after,r)<0)',"r.id!==after.id&&(order(after,r)<0||r.status!=='completed'))"],['created-first','const order=(a,b)=>a.id-b.id;','const order=(a,b)=>created(a)-created(b)||a.id-b.id;'],
   ['no-overlap-rule','if(!out.some(q=>inFlightAt(q,created(r))))out.push(r);','out.push(r);'],
   ['repeats-block',"if(!out.some(q=>","if(!runs.filter(q=>gentle(q)&&q.head_branch==='main'&&order(q,r)<0).some(q=>"],
   ['failed-blocks',"(q.conclusion==='success'&&Date.parse(q.updated_at)>t)","Date.parse(q.updated_at)>t"],

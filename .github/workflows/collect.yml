@@ -70,7 +70,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       # C06 (user 2026-10-21): a run made while another gentle run on main was
-      # queued or running (the runner's dispatch next to the chain's) only
+      # queued or running (a spare or scheduler dispatch next to the chain's) only
       # repeats it, so it takes 0 pages and that run carries the chain. Prints
       # overlap=<why> or nothing; a failed check collects as usual.
       - name: Check for a gentle run in flight
@@ -80,9 +80,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/collection-chain.mjs --overlap | tee -a "$GITHUB_OUTPUT"
       # C03: as many pages as today's free D1 limits allow (at most 120), 16 when
-      # usage cannot be read, 0 when the day's budget is used or the run repeats
-      # another. The Cloudflare token reaches this step only (Account Analytics
-      # read, as usage.yml).
+      # usage cannot be read, 0 when the day's budget is used, when fewer than 16
+      # pages would fit (C04) or when the run repeats another. The Cloudflare
+      # token reaches this step only (Account Analytics read, as usage.yml).
       - name: Size the run within the free D1 limits
         id: budget
         if: inputs.mode == 'gentle'
@@ -112,11 +112,13 @@ jobs:
       after_collection: true
       collected_on: ${{ needs.collect.outputs.collected_on }}
     secrets: inherit
-  # C06: GitHub drops most of the runner's hourly dispatches, so a run that
+  # C06: GitHub drops most of the hourly dispatches (the runner's at first,
+  # collect-spare.yml's since O02), so a run that
   # collected and deployed starts the wait for the next one (collect-chain.yml,
   # outside this run's lock). Only this job may dispatch; a failed dispatch
-  # ends the chain without failing the collection, and the runner's next
-  # dispatch starts it again.
+  # ends the chain without failing the collection, and the next spare dispatch
+  # (collect-spare.yml, hourly) or the day's first collection (00:47Z, called
+  # by the outside scheduler) starts it again.
   chain:
     needs: [collect, snapshot]
     if: inputs.mode == 'gentle' && github.ref == 'refs/heads/main' && needs.collect.result == 'success' && needs.collect.outputs.pages != '0' && needs.snapshot.result == 'success'

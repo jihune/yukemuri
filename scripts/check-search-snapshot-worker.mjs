@@ -301,6 +301,11 @@ try{
  assert.doesNotThrow(()=>guard.prepare("SELECT 'DELETE FROM hotels' AS a -- UPDATE\n"));
  for(const sql of ["SELECT 'it''s DELETE' AS a",'SELECT "UPDATE", [INSERT], `DROP` FROM hotels','SELECT 1 /* DELETE */ FROM hotels -- UPDATE','SELECT "a""DELETE" FROM hotels'])assert.doesNotThrow(()=>guard.prepare(sql),sql);
  await assert.rejects(guard.prepare('SELECT 1').run(),/read-only/);
+ // V01-8: the builder binds with ? only. A SQLite variable ($ @ : #, whose (...) tail may hold -- /* or a quote, in a name
+ // of any letters) is refused, and so is a $ inside a name, which SQLite reads as part of the name (#341 reviews). The same
+ // text inside a string or a comment passes.
+ for(const sql of ['WITH x AS (SELECT $a(--)) DELETE FROM hotels','WITH x AS (SELECT $a(/*)) DELETE FROM hotels',"WITH x AS (SELECT $a(')) DELETE FROM hotels WHERE name='",'WITH x AS (SELECT @a(--)) DELETE FROM hotels','WITH x AS (SELECT :a(--)) DELETE FROM hotels','WITH x AS (SELECT #a(--)) DELETE FROM hotels','WITH x AS (SELECT $한(--)) DELETE FROM hotels','WITH x AS (SELECT $é(--)) DELETE FROM hotels',"WITH x$a(')x') AS (SELECT 1) DELETE FROM hotels",'SELECT $a(x) AS v'])assert.throws(()=>guard.prepare(sql),/read-only/,sql);
+ for(const sql of ["SELECT 1 AS v WHERE '$a(--)' <> ''","SELECT 1 AS v -- $a(x) @b :c #d\n","SELECT 1 /* $a */ AS v"])assert.doesNotThrow(()=>guard.prepare(sql),sql);
 
  // The Cloudflare API source: same files from the same rows, string parameters,
  // one retry after 429 that waits as long as Retry-After asks, and failures
@@ -385,6 +390,7 @@ try{
   const unread=[...readdirSync('drizzle',{recursive:true}).map(f=>join('drizzle',String(f))).filter(f=>statSync(f).isFile()),'pnpm-lock.yaml'].sort();
   const missing=list=>unread.filter(f=>!list.includes(f));
   assert.deepEqual(missing(inputs.files),[],'snapshotInputs() lists every migration and the lockfile');
+  assert(inputs.files.includes('cloudflare-deploy.json'),'snapshotInputs() lists the file that names the D1 the build reads (V01-9)');
   assert.deepEqual(missing(inputs.files.filter(f=>!f.startsWith('drizzle/')&&f!=='pnpm-lock.yaml')),unread);
   // The check can fail: with the Wikidata file left out of the list, that read is reported.
   assert.deepEqual(outside(inputs.files.filter(f=>f!=='data/wikidata-trip-hotels.json')),['data/wikidata-trip-hotels.json']);

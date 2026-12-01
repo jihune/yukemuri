@@ -48,7 +48,7 @@ try{
  }
  const visitor='a'.repeat(64),headers={'Content-Type':'application/json','X-Yukemuri-Crawl-Key':'comparison-test-only','X-Yukemuri-Visitor':visitor};
  await api('/api/favorites',200,{method:'PUT',headers,body:JSON.stringify({hotelId:'qa-current',saved:true})});
- await api('/api/hotel-lifecycle',200,{method:'PUT',headers,body:JSON.stringify({id:'qa-current',state:'temporarily_closed',sourceUrl:'https://official.example/closure',sourceKind:'official_property',sourceLabel:'QA official notice',evidence:'Whole property temporarily closed for renovation.',identityEvidence:'Exact hotel name and address verified.',checkedAt:new Date().toISOString(),effectiveDate:new Date().toISOString().slice(0,10),closedUntil:'2027-06-30'})});
+ await api('/api/hotel-lifecycle',200,{method:'PUT',headers,body:JSON.stringify({id:'qa-current',state:'temporarily_closed',sourceUrl:'https://official.example/closure',sourceKind:'official_property',sourceLabel:'QA official notice',evidence:'Whole property temporarily closed for renovation.',identityEvidence:'Exact hotel name and address verified.',checkedAt:new Date().toISOString(),effectiveDate:new Date().toISOString().slice(0,10),closedUntil:new Date(Date.now()+180*86400000).toISOString().slice(0,10)})});
  const tables=['crawl_jobs','hotel_description_requests','hotel_description_translations','visitor_favorites','hotel_source_groups','hotel_source_observations','hotel_lifecycle','hotels'];
  const snapshot=async()=>Object.fromEntries(await Promise.all(tables.map(async table=>[table,JSON.stringify((await db.prepare(`SELECT * FROM ${table} ORDER BY 1`).all()).results)])));
  const before=await snapshot();

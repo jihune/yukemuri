@@ -1,13 +1,14 @@
-// C06 (user 2026-10-19): GitHub drops most of the runner's hourly dispatches
-// (C05), so a gentle run carries the collection on itself. collect.yml starts
-// collect-chain.yml after a gentle run on main that collected and refreshed its
-// snapshot; this script runs there, outside the catalogue lock, waits until an
-// hour after that run was created and dispatches the next gentle run with the
-// workflow token, unless one of the rules in nextRun says not to. A broken
-// chain is picked up again by the runner's next dispatch. With --overlap it is
-// collect.yml's first gentle step instead: a run made while another was queued
-// or running prints overlap=<why> and takes 0 pages (collecting). Logs ids,
-// times and counts only.
+// C06 (user 2026-10-19): GitHub drops most of the hourly dispatches (the runner's
+// at first, collect-spare.yml's since O02; C05), so a gentle run carries the
+// collection on itself. collect.yml starts collect-chain.yml after a gentle run
+// on main that collected and refreshed its snapshot; this script runs there,
+// outside the catalogue lock, waits until an hour after that run was created
+// and dispatches the next gentle run with the workflow token, unless one of the
+// rules in nextRun says not to. A broken chain is picked up again by the next
+// spare dispatch (collect-spare.yml, hourly) or the day's first collection
+// (00:47Z, the outside scheduler). With --overlap it is collect.yml's first
+// gentle step instead: a run made while another was queued or running prints
+// overlap=<why> and takes 0 pages (collecting). Logs ids, times and counts only.
 import {appendFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {budgetToday} from './collection-budget.mjs';
@@ -26,8 +27,10 @@ export const CHAIN=Object.freeze({
 const no=(rule,reason)=>({dispatch:false,rule,reason});
 const gentle=r=>r.display_title===GENTLE_TITLE;
 const created=r=>Date.parse(r.created_at);
-// created_at has whole seconds, so the run id orders two runs made in the same second.
-const order=(a,b)=>created(a)-created(b)||a.id-b.id;
+// Run ids rise with creation, so the id orders runs. created_at has whole seconds and, on 2026-11-01
+// (GitHub's clock an hour off), it ran later than runs made after it: ordered by it, a run with a
+// created_at in the future hid the runs that really followed (#314 Claude review P3-1).
+const order=(a,b)=>a.id-b.id;
 // A completed run's updated_at is when it ended (10-19 runs: the end of their last job). A run that
 // failed or was cancelled never starts the chain job, so it holds up no run made while it ran
 // (#190 last review P3-1).
@@ -35,7 +38,7 @@ const inFlightAt=(q,t)=>q.status!=='completed'||(q.conclusion==='success'&&Date.
 
 // C06 (user 2026-10-21): the gentle runs on main that collect, in order of
 // creation. A run made while an earlier collecting run was queued or running
-// (the runner's dispatch next to the chain's) only repeats it: it takes 0 pages
+// (a spare or scheduler dispatch next to the chain's) only repeats it: it takes 0 pages
 // (collect.yml's overlap step) and that run carries the chain.
 export function collecting(runs){
  const out=[];
