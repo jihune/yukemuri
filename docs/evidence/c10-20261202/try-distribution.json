@@ -1,0 +1,1534 @@
+{
+ "generated_at": "2026-12-02T04:40:24Z",
+ "command": "python3 -I analyze.py /tmp/claude-0/-home-user-yukemuri/b0fb35ef-6b14-5f36-930f-b9bad8dcbf21/scratchpad/c10-logs --logs /tmp/claude-0/-home-user-yukemuri/b0fb35ef-6b14-5f36-930f-b9bad8dcbf21/scratchpad/c10-logs/logs --out /tmp/claude-0/-home-user-yukemuri/b0fb35ef-6b14-5f36-930f-b9bad8dcbf21/scratchpad/c10-logs/try-distribution",
+ "scope": {
+  "workflows": [
+   "collect.yml",
+   "deploy.yml"
+  ],
+  "created_from": "2026-11-01",
+  "runs": {
+   "collect.yml": 246,
+   "deploy.yml": 14
+  }
+ },
+ "jobs": {
+  "deploy_named_jobs_listed": 173,
+  "counted_jobs": 172,
+  "excluded_jobs": 1,
+  "excluded_by_reason": {
+   "smoke_step_absent_or_skipped": 1
+  },
+  "excluded_detail": [
+   {
+    "job_id": 142820786620,
+    "run_id": 46692990835,
+    "reason": "smoke_step_absent_or_skipped",
+    "detail": "job conclusion=failure, smoke step conclusions=[(20, 'skipped'), (24, 'skipped')]"
+   }
+  ],
+  "jobs_not_named_deploy": [
+   {
+    "workflow": "collect.yml",
+    "name": "chain",
+    "conclusion": "skipped",
+    "count": 88
+   },
+   {
+    "workflow": "collect.yml",
+    "name": "chain",
+    "conclusion": "success",
+    "count": 157
+   },
+   {
+    "workflow": "collect.yml",
+    "name": "collect",
+    "conclusion": "success",
+    "count": 246
+   },
+   {
+    "workflow": "collect.yml",
+    "name": "snapshot",
+    "conclusion": "skipped",
+    "count": 86
+   }
+  ]
+ },
+ "smoke_runs_total": 172,
+ "smoke_runs_by_outcome": {
+  "passed": 171,
+  "assertion_failed": 1
+ },
+ "smoke_start_lines_in_logs": 172,
+ "notyet_lines_in_logs": 54,
+ "notyet_lines_in_smoke_runs": 54,
+ "per_run_kind_max_try": {
+  "manifest": {
+   "0": 143,
+   "1": 26,
+   "2": 2,
+   "3": 0,
+   "4": 0,
+   "5": 1
+  },
+  "file": {
+   "0": 162,
+   "1": 5,
+   "2": 3,
+   "3": 1,
+   "4": 0,
+   "5": 0,
+   "unreached": 1
+  },
+  "page": {
+   "0": 169,
+   "1": 2,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "unreached": 1
+  }
+ },
+ "overall_max_try_per_smoke_run": {
+  "0": 135,
+  "1": 30,
+  "2": 5,
+  "3": 1,
+  "4": 0,
+  "5": 1
+ },
+ "per_target_instance_max_try": {
+  "manifest": {
+   "0": 143,
+   "5": 1,
+   "1": 26,
+   "2": 2
+  },
+  "file": {
+   "0": 844,
+   "1": 6,
+   "2": 4,
+   "3": 1
+  },
+  "page": {
+   "0": 169,
+   "1": 2
+  }
+ },
+ "targets_after_last_notyet": {
+  "manifest": {
+   "try1_passed": 26,
+   "try2_passed": 2,
+   "try5_failed": 1
+  },
+  "file": {
+   "try1_passed": 6,
+   "try2_passed": 4,
+   "try3_passed": 1
+  },
+  "page": {
+   "try1_passed": 2
+  }
+ },
+ "file_name_max_try": {
+  "cards.json|try1": 1,
+  "cards.json|try2": 1,
+  "core.json|try1": 5,
+  "core.json|try2": 1,
+  "core.json|try3": 1,
+  "text.json|try2": 2
+ },
+ "gaps_same_target_sec": {
+  "stats": {
+   "n": 12,
+   "min": 5.056,
+   "median": 5.215,
+   "max": 5.541
+  },
+  "hist": {
+   "<5.0": 0,
+   "5.0-5.5": 11,
+   "5.5-6.0": 1,
+   "6.0-8.0": 0,
+   ">=8.0": 0
+  }
+ },
+ "gaps_between_targets_sec": {
+  "stats": {
+   "n": 5,
+   "min": 5.428,
+   "median": 5.628,
+   "max": 6.733
+  },
+  "hist": {
+   "<5.0": 0,
+   "5.0-5.5": 1,
+   "5.5-6.0": 3,
+   "6.0-8.0": 1,
+   ">=8.0": 0
+  }
+ },
+ "sec_first_notyet_to_end_of_smoke": {
+  "stats": {
+   "n": 37,
+   "min": 6.582,
+   "median": 11.155,
+   "max": 31.476
+  },
+  "note": "first not-yet line to the Smoke passed line (passed) or the AssertionError line (failed); passed runs include the checks after the retries"
+ },
+ "sec_first_notyet_to_end_by_outcome": {
+  "assertion_failed": {
+   "n": 1,
+   "min": 25.301,
+   "median": 25.301,
+   "max": 25.301
+  },
+  "passed": {
+   "n": 36,
+   "min": 6.582,
+   "median": 11.014,
+   "max": 31.476
+  }
+ },
+ "sec_first_to_last_notyet": {
+  "stats": {
+   "n": 37,
+   "min": 0.0,
+   "median": 0.0,
+   "max": 23.166
+  }
+ },
+ "sec_first_to_last_notyet_runs_with_2plus_lines": {
+  "stats": {
+   "n": 8,
+   "min": 5.099,
+   "median": 8.183,
+   "max": 23.166
+  }
+ },
+ "sec_first_to_last_notyet_per_target": {
+  "stats": {
+   "n": 8,
+   "min": 5.099,
+   "median": 5.32,
+   "max": 20.248
+  }
+ },
+ "failed_smoke_runs": [
+  {
+   "run_id": 46548077022,
+   "job_id": 142314035465,
+   "wf": "collect.yml",
+   "job_name": "snapshot / deploy",
+   "date_utc": "2026-12-01",
+   "smoke_start_utc": "2026-12-01T01:14:19Z",
+   "outcome": "assertion_failed",
+   "fail_target": "/snapshot/manifest.json",
+   "fail_message": "served snapshot is not the one this run built",
+   "reached": [
+    "manifest"
+   ],
+   "last_try_of_fail_target": 5,
+   "is_served_snapshot_mismatch": true,
+   "sec_first_notyet_to_end": 25.301
+  }
+ ],
+ "anomalies": [],
+ "runs_with_notyet": [
+  {
+   "run_id": 46797696285,
+   "job_id": 143183601877,
+   "date_utc": "2026-12-02",
+   "outcome": "passed",
+   "overall_max_try": 2,
+   "n_files": 5,
+   "n_notyet_lines": 5,
+   "targets": {
+    "/snapshot/v/1ac7669b4fd2a02a/core.json": {
+     "max_try": 1,
+     "times": [
+      "03:18:47.411980"
+     ]
+    },
+    "/snapshot/v/1ac7669b4fd2a02a/cards.json": {
+     "max_try": 2,
+     "times": [
+      "03:18:53.180321",
+      "03:18:58.568763"
+     ]
+    },
+    "/snapshot/v/1ac7669b4fd2a02a/text.json": {
+     "max_try": 2,
+     "times": [
+      "03:19:05.301836",
+      "03:19:10.578060"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 31.476,
+   "sec_first_to_last_notyet": 23.166
+  },
+  {
+   "run_id": 46781846093,
+   "job_id": 143130091805,
+   "date_utc": "2026-12-02",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/": {
+     "max_try": 1,
+     "times": [
+      "01:14:50.542010"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 6.796,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 46548077022,
+   "job_id": 142314035465,
+   "date_utc": "2026-12-01",
+   "outcome": "assertion_failed",
+   "overall_max_try": 5,
+   "n_files": null,
+   "n_notyet_lines": 5,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 5,
+     "times": [
+      "01:14:19.456545",
+      "01:14:24.518074",
+      "01:14:29.574389",
+      "01:14:34.645937",
+      "01:14:39.704507"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 25.301,
+   "sec_first_to_last_notyet": 20.248
+  },
+  {
+   "run_id": 46355002690,
+   "job_id": 141640561386,
+   "date_utc": "2026-11-30",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "05:04:24.002742"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.527,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 46348787696,
+   "job_id": 141623681452,
+   "date_utc": "2026-11-30",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "04:13:55.675081"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.508,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 46342583498,
+   "job_id": 141603476229,
+   "date_utc": "2026-11-30",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "03:11:14.752766"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.575,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 45738105492,
+   "job_id": 139642715186,
+   "date_utc": "2026-11-26",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "02:17:11.610250"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.375,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 45542115703,
+   "job_id": 138969374859,
+   "date_utc": "2026-11-25",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/v/2067551e6d314c40/core.json": {
+     "max_try": 1,
+     "times": [
+      "04:14:46.675580"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.095,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 45535166579,
+   "job_id": 138946564424,
+   "date_utc": "2026-11-25",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "03:13:44.819891"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.545,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 45528299398,
+   "job_id": 138924076527,
+   "date_utc": "2026-11-25",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "02:17:16.178925"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.539,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 45321913546,
+   "job_id": 138208806376,
+   "date_utc": "2026-11-24",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "04:16:19.018009"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.779,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 45314925980,
+   "job_id": 138186209560,
+   "date_utc": "2026-11-24",
+   "outcome": "passed",
+   "overall_max_try": 2,
+   "n_files": 5,
+   "n_notyet_lines": 2,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 2,
+     "times": [
+      "03:18:33.651679",
+      "03:18:38.750569"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 18.098,
+   "sec_first_to_last_notyet": 5.099
+  },
+  {
+   "run_id": 45108041233,
+   "job_id": 137479084614,
+   "date_utc": "2026-11-23",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "04:15:54.993739"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 12.348,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44968331834,
+   "job_id": 137047542669,
+   "date_utc": "2026-11-22",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "01:21:06.215518"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.715,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44841926436,
+   "job_id": 136659624285,
+   "date_utc": "2026-11-21",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "00:42:54.962088"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.713,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44674325097,
+   "job_id": 136086598347,
+   "date_utc": "2026-11-20",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "04:48:33.652211"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.321,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44660707370,
+   "job_id": 136045659681,
+   "date_utc": "2026-11-20",
+   "outcome": "passed",
+   "overall_max_try": 2,
+   "n_files": 5,
+   "n_notyet_lines": 2,
+   "targets": {
+    "/snapshot/v/69e3c74d5e82acf3/text.json": {
+     "max_try": 2,
+     "times": [
+      "02:58:00.796206",
+      "02:58:06.128104"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 14.388,
+   "sec_first_to_last_notyet": 5.332
+  },
+  {
+   "run_id": 44653527652,
+   "job_id": 136022350786,
+   "date_utc": "2026-11-20",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/v/c146f8b5cf61ab24/core.json": {
+     "max_try": 1,
+     "times": [
+      "01:57:12.111617"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.199,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44648626987,
+   "job_id": 136007075744,
+   "date_utc": "2026-11-20",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "01:21:06.313565"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.428,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44431192025,
+   "job_id": 135256227784,
+   "date_utc": "2026-11-19",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "01:10:51.106614"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.872,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44239748219,
+   "job_id": 134588381741,
+   "date_utc": "2026-11-18",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "05:09:40.191287"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 12.282,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44232854072,
+   "job_id": 134568817860,
+   "date_utc": "2026-11-18",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "04:19:13.174652"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 12.082,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 43998216514,
+   "job_id": 133763688514,
+   "date_utc": "2026-11-17",
+   "outcome": "passed",
+   "overall_max_try": 2,
+   "n_files": 5,
+   "n_notyet_lines": 2,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 2,
+     "times": [
+      "02:18:50.222242",
+      "02:18:55.375520"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 17.348,
+   "sec_first_to_last_notyet": 5.153
+  },
+  {
+   "run_id": 43794265967,
+   "job_id": 133065340048,
+   "date_utc": "2026-11-16",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "03:19:33.161605"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.155,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 43542662546,
+   "job_id": 132293556674,
+   "date_utc": "2026-11-14",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "02:22:21.821999"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.799,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 43536493895,
+   "job_id": 132274108246,
+   "date_utc": "2026-11-14",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "01:21:58.791938"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.324,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 43136895498,
+   "job_id": 130920857315,
+   "date_utc": "2026-11-12",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "02:18:11.960153"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.774,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 42730965338,
+   "job_id": 129557430557,
+   "date_utc": "2026-11-10",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "01:20:21.352792"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 8.869,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 42563722648,
+   "job_id": 128989492830,
+   "date_utc": "2026-11-09",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/v/fa051ad8af2c7abf/core.json": {
+     "max_try": 1,
+     "times": [
+      "05:14:01.299287"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 9.367,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 42157095780,
+   "job_id": 127699935452,
+   "date_utc": "2026-11-06",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/v/de1d2602eb5ae00b/cards.json": {
+     "max_try": 1,
+     "times": [
+      "04:04:18.018101"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 8.696,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 41969651207,
+   "job_id": 127061856855,
+   "date_utc": "2026-11-05",
+   "outcome": "passed",
+   "overall_max_try": 2,
+   "n_files": 5,
+   "n_notyet_lines": 3,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "05:17:58.343530"
+     ]
+    },
+    "/snapshot/v/181c1e884b664def/core.json": {
+     "max_try": 2,
+     "times": [
+      "05:18:03.771569",
+      "05:18:09.080622"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 20.189,
+   "sec_first_to_last_notyet": 10.737
+  },
+  {
+   "run_id": 41950874283,
+   "job_id": 127001420787,
+   "date_utc": "2026-11-05",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "02:15:50.013352"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 10.721,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 41379204030,
+   "job_id": 125072263456,
+   "date_utc": "2026-11-02",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "03:18:23.653811"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 9.832,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 46544852145,
+   "job_id": 142292762687,
+   "date_utc": "2026-12-01",
+   "outcome": "passed",
+   "overall_max_try": 3,
+   "n_files": 5,
+   "n_notyet_lines": 4,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "00:35:43.285241"
+     ]
+    },
+    "/snapshot/v/cd323527a5884169/core.json": {
+     "max_try": 3,
+     "times": [
+      "00:35:48.811474",
+      "00:35:54.155657",
+      "00:35:59.696332"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 25.947,
+   "sec_first_to_last_notyet": 16.411
+  },
+  {
+   "run_id": 44842829087,
+   "job_id": 136664684397,
+   "date_utc": "2026-11-21",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 2,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "00:53:12.277750"
+     ]
+    },
+    "/snapshot/v/a93809534678ec38/core.json": {
+     "max_try": 1,
+     "times": [
+      "00:53:17.906109"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 15.047,
+   "sec_first_to_last_notyet": 5.628
+  },
+  {
+   "run_id": 44644635869,
+   "job_id": 135983980234,
+   "date_utc": "2026-11-20",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/": {
+     "max_try": 1,
+     "times": [
+      "00:28:26.965810"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 6.582,
+   "sec_first_to_last_notyet": 0.0
+  },
+  {
+   "run_id": 44209235030,
+   "job_id": 134483034327,
+   "date_utc": "2026-11-18",
+   "outcome": "passed",
+   "overall_max_try": 1,
+   "n_files": 5,
+   "n_notyet_lines": 1,
+   "targets": {
+    "/snapshot/manifest.json": {
+     "max_try": 1,
+     "times": [
+      "00:49:58.736300"
+     ]
+    }
+   },
+   "sec_first_notyet_to_end": 11.814,
+   "sec_first_to_last_notyet": 0.0
+  }
+ ],
+ "smoke_runs_without_notyet": [
+  143207967687,
+  143157054245,
+  141584399002,
+  141564867854,
+  141230891922,
+  141219601670,
+  141205832078,
+  141191294081,
+  141180022991,
+  140870326006,
+  140858401360,
+  140843614834,
+  140828289952,
+  140813059459,
+  140320335110,
+  140304947242,
+  140286735092,
+  140268009375,
+  140250145422,
+  139701791563,
+  139684892236,
+  139664675485,
+  139621271210,
+  138987238771,
+  138900232619,
+  138227464188,
+  138162361750,
+  138137908448,
+  137495517491,
+  137460622349,
+  137443304140,
+  137425396275,
+  137098201480,
+  137087229687,
+  137073096664,
+  137061767180,
+  136721046472,
+  136709648610,
+  136692513604,
+  136675618681,
+  136068315910,
+  135352199931,
+  135329895851,
+  135307061811,
+  135281251569,
+  134546095258,
+  134522268155,
+  134498949117,
+  133831569444,
+  133810154937,
+  133787218168,
+  133739037074,
+  133102999305,
+  133084168779,
+  133046105767,
+  133029299887,
+  132704039267,
+  132694939287,
+  132681273222,
+  132666952271,
+  132651770110,
+  132337884050,
+  132326760268,
+  132310811880,
+  131699971688,
+  131681583151,
+  131660566602,
+  131637056552,
+  131613668743,
+  130983156664,
+  130965124268,
+  130943672151,
+  130898835581,
+  130331064666,
+  130316008647,
+  130293796238,
+  130272916694,
+  130248611399,
+  129624525432,
+  129603643982,
+  129581424031,
+  128975137764,
+  128958141457,
+  128939949608,
+  128924197914,
+  128633985041,
+  128621571084,
+  128609426230,
+  128598373004,
+  128585076255,
+  128309327074,
+  128295978910,
+  128282190297,
+  128266514008,
+  128249543811,
+  127719242314,
+  127680136470,
+  127659772895,
+  127637502838,
+  127041407565,
+  127021160285,
+  126979342310,
+  126419342705,
+  126401608294,
+  126382310247,
+  126362649008,
+  126341625561,
+  126317180935,
+  125735178014,
+  125717217141,
+  125701310604,
+  125681005944,
+  125660039254,
+  125186159063,
+  125162705112,
+  125142218926,
+  125123010295,
+  125105452078,
+  125088668974,
+  124949004401,
+  124913403461,
+  124897910862,
+  124882473653,
+  124791395928,
+  124779791377,
+  139602146940,
+  138881491995,
+  138119060689,
+  137410597334,
+  137034973349,
+  135237188966,
+  133715357558,
+  133012636746,
+  129534646283,
+  125639868364
+ ],
+ "control": {
+  "minus5": {
+   "what": "delete the `not yet (try 5)` line of the failed job",
+   "job": "142314035465",
+   "full_set_diff": [
+    [
+     "/notyet_lines_in_smoke_runs",
+     54,
+     53
+    ],
+    [
+     "/overall_max_try_per_smoke_run/4",
+     0,
+     1
+    ],
+    [
+     "/overall_max_try_per_smoke_run/5",
+     1,
+     0
+    ],
+    [
+     "/per_run_kind_max_try/manifest/4",
+     0,
+     1
+    ],
+    [
+     "/per_run_kind_max_try/manifest/5",
+     1,
+     0
+    ],
+    [
+     "/per_target_instance_max_try/manifest/4",
+     null,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/manifest/5",
+     1,
+     null
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try4_failed",
+     null,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try5_failed",
+     1,
+     null
+    ]
+   ],
+   "single_log_diff": [
+    [
+     "/notyet_lines_in_smoke_runs",
+     5,
+     4
+    ],
+    [
+     "/overall_max_try_per_smoke_run/4",
+     0,
+     1
+    ],
+    [
+     "/overall_max_try_per_smoke_run/5",
+     1,
+     0
+    ],
+    [
+     "/per_run_kind_max_try/manifest/4",
+     0,
+     1
+    ],
+    [
+     "/per_run_kind_max_try/manifest/5",
+     1,
+     0
+    ],
+    [
+     "/per_target_instance_max_try/manifest/4",
+     null,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/manifest/5",
+     1,
+     null
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try4_failed",
+     null,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try5_failed",
+     1,
+     null
+    ]
+   ]
+  },
+  "plus6": {
+   "what": "plant one `not yet (try 6)` line (synthetic time 01:14:44.75) after the try 5 line",
+   "job": "142314035465",
+   "full_set_diff": [
+    [
+     "/anomalies_count",
+     0,
+     1
+    ],
+    [
+     "/notyet_lines_in_smoke_runs",
+     54,
+     55
+    ],
+    [
+     "/overall_max_try_per_smoke_run/5",
+     1,
+     0
+    ],
+    [
+     "/overall_max_try_per_smoke_run/>5",
+     null,
+     1
+    ],
+    [
+     "/per_run_kind_max_try/manifest/5",
+     1,
+     0
+    ],
+    [
+     "/per_run_kind_max_try/manifest/>5",
+     null,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/manifest/5",
+     1,
+     null
+    ],
+    [
+     "/per_target_instance_max_try/manifest/>5",
+     null,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try5_failed",
+     1,
+     null
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try6_failed",
+     null,
+     1
+    ]
+   ],
+   "single_log_diff": [
+    [
+     "/anomalies_count",
+     0,
+     1
+    ],
+    [
+     "/notyet_lines_in_smoke_runs",
+     5,
+     6
+    ],
+    [
+     "/overall_max_try_per_smoke_run/5",
+     1,
+     0
+    ],
+    [
+     "/overall_max_try_per_smoke_run/>5",
+     null,
+     1
+    ],
+    [
+     "/per_run_kind_max_try/manifest/5",
+     1,
+     0
+    ],
+    [
+     "/per_run_kind_max_try/manifest/>5",
+     null,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/manifest/5",
+     1,
+     null
+    ],
+    [
+     "/per_target_instance_max_try/manifest/>5",
+     null,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try5_failed",
+     1,
+     null
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try6_failed",
+     null,
+     1
+    ]
+   ]
+  },
+  "minus1": {
+   "what": "delete the only `not yet (try 1)` line of job 125072263456",
+   "job": "125072263456",
+   "full_set_diff": [
+    [
+     "/notyet_lines_in_smoke_runs",
+     54,
+     53
+    ],
+    [
+     "/overall_max_try_per_smoke_run/0",
+     135,
+     136
+    ],
+    [
+     "/overall_max_try_per_smoke_run/1",
+     30,
+     29
+    ],
+    [
+     "/per_run_kind_max_try/manifest/0",
+     143,
+     144
+    ],
+    [
+     "/per_run_kind_max_try/manifest/1",
+     26,
+     25
+    ],
+    [
+     "/per_target_instance_max_try/manifest/0",
+     143,
+     144
+    ],
+    [
+     "/per_target_instance_max_try/manifest/1",
+     26,
+     25
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try1_passed",
+     26,
+     25
+    ]
+   ],
+   "single_log_diff": [
+    [
+     "/notyet_lines_in_smoke_runs",
+     1,
+     0
+    ],
+    [
+     "/overall_max_try_per_smoke_run/0",
+     0,
+     1
+    ],
+    [
+     "/overall_max_try_per_smoke_run/1",
+     1,
+     0
+    ],
+    [
+     "/per_run_kind_max_try/manifest/0",
+     0,
+     1
+    ],
+    [
+     "/per_run_kind_max_try/manifest/1",
+     1,
+     0
+    ],
+    [
+     "/per_target_instance_max_try/manifest/0",
+     null,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/manifest/1",
+     1,
+     null
+    ],
+    [
+     "/targets_after_last_notyet/manifest/try1_passed",
+     1,
+     null
+    ]
+   ]
+  },
+  "plus5_in_passing": {
+   "what": "plant a `text.json: not yet (try 5)` line after its try 2 line in a passing job (143183601877): the run still ends in Smoke passed",
+   "job": "143183601877",
+   "full_set_diff": [
+    [
+     "/anomalies_count",
+     0,
+     1
+    ],
+    [
+     "/notyet_lines_in_smoke_runs",
+     54,
+     55
+    ],
+    [
+     "/overall_max_try_per_smoke_run/2",
+     5,
+     4
+    ],
+    [
+     "/overall_max_try_per_smoke_run/5",
+     1,
+     2
+    ],
+    [
+     "/per_run_kind_max_try/file/2",
+     3,
+     2
+    ],
+    [
+     "/per_run_kind_max_try/file/5",
+     0,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/file/2",
+     4,
+     3
+    ],
+    [
+     "/per_target_instance_max_try/file/5",
+     null,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/file/try2_passed",
+     4,
+     3
+    ],
+    [
+     "/targets_after_last_notyet/file/try5_passed",
+     null,
+     1
+    ]
+   ],
+   "single_log_diff": [
+    [
+     "/anomalies_count",
+     0,
+     1
+    ],
+    [
+     "/notyet_lines_in_smoke_runs",
+     5,
+     6
+    ],
+    [
+     "/overall_max_try_per_smoke_run/2",
+     1,
+     0
+    ],
+    [
+     "/overall_max_try_per_smoke_run/5",
+     0,
+     1
+    ],
+    [
+     "/per_run_kind_max_try/file/2",
+     1,
+     0
+    ],
+    [
+     "/per_run_kind_max_try/file/5",
+     0,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/file/2",
+     2,
+     1
+    ],
+    [
+     "/per_target_instance_max_try/file/5",
+     null,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/file/try2_passed",
+     2,
+     1
+    ],
+    [
+     "/targets_after_last_notyet/file/try5_passed",
+     null,
+     1
+    ]
+   ]
+  }
+ },
+ "control_run_at": "2026-12-02T04:41:14Z",
+ "control_grep": {
+  "command_files": "cd logs && grep -c \"not yet (try\" *.log | grep -v \":0$\" | wc -l",
+  "files_with_notyet": 37,
+  "command_lines": "cat logs/*.log | grep -c \"not yet (try\"",
+  "notyet_lines": 54
+ }
+}
