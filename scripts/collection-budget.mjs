@@ -33,11 +33,12 @@ export const BUDGET=Object.freeze({
                        // production-size D1 on 2026-10-18 (3,481 + 525 + 582); since then the Jalan bath
                        // claim (docs/C07-20261019.md) reads more as details are completed. Measure again
                        // after that query is fixed and lower the value by the rules written then.
- snapshotReads:168000, // 2026-10-18: set from a snapshot build of 122,302 rows (23,784 hotels, after
-                       // P04) plus 10,000 for D07's names (D07-20261019.md) and two days of hotel
-                       // growth (5.73 rows a hotel, 3,051 hotels on 10-17). Builds read 155,113-157,293
-                       // rows on 11-16..11-22 (docs/C07R-20261123.md V2); that document's rule keeps
-                       // 168,000 while the largest build times 1.05 stays under it
+ snapshotReads:169000, // 2026-12-02 (C10): raised from 168,000 by the V2 rule of docs/C07R-20261123.md
+                       // (`Nmax * 1.05 <= 168,000` keeps it, else `ceil(Nmax * 1.05 / 1000) * 1000`).
+                       // The snapshot build of run 46805147547, job 143207967687 (collect.yml, finished
+                       // 2026-12-02T04:17Z) read 160,447 rows (26,912 hotels, 204 queries): 160,447 * 1.05 =
+                       // 168,469.35 > 168,000, so 169,000. The builds read 155,113-157,293 rows on
+                       // 11-16..11-22 and 158,738 on 11-26 (C07R), growing about 250-360 rows a day.
  runReads:100          // 2026-10-20 (C07 plan 2): a run's own preparation and readback (9 + 14 rows on
                        // the 10-18 D1) and, in its snapshot deploy, the counter and sequence read and the
                        // stored count (4 + 10 rows, docs/evidence/c07-20261019/progress-normal.json). The run-end queue

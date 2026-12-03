@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {BUDGET,budgetToday,pagesFor} from './collection-budget.mjs';
 
 // The measured costs (2026-10-18, after C04 and P04; the reads of a page 2026-11-23, C07R) and the share of each free limit.
-assert.deepEqual({...BUDGET},{maxPages:120,fallbackPages:16,minPages:16,share:0.85,writesPerPage:185,readsPerPage:6100,snapshotReads:168000,runReads:100});
+assert.deepEqual({...BUDGET},{maxPages:120,fallbackPages:16,minPages:16,share:0.85,writesPerPage:185,readsPerPage:6100,snapshotReads:169000,runReads:100});
 
 // A fresh day: the cap. Nothing recorded yet counts as zero (an authorised query with no rows).
 assert.equal(pagesFor({rowsRead:0,rowsWritten:0}).pages,120);
@@ -23,7 +23,8 @@ assert.equal(pagesFor({rowsRead:3_170_016,rowsWritten:77_828}).pages,38);
 // costliest of the 10 intervals of 120 pages on 11-20..11-22, 6,065.9, docs/C07R-20261123.md, with the one
 // interval that held the 00:13Z backup (8,652.6) left out; 4,588 on 2026-10-18); and what the budget sets
 // aside for the run's own reads and its stored count's (runReads, C07 plan 2) and for the snapshot after the
-// run (snapshotReads: its builds read 155,113-157,293 rows on 11-16..11-22, docs/C07R-20261123.md).
+// run (snapshotReads: its builds read 155,113-157,293 rows on 11-16..11-22, docs/C07R-20261123.md, and 160,447 on
+// 2026-12-02, run 46805147547 job 143207967687).
 // A run of 0 pages skips the collector and the snapshot.
 for(let written=0;written<=85_000;written++){
  const {pages}=pagesFor({rowsRead:0,rowsWritten:written});
@@ -35,18 +36,19 @@ for(let read=0;read<=4_250_000;read++){
  assert.ok(pages===0||read+pages*READS_A_PAGE+BUDGET.snapshotReads+BUDGET.runReads<=4_250_000,'reads '+read);
 }
 // The repeated check above takes its fixed term from BUDGET, so it only judges readsPerPage. What BUDGET sets aside
-// for the snapshot and the run must still cover the costliest snapshot build of 11-16..11-22 (157,293 rows,
-// docs/C07R-20261123.md) and the run's own 9 + 14 + 4 + 10 reads (C07 plan 2).
-assert.ok(BUDGET.snapshotReads>=157_293&&BUDGET.runReads>=9+14+4+10,'the budget sets aside the costliest snapshot build and the run itself');
-// Reads decide: 4,250,000 - 3,800,000 - 168,000 - 100 = 281,900 rows -> 46 pages.
+// for the snapshot and the run must still cover the costliest snapshot build measured (160,447 rows on 2026-12-02, run
+// 46805147547 job 143207967687) with the 5% margin of the V2 rule of docs/C07R-20261123.md (160,447 * 1.05 = 168,469.35),
+// and the run's own 9 + 14 + 4 + 10 reads (C07 plan 2).
+assert.ok(BUDGET.snapshotReads>=160_447*1.05&&BUDGET.runReads>=9+14+4+10,'the budget sets aside the costliest snapshot build with its 5% margin and the run itself');
+// Reads decide: 4,250,000 - 3,800,000 - 169,000 - 100 = 280,900 rows -> 46 pages.
 assert.equal(pagesFor({rowsRead:3_800_000,rowsWritten:0}).pages,46);
 // 2026-10-13 05:36Z (87,579 written): over 85% of the writes, so the run skips.
 assert.equal(pagesFor({rowsRead:1_647_393,rowsWritten:87_579}).pages,0);
 assert.equal(pagesFor({rowsRead:4_200_000,rowsWritten:0}).pages,0);
 // C04 follow-up: a run of 1-15 pages takes 0 and says why; 16 pages still run.
-// Reads: 4,250,000 - 3,984,300 - 168,100 = 97,600 rows -> 16 pages; 1 row more -> 15 -> 0.
-assert.equal(pagesFor({rowsRead:3_984_300,rowsWritten:0}).pages,16);
-assert.deepEqual(pagesFor({rowsRead:3_984_301,rowsWritten:0}),{pages:0,reason:'today 0 rows written, 3984301 read; writes allow 459 pages, reads 15, cap 120; under 16 pages: skipped'});
+// Reads: 4,250,000 - 3,983,300 - 169,100 = 97,600 rows -> 16 pages; 1 row more -> 15 -> 0.
+assert.equal(pagesFor({rowsRead:3_983_300,rowsWritten:0}).pages,16);
+assert.deepEqual(pagesFor({rowsRead:3_983_301,rowsWritten:0}),{pages:0,reason:'today 0 rows written, 3983301 read; writes allow 459 pages, reads 15, cap 120; under 16 pages: skipped'});
 // Writes: 85,000 - 82,040 = 2,960 rows -> 16 pages; 82,041 -> 15 -> 0.
 assert.equal(pagesFor({rowsRead:0,rowsWritten:82_040}).pages,16);
 assert.equal(pagesFor({rowsRead:0,rowsWritten:82_041}).pages,0);
