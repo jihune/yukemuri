@@ -1,6 +1,7 @@
 // cloudflare-smoke.mjs against a local stand-in for the public Worker: the
 // keyed check uses the collector release (no D1), the static checks retry
-// while a new version spreads, and a wrong or stale deploy fails. No network.
+// while a new version spreads (TRIES reads, C10: 6 reads over 25 s were too few on
+// 2026-12-01), and a wrong or stale deploy fails after the last read. No network.
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
 import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
@@ -8,6 +9,8 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 
+// TRIES: the reads of one static check in scripts/cloudflare-smoke.mjs before it fails.
+const TRIES=36;
 const ORIGIN='https://yukemuri.smoke-check.workers.dev',KEY='smoke-check-key-0123456789',ID='0123456789abcdef',OLD='fedcba9876543210';
 const PAGE=`<main data-first-page="${ID}"><h3 class="card-title">A</h3></main>`,OLD_PAGE=PAGE.replace('<main ','<main data-version="old" ');
 let state,requests=[];
@@ -35,7 +38,7 @@ const server=createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const folder=mkdtempSync(join(tmpdir(),'smoke-check-')),preload=join(folder,'preload.mjs'),built=join(folder,'manifest.json'),page=join(folder,'index.html');
 writeFileSync(built,JSON.stringify({format:1,id:ID,hotels:2}));writeFileSync(page,PAGE);
-// Route the Worker origin to the stand-in and keep the 5-second retry short.
+// Route the Worker origin to the stand-in and keep the 5-second retry short (10 ms).
 writeFileSync(preload,`const real=globalThis.fetch;globalThis.fetch=(u,i)=>real(String(u).replace(${JSON.stringify(ORIGIN)},'http://127.0.0.1:${server.address().port}'),i);
 const t=globalThis.setTimeout;globalThis.setTimeout=(f,ms,...a)=>t(f,Math.min(ms,10),...a);`);
 const smoke=env=>new Promise(done=>{const child=spawn(process.execPath,['--import',preload,resolve('scripts/cloudflare-smoke.mjs'),ORIGIN],{env:{PATH:process.env.PATH,YUKEMURI_CRAWL_ACCESS_KEY:KEY,SNAPSHOT_ID:ID,SNAPSHOT_MANIFEST:built,SNAPSHOT_PAGE:page,...env}});let out='';child.stdout.on('data',d=>out+=d);child.stderr.on('data',d=>out+=d);child.on('close',code=>done({code,out}))});
@@ -46,13 +49,20 @@ try{
  assert(!r.out.includes(KEY),'key never printed');
  reset({staleManifest:3});r=await smoke();
  assert.equal(r.code,0,r.out);assert.equal(requests.filter(p=>p==='/snapshot/manifest.json').length,4,'retried until the new snapshot was served');
- reset({staleManifest:20});r=await smoke();assert.notEqual(r.code,0,'an old snapshot after 6 tries fails');
+ // The previous snapshot until the last read allowed, then the new one: passes; one read longer: fails.
+ reset({staleManifest:TRIES-1});r=await smoke();
+ assert.equal(r.code,0,r.out);assert.equal(requests.filter(p=>p==='/snapshot/manifest.json').length,TRIES,'the new snapshot on the last read passes');
+ // The previous snapshot for good: a snapshot that is not this run's fails after exactly TRIES reads, not before.
+ reset({staleManifest:TRIES});r=await smoke();assert.notEqual(r.code,0,'an old snapshot on every read fails');
+ assert.match(r.out,/served snapshot is not the one this run built/);assert.equal(requests.filter(p=>p==='/snapshot/manifest.json').length,TRIES,'failed after TRIES reads');
  reset({stalePage:3});r=await smoke();
  assert.equal(r.code,0,r.out);assert.equal(requests.filter(p=>p==='/').length,4,'retried until the static page of this run was served');
- reset({stalePage:20});r=await smoke();assert.notEqual(r.code,0,'another version\'s static page after 6 tries fails (same snapshot id)');
+ reset({stalePage:TRIES});r=await smoke();assert.notEqual(r.code,0,'another version\'s static page on every read fails (same snapshot id)');
+ assert.equal(requests.filter(p=>p==='/').length,TRIES,'failed after TRIES reads');
  reset({staleCore:3});r=await smoke();
  assert.equal(r.code,0,r.out);assert.equal(requests.filter(p=>p==='/snapshot/core.json').length,4,'retried while the file was the HTML fallback');
- reset({staleCore:20});r=await smoke();assert.notEqual(r.code,0,'a file still served as HTML after 6 tries fails');
+ reset({staleCore:TRIES});r=await smoke();assert.notEqual(r.code,0,'a file served as HTML on every read fails');
+ assert.equal(requests.filter(p=>p==='/snapshot/core.json').length,TRIES,'failed after TRIES reads');
  reset({staleRelease:true});r=await smoke();assert.notEqual(r.code,0,'a release built for another origin fails');
  reset({detail:500});r=await smoke();assert.notEqual(r.code,0,'a failing detail fails');
  assert(agents.every(a=>/^Mozilla\/5\.0 \(compatible; YukemuriSmoke\//.test(a)||/^YukemuriCatalogUpdater\//.test(a)||a==='node'),'public checks name a browser-style agent');

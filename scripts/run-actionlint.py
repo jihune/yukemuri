@@ -12,6 +12,8 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +35,18 @@ def binary():
     if path.is_file():
         return path
     url = f'https://github.com/rhysd/actionlint/releases/download/v{VERSION}/actionlint_{VERSION}_{target}.tar.gz'
-    with urllib.request.urlopen(url, timeout=60) as response:
-        archive = response.read()
+    # The release address redirects to a signed one that has answered 'HTTP Error 618: jwt:expired'
+    # (collect.yml run 46692990835, 2026-12-01), so a failed download is tried again: 4 tries, 5, 10 and 15 s apart.
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                archive = response.read()
+            break
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 4:
+                raise
+            print(f'actionlint download failed ({error}); try {attempt} of 4, waiting {5 * attempt} s', file=sys.stderr)
+            time.sleep(5 * attempt)
     if hashlib.sha256(archive).hexdigest() != SHA256[target]:
         raise SystemExit('actionlint download does not match the pinned SHA-256')
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -24,9 +24,12 @@ const get=async(path,headers={})=>{
  const response=await fetch(origin+path,{headers:{Accept:'application/json','User-Agent':AGENT,...headers},redirect:'manual',signal:AbortSignal.timeout(60_000)});
  return {status:response.status,robots:response.headers.get('X-Robots-Tag'),body:/json/.test(response.headers.get('Content-Type')??'')?await response.json():await response.text()};
 };
-// A new version can take a few seconds to reach every location: retry the
-// static checks briefly (6 tries, 5 s apart) before failing.
-const retry=async(label,read,ok)=>{for(let attempt=1;;attempt++){const value=await read();if(ok(value)||attempt>=6)return value;console.log(`${label}: not yet (try ${attempt}), retrying`);await new Promise(r=>setTimeout(r,5000))}};
+// A new version can take a while to reach every location: retry each static
+// check (TRIES reads, GAP_MS apart) before failing. On 2026-12-01 six reads over 25 s all
+// returned the previous manifest (run 46548077022, job 142314035465). A snapshot that
+// really differs still fails, after the last read.
+const TRIES=36,GAP_MS=5000;
+const retry=async(label,read,ok)=>{for(let attempt=1;;attempt++){const value=await read();if(ok(value)||attempt>=TRIES)return value;console.log(`${label}: not yet (try ${attempt}), retrying`);await new Promise(r=>setTimeout(r,GAP_MS))}};
 // The search snapshot is a static asset: the manifest of this deploy and its files.
 const manifest=await retry('/snapshot/manifest.json',()=>get('/snapshot/manifest.json'),m=>m.status===200&&m.body?.id===expectedId);
 assert.equal(manifest.status,200,'/snapshot/manifest.json status '+manifest.status);
