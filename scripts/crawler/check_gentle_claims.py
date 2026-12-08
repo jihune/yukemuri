@@ -405,7 +405,7 @@ class SiteAnswerChecks(CollectorRun):
   self.assertEqual(sorted(saved),sorted([jd[2],jd[5]]))
 
  def test_a_round_that_takes_no_page_after_an_answer_without_json_ends_the_run_with_an_error(self):
-  message='no page was reported since a Site answer had no JSON, and this round took none'
+  message='got no JSON answer and nothing resolved it, and this round took no page'
   # One claim answered without JSON and no other group has a page: the run used to end quietly with exit code 0.
   jd=pages('jalan',3)
   _,saved,_,_=self.run_collector({('jalan','detail'):jd},['--gentle','--max-pages','20'],not_json={('POST',('jalan','detail')):['x']*3},catch=True)
@@ -417,6 +417,12 @@ class SiteAnswerChecks(CollectorRun):
   self.assertIsInstance(self.stopped,RuntimeError);self.assertIn(message,str(self.stopped))
   self.assertEqual(saved,[],'nothing was reported to the Site')
   # A page reported after the failed claim ends the trouble: test_a_claim_answered_without_json_three_times_is_asked_again_in_the_next_round.
+  # So does the failed group's own JSON answer that its queue is empty (exhausted), though no page is left to report: the last
+  # group of the round fails its claim after the only page was reported, and the next round finds every queue empty. Another
+  # group's empty answer does not resolve it: the first case above has one.
+  td=pages('trip',1)
+  _,saved,_,_=self.run_collector({('trip','detail'):td},['--gentle','--max-pages','20'],not_json={('POST',('jalan','localnames')):['x']*3},catch=True)
+  self.assertIsNone(self.stopped,'the failed group is asked again, answers that it has no page, and the run ends as it ran out of pages');self.assertEqual(saved,td)
 
  def test_access_errors_and_waits_are_not_answers_without_json(self):
   # A 403 on a report still ends the run at once (no second try), as before (PageFailureChecks).
