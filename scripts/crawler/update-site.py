@@ -57,10 +57,15 @@ site_opener=urllib.request.build_opener(NoSiteRedirect())
 # json.loads could not read, and the run ended) is a transient failure like a 5xx: the same claim or
 # report is sent again, which the Worker takes (a claim by its token, a report by its claimToken).
 # Three tries without JSON raise SiteResponseError, and the caller leaves that one claim or page to
-# its lease; the run goes on. site_not_json counts such answers in a row per method (a claim is a POST,
-# the report of a page a PUT: the claims that succeed between failing reports must not hide them).
+# its lease; the run goes on. A report that was not saved keeps its page's lease, and the Worker gives a
+# provider one live lease at a time (lib/crawl-queue.ts), so that provider gets no new page for up to
+# the lease (180 s) while the other one goes on. site_not_json counts such answers in a row per method
+# (a claim is a POST, the report of a page a PUT: the claims that succeed between failing reports must
+# not hide them). site_trouble says that a claim or report went unanswered and no page has been reported
+# since: a round that takes no page then ends the run with an error instead of quietly with exit code 0.
 class SiteResponseError(Exception):pass
 site_not_json={}
+site_trouble={'since_page':False}
 def api(path,payload=None,method=None):
  body=json.dumps(payload,ensure_ascii=False).encode() if payload is not None else None
  headers={**site_headers,'Content-Type':'application/json'}
@@ -158,7 +163,7 @@ def site_answer_without_json(method,stage,url=None):
  # reported for it: a page keeps its claim until the lease ends and is claimed again, what the Site saved stays.
  # Three in a row of one method end the run, so a Site that keeps answering this way shows; a JSON answer of that
  # method starts its count again.
- site_not_json[method]=site_not_json.get(method,0)+1
+ site_not_json[method]=site_not_json.get(method,0)+1;site_trouble['since_page']=True
  print(json.dumps(dict(sourceDiagnostic=True,reason='site_response_not_json',stage=stage,method=method,inARow=site_not_json[method],**({'url':url} if url else {}))),flush=True)
  if site_not_json[method]>=UNEXPECTED_IN_A_ROW:raise RuntimeError(f'{site_not_json[method]} Site answers to {method} requests in a row without JSON; the run stops so the cause shows')
 class QueueUrlUnsupported(Exception):pass
@@ -251,11 +256,15 @@ while completed<args.max_pages:
     bug=True;name=f'site_contract_{error.code}'
     print(json.dumps(dict(sourceDiagnostic=True,url=url,reason=name,httpStatus=error.code,stage='site_put',observations=len(payload['observations']),links=len(payload['links']))),flush=True)
     payload=dict(url=url,observations=[],links=[],claimToken=job['lease_token'],**contract_failure(name,job['attempts']))
-    result=api('/api/crawl',payload)
-   except SiteResponseError:
-    # C11: no JSON answer to the report in three tries: this page stays unreported (see site_answer_without_json).
-    site_answer_without_json('PUT','site_report',url);result=None
-   if result is not None:
+    try:result=api('/api/crawl',payload)
+    except SiteResponseError:result=None
+   except SiteResponseError:result=None
+   if result is None:
+    # C11: no JSON answer to the report in three tries, or to the failure report after a refused one: this page stays
+    # unreported (see site_answer_without_json).
+    site_answer_without_json('PUT','site_report',url)
+   else:
+    site_trouble['since_page']=False
     if payload['status']=='done' and result['accepted'] and payload['observations'] and not first_written:first_written=result.get('readbackId') or payload['observations'][0]['id']
     print(json.dumps(dict(url=url,status=payload['status'],reason=payload.get('error'),providerCooldownSeconds=payload.get('providerCooldownSeconds',0),accepted=result['accepted'],records=result['coverage']['records'])),flush=True)
    unavailable[provider]=unavailable.get(provider,0)+1 if payload.get('error')=='http_503' else 0
@@ -266,7 +275,11 @@ while completed<args.max_pages:
    if unexpected[streak]>=UNEXPECTED_IN_A_ROW:raise RuntimeError(f'{unexpected[streak]} {provider} {kind} pages in a row failed on collector or Site contract errors; the run stops so the cause shows')
    next_request[host]=time.time()+max(3,args.interval);next_claim[provider]=time.time()+max(3,args.interval);completed+=1
   if completed>=args.max_pages:break
- if not progress:break
+ if not progress:
+  # C11: no page this round and no page reported since a claim or report went unanswered: every provider is held by an
+  # unsaved report's lease or the Site answers no claim. That is a failure to show, not a run that ran out of pages.
+  if site_trouble['since_page']:raise RuntimeError('no page was reported since a Site answer had no JSON, and this round took none; the run stops so the cause shows')
+  break
 if first_written:
  readback=api('/api/hotels/'+urllib.parse.quote(first_written))
  assert readback['id']==first_written

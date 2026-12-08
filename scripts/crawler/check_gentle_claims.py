@@ -26,7 +26,7 @@ def pages(provider,count,first=900000):
  return [f'https://www.jalan.net/yad{first+i}/' if provider=='jalan' else f'https://www.trip.com/hotels/tokyo-hotel-detail-{first+i}/qa-hotel/' for i in range(count)]
 
 class CollectorRun(unittest.TestCase):
- def run_collector(self,queue,argv,later=None,busy=None,says=True,unavailable=(),parse_fails=None,refuse=None,refuse_report=(),attempts=None,catch=False,not_json=None):
+ def run_collector(self,queue,argv,later=None,busy=None,says=True,unavailable=(),parse_fails=None,refuse=None,refuse_report=(),attempts=None,catch=False,not_json=None,holds_provider=True):
   """queue: (provider, phase) -> page URLs. later: (provider, phase) -> (claims sent before it is due, URL).
   busy: provider -> claims sent before it is free (an active claim or a wait: empty, not exhausted).
   says: the Worker tells whether an empty claim was exhausted (False: a Worker from before C07).
@@ -38,14 +38,18 @@ class CollectorRun(unittest.TestCase):
   that ends the run in self.stopped (None: the run ended normally) instead of raising it. not_json: ('POST',
   (provider, phase)) or ('PUT', URL) -> the bodies (str or bytes, a 200 each) the Site answers, in order, before
   it answers normally: the answers that are not JSON (C11); a claim so answered leases nothing, a report so
-  answered is not saved. Also kept: self.puts (every report body the Site got).
+  answered is not saved. A ('PUT', URL) answers the report of a page (done or skipped), a ('PUTFAIL', URL) the failure
+  report of a page (retry or failed, also the one that follows a refused report). holds_provider: a report answered so keeps its page's lease, and the Worker gives a provider one
+  live lease at a time (lib/crawl-queue.ts), so that provider's claims come back empty (not exhausted) until a report of
+  its is saved; False leaves that rule out, to see the counting alone. Also kept: self.puts (every report body the Site got).
   Returns the claims sent ((provider, phase, lane, url or None)), the saved URLs and the printed lines;
   the saved results themselves are in self.sent. Also kept: self.requests (every claim and PUT the Site
   got, a refused PUT too, as (method, URL, status, error)), self.tokens (URL -> its claim token) and
   self.opened (what the source was asked for)."""
   queue={group:list(urls) for group,urls in queue.items()};claims=[];saved=[];sent=self.sent=[];errors=list(unavailable)
   requests=self.requests=[];tokens=self.tokens={};opened=self.opened=[];puts=self.puts=[];self.stopped=None
-  not_json={key:list(bodies) for key,bodies in (not_json or {}).items()}
+  not_json={key:list(bodies) for key,bodies in (not_json or {}).items()};held={}
+  owner=lambda url:'jalan' if 'jalan.net' in url else 'trip'
   class Site:
    def open(self,request,timeout):
     path=request.full_url.split('.workers.dev',1)[1]
@@ -53,6 +57,7 @@ class CollectorRun(unittest.TestCase):
     if path=='/api/crawl' and request.method=='POST':
      claim=json.loads(request.data);group=(claim['provider'],claim['phase'])
      if not_json.get(('POST',group)):requests.append(('POST',None,None,'not_json'));return Response(not_json[('POST',group)].pop(0))
+     if held.get(claim['provider']):requests.append(('POST',None,None,'held'));return Response({'jobs':[],'leaseSeconds':180,'exhausted':False})
      for due in [g for g,(after,_) in (later or {}).items() if len(claims)>=after]:queue.setdefault(due,[]).append(later.pop(due)[1])
      waiting=len(claims)<(busy or {}).get(claim['provider'],0)
      url=queue[group].pop(0) if queue.get(group) and not waiting else None
@@ -63,10 +68,13 @@ class CollectorRun(unittest.TestCase):
      return Response(answer)
     if path=='/api/crawl' and request.method=='PUT':
      body=json.loads(request.data);requests.append(('PUT',body['url'],body['status'],body.get('error')));puts.append(body)
-     if not_json.get(('PUT',body['url'])):return Response(not_json[('PUT',body['url'])].pop(0))
+     answer=('PUT' if body['status'] in ['done','skipped'] else 'PUTFAIL',body['url'])
+     if not_json.get(answer):
+      if holds_provider:held[owner(body['url'])]=body['url']
+      return Response(not_json[answer].pop(0))
      code=(refuse or {}).get(body['url']) if body['status'] in ['done','skipped'] else 400 if body['url'] in refuse_report else None
      if code:raise urllib.error.HTTPError(request.full_url,code,'Refused',Message(),None)
-     sent.append(body);saved.append(body['url']);return Response({'accepted':0,'coverage':{'records':1}})
+     held.pop(owner(body['url']),None);sent.append(body);saved.append(body['url']);return Response({'accepted':0,'coverage':{'records':1}})
     return Response({'coverage':{'records':1,'pending':0}})
   class Guard:
    def __init__(self,*args):self.redirects=[]
@@ -347,13 +355,25 @@ class SiteAnswerChecks(CollectorRun):
   jd,td=pages('jalan',4),pages('trip',2)
   _,saved,lines,_=self.run_collector({('jalan','detail'):jd,('trip','detail'):td},['--gentle','--max-pages','20'],not_json={('PUT',jd[1]):['error code: 1102']*3},catch=True)
   self.assertIsNone(self.stopped,'a page whose report gets no JSON is that page\'s failure, not the run\'s')
-  self.assertEqual(sorted(saved),sorted([jd[0],*jd[2:],*td]),'the other pages are read and saved; this one is not')
+  self.assertEqual(sorted(saved),sorted([jd[0],*td]),'the other provider goes on; the held one gets no new page, and this page is not saved')
+  self.assertEqual([r for r in self.requests if r[3]=='held'].__len__()>0,True,'the held provider\'s claims came back empty')
   mine=[put for put in self.puts if put['url']==jd[1]]
   self.assertEqual(len(mine),3);self.assertTrue(all(put==mine[0] and put['claimToken']==self.tokens[jd[1]] for put in mine),'three tries, one claim')
   self.assertEqual([line['attempt'] for line in self.without_json(lines) if line['stage']=='site_response'],[1,2,3])
   self.assertEqual([(line['stage'],line['method'],line['inARow'],line['url']) for line in self.without_json(lines) if line['stage']=='site_report'],[('site_report','PUT',1,jd[1])])
   self.assertFalse([line for line in lines if line.get('url')==jd[1] and 'status' in line],'no page line: the daily check counts only pages the Site was told')
   self.assertEqual(self.opened.count(self.opened[2]),1,'the page is not read from its source again')
+
+ def test_a_failure_report_after_a_refused_report_answered_without_json_is_that_pages_failure_too(self):
+  # The Site refuses the data of jd[1] with 400, the collector reports the page failed under the same claim (V01-1), and
+  # that second report gets no JSON three times: the run does not end, the page stays unreported.
+  jd,td=pages('jalan',4),pages('trip',2)
+  _,saved,lines,_=self.run_collector({('jalan','detail'):jd,('trip','detail'):td},['--gentle','--max-pages','20'],refuse={jd[1]:400},not_json={('PUTFAIL',jd[1]):['x']*3},catch=True)
+  self.assertIsNone(self.stopped,'a failure report with no JSON answer is that page\'s failure, not the run\'s')
+  self.assertEqual([(put['status'],put.get('error')) for put in self.puts if put['url']==jd[1]],[('done',None)]+[('retry','site_contract_400')]*3)
+  self.assertTrue(all(put['claimToken']==self.tokens[jd[1]] for put in self.puts if put['url']==jd[1]),'one claim throughout')
+  self.assertEqual(sorted(saved),sorted([jd[0],*td]),'the other provider goes on; the held one gets no new page, and this page is not saved')
+  self.assertEqual([(line['stage'],line['url']) for line in self.without_json(lines) if line['stage']=='site_report'],[('site_report',jd[1])])
 
  def test_a_claim_answered_without_json_three_times_is_asked_again_in_the_next_round(self):
   jd,td=pages('jalan',3),pages('trip',3)
@@ -371,7 +391,8 @@ class SiteAnswerChecks(CollectorRun):
   self.assertIn('3 Site answers to POST requests in a row without JSON',str(self.stopped))
   self.assertEqual(saved,[])
   jd=pages('jalan',6)
-  _,saved,_,_=self.run_collector({('jalan','detail'):jd},['--gentle','--max-pages','20'],not_json={('PUT',url):['x']*3 for url in jd[:3]},catch=True)
+  # The counting alone: the fake Site does not hold the provider, so three pages in a row can be reported without JSON.
+  _,saved,_,_=self.run_collector({('jalan','detail'):jd},['--gentle','--max-pages','20'],not_json={('PUT',url):['x']*3 for url in jd[:3]},catch=True,holds_provider=False)
   self.assertIsInstance(self.stopped,RuntimeError,'three reports in a row, with a claim answered in JSON before each, still end the run')
   self.assertIn('3 Site answers to PUT requests in a row without JSON',str(self.stopped))
   self.assertEqual(saved,[],'nothing was told to the Site, so nothing is saved, and the run stops at the third page')
@@ -379,9 +400,23 @@ class SiteAnswerChecks(CollectorRun):
 
  def test_a_json_answer_of_the_same_method_starts_the_count_again(self):
   jd=pages('jalan',6)
-  _,saved,_,_=self.run_collector({('jalan','detail'):jd},['--gentle','--max-pages','20'],not_json={('PUT',url):['x']*3 for url in [jd[0],jd[1],jd[3],jd[4]]},catch=True)
+  _,saved,_,_=self.run_collector({('jalan','detail'):jd},['--gentle','--max-pages','20'],not_json={('PUT',url):['x']*3 for url in [jd[0],jd[1],jd[3],jd[4]]},catch=True,holds_provider=False)
   self.assertIsNone(self.stopped,'two, a reported page, two is never three in a row')
   self.assertEqual(sorted(saved),sorted([jd[2],jd[5]]))
+
+ def test_a_round_that_takes_no_page_after_an_answer_without_json_ends_the_run_with_an_error(self):
+  message='no page was reported since a Site answer had no JSON, and this round took none'
+  # One claim answered without JSON and no other group has a page: the run used to end quietly with exit code 0.
+  jd=pages('jalan',3)
+  _,saved,_,_=self.run_collector({('jalan','detail'):jd},['--gentle','--max-pages','20'],not_json={('POST',('jalan','detail')):['x']*3},catch=True)
+  self.assertIsInstance(self.stopped,RuntimeError);self.assertIn(message,str(self.stopped))
+  self.assertEqual(saved,[])
+  # Both providers hold an unsaved report's lease: nothing more can be claimed, and no page was reported since.
+  jd,td=pages('jalan',3),pages('trip',3)
+  _,saved,_,_=self.run_collector({('jalan','detail'):jd,('trip','detail'):td},['--gentle','--max-pages','20'],not_json={('PUT',jd[0]):['x']*3,('PUT',td[0]):['x']*3},catch=True)
+  self.assertIsInstance(self.stopped,RuntimeError);self.assertIn(message,str(self.stopped))
+  self.assertEqual(saved,[],'nothing was reported to the Site')
+  # A page reported after the failed claim ends the trouble: test_a_claim_answered_without_json_three_times_is_asked_again_in_the_next_round.
 
  def test_access_errors_and_waits_are_not_answers_without_json(self):
   # A 403 on a report still ends the run at once (no second try), as before (PageFailureChecks).
