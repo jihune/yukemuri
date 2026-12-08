@@ -36,9 +36,9 @@ for(let read=0;read<=4_250_000;read++){
  assert.ok(pages===0||read+pages*READS_A_PAGE+BUDGET.snapshotReads+BUDGET.runReads<=4_250_000,'reads '+read);
 }
 // The repeated check above takes its fixed term from BUDGET, so it only judges readsPerPage. What BUDGET sets aside
-// for the snapshot and the run must still cover the costliest snapshot build measured (160,447 rows on 2026-12-02, run
-// 46805147547 job 143207967687) with the 5% margin of the V2 rule of docs/C07R-20261123.md (160,447 * 1.05 = 168,469.35),
-// and the run's own 9 + 14 + 4 + 10 reads (C07 plan 2).
+// for the snapshot and the run must still cover the costliest snapshot build measured (161,328 rows on 2026-12-08, run
+// 47973647048; 160,447 on 2026-12-02, run 46805147547 job 143207967687) with the 5% margin of the V2 rule of
+// docs/C07R-20261123.md (161,328 * 1.05 = 169,394.4), and the run's own 9 + 14 + 4 + 10 reads (C07 plan 2).
 assert.ok(BUDGET.snapshotReads>=161_328*1.05&&BUDGET.runReads>=9+14+4+10,'the budget sets aside the costliest snapshot build with its 5% margin and the run itself');
 // Reads decide: 4,250,000 - 3,800,000 - 170,000 - 100 = 279,900 rows -> 31 pages.
 assert.equal(pagesFor({rowsRead:3_800_000,rowsWritten:0}).pages,31);

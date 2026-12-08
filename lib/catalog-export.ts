@@ -28,10 +28,11 @@ export async function exportManifest(){
 // Response.json stringifies the page again). A 250-row hotels page took 10.9 ms warm and 15.6 ms cold on the 2026-12-08
 // measure (scripts/measure-route-cpu.mjs, exportHotels) against the 10 ms of CPU a request has on Workers Free (error
 // 1102 above it, docs/C11-20261208.md). A page now stops at EXPORT_PAGE_ROWS rows or EXPORT_PAGE_BYTES bytes, whichever
-// comes first. Only the number of requests grows: every row is still read once, plus the one that shows a next page. A
-// row larger than EXPORT_PAGE_BYTES still makes a page of its own, up to EXPORT_RESPONSE_BYTES as before. The reader
-// follows `next` until it is null whatever a page holds, so its own `limit` does not matter (scripts/catalog-checkpoint.py,
-// scripts/check-catalog-export-worker.mjs).
+// comes first. The number of requests grows. A query fetches one row more than a page can hold, the one that shows a next page;
+// when the bytes end a page before the rows do, the rows left over are read again by the next page (as with the old 251 rows and
+// 900,000 bytes). A row larger than EXPORT_PAGE_BYTES still makes a page of its own, up to EXPORT_RESPONSE_BYTES as
+// before. The reader follows `next` until it is null whatever a page holds, so its own `limit` does not matter
+// (scripts/catalog-checkpoint.py, scripts/check-catalog-export-worker.mjs).
 export const EXPORT_PAGE_ROWS=80,EXPORT_PAGE_BYTES=300000,EXPORT_RESPONSE_BYTES=900000;
 export async function exportTablePage(table:ExportTable,after:string[]|undefined,limit:number){
  const key=EXPORT_TABLES[table],db=favoritesDb();
