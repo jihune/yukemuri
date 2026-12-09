@@ -1,0 +1,1115 @@
+{
+ "measuredAt": "2026-12-08T15:39:18.759Z",
+ "note": "EXPLAIN QUERY PLAN of the recorded statements on a Miniflare D1 with the checked-in catalogue; no ANALYZE statistics; not production D1",
+ "plans": [
+  {
+   "label": "jalan/detail/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/detail/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN linked",
+    "SCAN g",
+    "SCAN (subquery-6)",
+    "SCAN (subquery-7)"
+   ],
+   "searches": 7,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 8",
+    "CO-ROUTINE (subquery-7)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-6)",
+    "SCAN linked",
+    "SEARCH j USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "CORRELATED SCALAR SUBQUERY 5",
+    "SCAN g",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-6)",
+    "SCAN (subquery-7)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 9",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 10",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/baths/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/baths/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(WITH best AS (SELECT * FROM (SELECT * F",
+   "scans": [
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN (subquery-4)",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN (subquery-9)",
+    "SCAN linked",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN g",
+    "SCAN (subquery-15)",
+    "SCAN best",
+    "SCAN best",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN (subquery-23)",
+    "SCAN best",
+    "SCAN best",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN best",
+    "SCAN (subquery-31)",
+    "SCAN (subquery-32)"
+   ],
+   "searches": 19,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 33",
+    "CO-ROUTINE (subquery-32)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "MATERIALIZE best",
+    "MERGE (UNION ALL)",
+    "LEFT",
+    "MERGE (UNION ALL)",
+    "LEFT",
+    "CO-ROUTINE (subquery-4)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 2",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 1",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 3",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "RIGHT",
+    "CO-ROUTINE (subquery-9)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 7",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 6",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 8",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCAN (subquery-9)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "RIGHT",
+    "CO-ROUTINE (subquery-15)",
+    "SCAN linked",
+    "SEARCH j USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "CORRELATED SCALAR SUBQUERY 12",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 11",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 13",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "CORRELATED SCALAR SUBQUERY 14",
+    "SCAN g",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-15)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN best",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-23)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=? AND priority<?)",
+    "SCALAR SUBQUERY 22",
+    "SCAN best",
+    "CORRELATED SCALAR SUBQUERY 20",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 19",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 21",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCAN (subquery-23)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-31)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=? AND priority=? AND <expr><?)",
+    "SCALAR SUBQUERY 28",
+    "SCAN best",
+    "SCALAR SUBQUERY 30",
+    "SCAN best",
+    "CORRELATED SCALAR SUBQUERY 26",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 25",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 27",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCALAR SUBQUERY 29",
+    "SCAN best",
+    "SCAN (subquery-31)",
+    "SCAN (subquery-32)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 34",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 35",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/detail/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/detail/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN hotel_source_groups",
+    "SCAN g",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)"
+   ],
+   "searches": 7,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 9",
+    "CO-ROUTINE (subquery-8)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until<?)",
+    "LIST SUBQUERY 5",
+    "SCAN hotel_source_groups",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 6",
+    "SCAN g",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 10",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 11",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/refresh/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/refresh/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-7)",
+    "SCAN linked",
+    "SCAN g",
+    "SCAN (subquery-10)",
+    "SCAN (subquery-11)"
+   ],
+   "searches": 9,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 12",
+    "CO-ROUTINE (subquery-11)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-5)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-7)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-10)",
+    "SCAN linked",
+    "SEARCH j USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "CORRELATED SCALAR SUBQUERY 9",
+    "SCAN g",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-10)",
+    "SCAN (subquery-11)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 13",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 14",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/refresh/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/refresh/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-7)",
+    "SCAN hotel_source_groups",
+    "SCAN g",
+    "SCAN (subquery-11)",
+    "SCAN (subquery-12)"
+   ],
+   "searches": 9,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 13",
+    "CO-ROUTINE (subquery-12)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-5)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-7)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-11)",
+    "SEARCH j USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until<?)",
+    "LIST SUBQUERY 9",
+    "SCAN hotel_source_groups",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 10",
+    "SCAN g",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-11)",
+    "SCAN (subquery-12)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 14",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 15",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/list/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/list/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)"
+   ],
+   "searches": 5,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 5",
+    "CO-ROUTINE (subquery-4)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 6",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 7",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/list/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/list/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)"
+   ],
+   "searches": 5,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 5",
+    "CO-ROUTINE (subquery-4)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 6",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 7",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/names/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/names/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(WITH best AS (SELECT * FROM (SELECT * F",
+   "scans": [
+    "SCAN (subquery-2)",
+    "SCAN (subquery-5)",
+    "SCAN hotel_source_groups",
+    "SCAN g",
+    "SCAN (subquery-10)",
+    "SCAN best",
+    "SCAN best",
+    "SCAN (subquery-16)",
+    "SCAN best",
+    "SCAN best",
+    "SCAN best",
+    "SCAN (subquery-22)",
+    "SCAN (subquery-23)"
+   ],
+   "searches": 14,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 24",
+    "CO-ROUTINE (subquery-23)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "MATERIALIZE best",
+    "MERGE (UNION ALL)",
+    "LEFT",
+    "MERGE (UNION ALL)",
+    "LEFT",
+    "CO-ROUTINE (subquery-2)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 1",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCAN (subquery-2)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "RIGHT",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 4",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCAN (subquery-5)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "RIGHT",
+    "CO-ROUTINE (subquery-10)",
+    "SEARCH j USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until<?)",
+    "LIST SUBQUERY 8",
+    "SCAN hotel_source_groups",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 7",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "CORRELATED SCALAR SUBQUERY 9",
+    "SCAN g",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-10)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN best",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-16)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=? AND priority<?)",
+    "SCALAR SUBQUERY 15",
+    "SCAN best",
+    "CORRELATED SCALAR SUBQUERY 14",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCAN (subquery-16)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-22)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=? AND priority=? AND <expr><?)",
+    "SCALAR SUBQUERY 19",
+    "SCAN best",
+    "SCALAR SUBQUERY 21",
+    "SCAN best",
+    "CORRELATED SCALAR SUBQUERY 18",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCALAR SUBQUERY 20",
+    "SCAN best",
+    "SCAN (subquery-22)",
+    "SCAN (subquery-23)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 25",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 26",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/localnames/priority",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/localnames/priority",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)"
+   ],
+   "searches": 7,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 9",
+    "CO-ROUTINE (subquery-8)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-5)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_priority (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 10",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 11",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/detail/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/detail/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)"
+   ],
+   "searches": 5,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 5",
+    "CO-ROUTINE (subquery-4)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 6",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 7",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/baths/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/baths/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(WITH best AS (SELECT * FROM (SELECT * F",
+   "scans": [
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN (subquery-4)",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN (subquery-9)",
+    "SCAN (subquery-10)",
+    "SCAN best",
+    "SCAN best",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "SCAN (subquery-17)",
+    "SCAN (subquery-18)"
+   ],
+   "searches": 12,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 19",
+    "CO-ROUTINE (subquery-18)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "MATERIALIZE best",
+    "CO-ROUTINE (subquery-10)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-4)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 2",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 1",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 3",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCAN (subquery-4)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-9)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 7",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 6",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 8",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCAN (subquery-9)",
+    "SCAN (subquery-10)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN best",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-17)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=? AND <expr><?)",
+    "SCALAR SUBQUERY 16",
+    "SCAN best",
+    "CORRELATED SCALAR SUBQUERY 14",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "LIST SUBQUERY 13",
+    "SCAN json_each VIRTUAL TABLE INDEX 1:",
+    "CREATE BLOOM FILTER",
+    "CORRELATED SCALAR SUBQUERY 15",
+    "SEARCH o USING INDEX sqlite_autoindex_hotel_source_observations_1 (id=?)",
+    "SCAN (subquery-17)",
+    "SCAN (subquery-18)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 20",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 21",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/detail/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/detail/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)"
+   ],
+   "searches": 5,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 5",
+    "CO-ROUTINE (subquery-4)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 6",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 7",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/refresh/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/refresh/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)"
+   ],
+   "searches": 7,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 9",
+    "CO-ROUTINE (subquery-8)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-5)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 10",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 11",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/refresh/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/refresh/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)"
+   ],
+   "searches": 7,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 9",
+    "CO-ROUTINE (subquery-8)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-5)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 10",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 11",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/list/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/list/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)"
+   ],
+   "searches": 5,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 5",
+    "CO-ROUTINE (subquery-4)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 6",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 7",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/list/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/list/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)"
+   ],
+   "searches": 5,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 5",
+    "CO-ROUTINE (subquery-4)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-4)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 6",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 7",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/names/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "trip/names/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(WITH best AS (SELECT * FROM (SELECT * F",
+   "scans": [
+    "SCAN (subquery-2)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-6)",
+    "SCAN best",
+    "SCAN best",
+    "SCAN (subquery-11)",
+    "SCAN (subquery-12)"
+   ],
+   "searches": 9,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 13",
+    "CO-ROUTINE (subquery-12)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "MATERIALIZE best",
+    "CO-ROUTINE (subquery-6)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-2)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 1",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCAN (subquery-2)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "CORRELATED SCALAR SUBQUERY 4",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-6)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN best",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-11)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=? AND <expr><?)",
+    "SCALAR SUBQUERY 10",
+    "SCAN best",
+    "CORRELATED SCALAR SUBQUERY 9",
+    "SEARCH h USING INDEX sqlite_autoindex_hotels_1 (id=?)",
+    "SCAN (subquery-11)",
+    "SCAN (subquery-12)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 14",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 15",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/localnames/national",
+   "sql": "SELECT * FROM crawl_jobs WHERE provider=? AND (?='any' OR kind=?) AND lease_token=? AND lease_until>",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "jalan/localnames/national",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=(SELECT url FROM (SELECT * FROM (SELECT ",
+   "scans": [
+    "SCAN (subquery-1)",
+    "SCAN (subquery-3)",
+    "SCAN (subquery-5)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)"
+   ],
+   "searches": 7,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)",
+    "SCALAR SUBQUERY 9",
+    "CO-ROUTINE (subquery-8)",
+    "COMPOUND QUERY",
+    "LEFT-MOST SUBQUERY",
+    "CO-ROUTINE (subquery-1)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-1)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-3)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-3)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-5)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-5)",
+    "UNION ALL",
+    "CO-ROUTINE (subquery-7)",
+    "SEARCH j USING INDEX idx_crawl_jobs_claim_national (provider=? AND kind=? AND status=?)",
+    "SCAN (subquery-7)",
+    "SCAN (subquery-8)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCALAR SUBQUERY 10",
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)",
+    "SCALAR SUBQUERY 11",
+    "SEARCH active USING COVERING INDEX idx_crawl_jobs_provider_lease (provider=? AND lease_until>?)"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "SELECT provider,kind,attempts,status,lease_token,lease_until,last_token FROM crawl_jobs WHERE url=?",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "UPDATE crawl_jobs SET lease_token=?,lease_until=? WHERE url=? AND ((lease_token=? AND lease_until>?)",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "INSERT INTO catalog_meta (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=CAST(MAX(CAST",
+   "scans": [],
+   "searches": 0,
+   "rows": []
+  },
+  {
+   "label": "report",
+   "sql": "UPDATE crawl_jobs SET status=CASE WHEN status='done' THEN 'done' ELSE ? END,attempts=?,next_at=?,err",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH crawl_jobs USING INDEX sqlite_autoindex_crawl_jobs_1 (url=?)"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "SELECT key,value FROM catalog_meta WHERE key IN (?,?)",
+   "scans": [],
+   "searches": 1,
+   "rows": [
+    "SEARCH catalog_meta USING INDEX sqlite_autoindex_catalog_meta_1 (key=?)"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "INSERT INTO catalog_meta (key,value) VALUES (?,'1') ON CONFLICT(key) DO UPDATE SET value=CAST(value ",
+   "scans": [],
+   "searches": 0,
+   "rows": []
+  },
+  {
+   "label": "report",
+   "sql": "INSERT INTO catalog_meta (key,value) SELECT ?,COUNT(*) FROM hotels WHERE 1 ON CONFLICT(key) DO UPDAT",
+   "scans": [
+    "SCAN hotels USING COVERING INDEX sqlite_autoindex_hotels_1"
+   ],
+   "searches": 0,
+   "rows": [
+    "SCAN hotels USING COVERING INDEX sqlite_autoindex_hotels_1"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "SELECT COUNT(*) AS records,COUNT(DISTINCT prefecture) AS prefectures FROM hotels",
+   "scans": [
+    "SCAN hotels"
+   ],
+   "searches": 0,
+   "rows": [
+    "USE TEMP B-TREE FOR count(DISTINCT)",
+    "SCAN hotels"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "SELECT provider,SUM(CASE WHEN kind='detail' THEN 1 ELSE 0 END) AS discovered,SUM(CASE WHEN status='d",
+   "scans": [
+    "SCAN crawl_jobs USING INDEX idx_crawl_jobs_provider_lease"
+   ],
+   "searches": 0,
+   "rows": [
+    "SCAN crawl_jobs USING INDEX idx_crawl_jobs_provider_lease"
+   ]
+  },
+  {
+   "label": "report",
+   "sql": "INSERT INTO catalog_meta (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.valu",
+   "scans": [],
+   "searches": 0,
+   "rows": []
+  }
+ ]
+}

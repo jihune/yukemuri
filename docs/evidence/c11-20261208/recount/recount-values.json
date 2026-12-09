@@ -1,0 +1,5213 @@
+{
+ "opt": {
+  "same_day": true,
+  "within": "le",
+  "gap_limit": 1800,
+  "next_cmp": "gt",
+  "other_start": "size",
+  "snap_time": "start",
+  "median": "avg",
+  "nmax_days": "range",
+  "r0_source": "all",
+  "window": "open",
+  "day_of_run": "size"
+ },
+ "days": {
+  "2026-12-02": {
+   "R0": 232828,
+   "R0_time": "2026-12-02T00:47:31.250Z",
+   "R0_run": 46781846093,
+   "in_L": true,
+   "T": 4553641,
+   "in_O": true,
+   "E": 1,
+   "cpu_p99": 69.03,
+   "worker_req_this": 2354,
+   "runs_with_size": 7,
+   "pages_sum": 662,
+   "runs_with_pages": 6,
+   "new_snap_count": 6,
+   "new_snap_reads_sum": 962082,
+   "new_snap_Nmax": 160663,
+   "again_snap_count": 0,
+   "again_snap_N": [],
+   "used_stage1_count": 1,
+   "used_stage1_a_median": 4612.066666666667,
+   "used_stage1_a_max": 4612.066666666667,
+   "used_stage2_count": 1,
+   "used_stage2_a_median": 4612.066666666667,
+   "used_stage2_a_max": 4612.066666666667,
+   "used_stage3_count": 0,
+   "used_stage3_a_median": null,
+   "used_stage3_a_max": null
+  },
+  "2026-12-03": {
+   "R0": 358696,
+   "R0_time": "2026-12-03T00:47:38.054Z",
+   "R0_run": 47006148852,
+   "in_L": false,
+   "T": 4333148,
+   "in_O": false,
+   "E": 0,
+   "cpu_p99": 78.01,
+   "worker_req_this": 1330,
+   "runs_with_size": 5,
+   "pages_sum": 387,
+   "runs_with_pages": 4,
+   "new_snap_count": 4,
+   "new_snap_reads_sum": 643037,
+   "new_snap_Nmax": 160797,
+   "again_snap_count": 1,
+   "again_snap_N": [
+    10
+   ],
+   "used_stage1_count": 2,
+   "used_stage1_a_median": 8717.420833333334,
+   "used_stage1_a_max": 8744.4,
+   "used_stage2_count": 2,
+   "used_stage2_a_median": 8717.420833333334,
+   "used_stage2_a_max": 8744.4,
+   "used_stage3_count": 2,
+   "used_stage3_a_median": 8717.420833333334,
+   "used_stage3_a_max": 8744.4
+  },
+  "2026-12-04": {
+   "R0": 358918,
+   "R0_time": "2026-12-04T00:47:58.615Z",
+   "R0_run": 47238638706,
+   "in_L": false,
+   "T": 4309729,
+   "in_O": false,
+   "E": 0,
+   "cpu_p99": 62.12,
+   "worker_req_this": 1301,
+   "runs_with_size": 6,
+   "pages_sum": 377,
+   "runs_with_pages": 4,
+   "new_snap_count": 4,
+   "new_snap_reads_sum": 643548,
+   "new_snap_Nmax": 160929,
+   "again_snap_count": 0,
+   "again_snap_N": [],
+   "used_stage1_count": 3,
+   "used_stage1_a_median": 8695.758333333333,
+   "used_stage1_a_max": 8726.433333333332,
+   "used_stage2_count": 3,
+   "used_stage2_a_median": 8695.758333333333,
+   "used_stage2_a_max": 8726.433333333332,
+   "used_stage3_count": 3,
+   "used_stage3_a_median": 8695.758333333333,
+   "used_stage3_a_max": 8726.433333333332
+  },
+  "2026-12-05": {
+   "R0": 241167,
+   "R0_time": "2026-12-05T00:47:36.166Z",
+   "R0_run": 47456894667,
+   "in_L": true,
+   "T": 4693712,
+   "in_O": true,
+   "E": 1,
+   "cpu_p99": 54.13,
+   "worker_req_this": 1821,
+   "runs_with_size": 6,
+   "pages_sum": 395,
+   "runs_with_pages": 4,
+   "new_snap_count": 4,
+   "new_snap_reads_sum": 644006,
+   "new_snap_Nmax": 161030,
+   "again_snap_count": 0,
+   "again_snap_N": [],
+   "used_stage1_count": 3,
+   "used_stage1_a_median": 8722.65,
+   "used_stage1_a_max": 8723.608333333334,
+   "used_stage2_count": 3,
+   "used_stage2_a_median": 8722.65,
+   "used_stage2_a_max": 8723.608333333334,
+   "used_stage3_count": 0,
+   "used_stage3_a_median": null,
+   "used_stage3_a_max": null
+  },
+  "2026-12-06": {
+   "R0": 359354,
+   "R0_time": "2026-12-06T00:47:30.270Z",
+   "R0_run": 47589625945,
+   "in_L": false,
+   "T": 4330212,
+   "in_O": false,
+   "E": 0,
+   "cpu_p99": 65.73,
+   "worker_req_this": 1323,
+   "runs_with_size": 6,
+   "pages_sum": 388,
+   "runs_with_pages": 4,
+   "new_snap_count": 4,
+   "new_snap_reads_sum": 644303,
+   "new_snap_Nmax": 161093,
+   "again_snap_count": 0,
+   "again_snap_N": [],
+   "used_stage1_count": 2,
+   "used_stage1_a_median": 8752.775000000001,
+   "used_stage1_a_max": 8788.466666666667,
+   "used_stage2_count": 2,
+   "used_stage2_a_median": 8752.775000000001,
+   "used_stage2_a_max": 8788.466666666667,
+   "used_stage3_count": 2,
+   "used_stage3_a_median": 8752.775000000001,
+   "used_stage3_a_max": 8788.466666666667
+  },
+  "2026-12-07": {
+   "R0": 234119,
+   "R0_time": "2026-12-07T00:35:10.267Z",
+   "R0_run": 47723346885,
+   "in_L": true,
+   "T": 4654240,
+   "in_O": true,
+   "E": 6,
+   "cpu_p99": 70.97,
+   "worker_req_this": 1860,
+   "runs_with_size": 7,
+   "pages_sum": 413,
+   "runs_with_pages": 5,
+   "new_snap_count": 4,
+   "new_snap_reads_sum": 644940,
+   "new_snap_Nmax": 161272,
+   "again_snap_count": 0,
+   "again_snap_N": [],
+   "used_stage1_count": 4,
+   "used_stage1_a_median": 8735.195833333333,
+   "used_stage1_a_max": 9474.90909090909,
+   "used_stage2_count": 4,
+   "used_stage2_a_median": 8735.195833333333,
+   "used_stage2_a_max": 9474.90909090909,
+   "used_stage3_count": 0,
+   "used_stage3_a_median": null,
+   "used_stage3_a_max": null
+  },
+  "2026-12-08": {
+   "R0": 360144,
+   "R0_time": "2026-12-08T00:47:29.884Z",
+   "R0_run": 47956891023,
+   "in_L": false,
+   "T": null,
+   "in_O": false,
+   "E": null,
+   "cpu_p99": null,
+   "worker_req_this": null,
+   "runs_with_size": 4,
+   "pages_sum": 360,
+   "runs_with_pages": 3,
+   "new_snap_count": 3,
+   "new_snap_reads_sum": 483923,
+   "new_snap_Nmax": 161328,
+   "again_snap_count": 0,
+   "again_snap_N": [],
+   "used_stage1_count": 2,
+   "used_stage1_a_median": 8808.15,
+   "used_stage1_a_max": 8858.808333333332,
+   "used_stage2_count": 2,
+   "used_stage2_a_median": 8808.15,
+   "used_stage2_a_max": 8858.808333333332,
+   "used_stage3_count": 2,
+   "used_stage3_a_median": 8808.15,
+   "used_stage3_a_max": 8858.808333333332
+  }
+ },
+ "L": [
+  "2026-12-02",
+  "2026-12-05",
+  "2026-12-07"
+ ],
+ "O": [
+  "2026-12-02",
+  "2026-12-05",
+  "2026-12-07"
+ ],
+ "v1": {
+  "stage1": {
+   "pool_count": 17,
+   "window_days": 5,
+   "days_range": [
+    "2026-12-04",
+    "2026-12-08"
+   ],
+   "widened": true,
+   "n_used": 14,
+   "A": 9474.90909090909,
+   "median": 8723.129166666666,
+   "twoM": 17446.25833333333,
+   "A_run_ids": [
+    47723346885
+   ],
+   "would_be": "RAISE",
+   "would_be_value": 9500,
+   "verdict": "RAISE",
+   "value": 9500
+  },
+  "stage2": {
+   "pool_count": 17,
+   "window_days": 5,
+   "days_range": [
+    "2026-12-04",
+    "2026-12-08"
+   ],
+   "widened": true,
+   "n_used": 14,
+   "A": 9474.90909090909,
+   "median": 8723.129166666666,
+   "twoM": 17446.25833333333,
+   "A_run_ids": [
+    47723346885
+   ],
+   "would_be": "RAISE",
+   "would_be_value": 9500,
+   "verdict": "RAISE",
+   "value": 9500
+  },
+  "stage3": {
+   "pool_count": 9,
+   "window_days": 7,
+   "days_range": [
+    "2026-12-02",
+    "2026-12-08"
+   ],
+   "widened": true,
+   "n_used": 9,
+   "A": 8858.808333333332,
+   "median": 8726.433333333332,
+   "twoM": 17452.866666666665,
+   "A_run_ids": [
+    47965492227
+   ],
+   "would_be": "RAISE",
+   "would_be_value": 8900,
+   "verdict": "ERROR",
+   "value": null
+  }
+ },
+ "v2": {
+  "stage1": {
+   "days_range": [
+    "2026-12-04",
+    "2026-12-08"
+   ],
+   "days": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08"
+   ],
+   "Nmax": 161328,
+   "Nmax_times_1_05": 169394.4,
+   "Nmax_snapshot_ids": [
+    "bd951b5044ffbba5"
+   ],
+   "verdict": "RAISE",
+   "value": 170000
+  },
+  "stage2": {
+   "days_range": [
+    "2026-12-04",
+    "2026-12-08"
+   ],
+   "days": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08"
+   ],
+   "Nmax": 161328,
+   "Nmax_times_1_05": 169394.4,
+   "Nmax_snapshot_ids": [
+    "bd951b5044ffbba5"
+   ],
+   "verdict": "RAISE",
+   "value": 170000
+  },
+  "stage3": {
+   "days_range": [
+    "2026-12-02",
+    "2026-12-08"
+   ],
+   "days": [
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08"
+   ],
+   "Nmax": 161328,
+   "Nmax_times_1_05": 169394.4,
+   "Nmax_snapshot_ids": [
+    "bd951b5044ffbba5"
+   ],
+   "verdict": "RAISE",
+   "value": 170000
+  }
+ },
+ "v3": {
+  "verdict": "BACKUP",
+  "O": [
+   "2026-12-02",
+   "2026-12-05",
+   "2026-12-07"
+  ],
+  "L": [
+   "2026-12-02",
+   "2026-12-05",
+   "2026-12-07"
+  ],
+  "O_and_L": [
+   "2026-12-02",
+   "2026-12-05",
+   "2026-12-07"
+  ],
+  "O_not_L": [],
+  "v1_stage3": "ERROR"
+ },
+ "again_snapshots": [
+  {
+   "id": "53e8c24e78b18730",
+   "run_id": 47002570096,
+   "workflow": "deploy.yml",
+   "N": 10,
+   "start": "2026-12-03T00:31:01.634Z"
+  }
+ ],
+ "again_over_1000": [],
+ "n_cands": 30,
+ "n_stage1": 17,
+ "n_stage2": 17,
+ "n_stage3": 9,
+ "usage_rows": {
+  "2026-11-16": {
+   "date": "2026-11-16",
+   "worker_req_this": 2172,
+   "errors": 1,
+   "cpu_p50": 8.1,
+   "cpu_p99": 71.13,
+   "exceeded": 1,
+   "other": "-",
+   "d1_read": 4733168,
+   "usage_run": 43997469199,
+   "folder": 2
+  },
+  "2026-11-17": {
+   "date": "2026-11-17",
+   "worker_req_this": 1684,
+   "errors": 0,
+   "cpu_p50": 7.91,
+   "cpu_p99": 63.73,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4357258,
+   "usage_run": 44217726219,
+   "folder": 2
+  },
+  "2026-11-18": {
+   "date": "2026-11-18",
+   "worker_req_this": 1648,
+   "errors": 0,
+   "cpu_p50": 7.83,
+   "cpu_p99": 66.81,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4260262,
+   "usage_run": 44438778752,
+   "folder": 2
+  },
+  "2026-11-19": {
+   "date": "2026-11-19",
+   "worker_req_this": 1733,
+   "errors": 0,
+   "cpu_p50": 6.09,
+   "cpu_p99": 56.33,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4326173,
+   "usage_run": 44655435181,
+   "folder": 2
+  },
+  "2026-11-20": {
+   "date": "2026-11-20",
+   "worker_req_this": 1636,
+   "errors": 0,
+   "cpu_p50": 7.52,
+   "cpu_p99": 61.78,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4328291,
+   "usage_run": 44851642500,
+   "folder": 2
+  },
+  "2026-11-21": {
+   "date": "2026-11-21",
+   "worker_req_this": 1563,
+   "errors": 0,
+   "cpu_p50": 6.31,
+   "cpu_p99": 56.45,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4264717,
+   "usage_run": 44972625560,
+   "folder": 2
+  },
+  "2026-11-22": {
+   "date": "2026-11-22",
+   "worker_req_this": 1623,
+   "errors": 0,
+   "cpu_p50": 6.33,
+   "cpu_p99": 46.39,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4329685,
+   "usage_run": 45095960945,
+   "folder": 2
+  },
+  "2026-11-23": {
+   "date": "2026-11-23",
+   "worker_req_this": 1652,
+   "errors": 0,
+   "cpu_p50": 6.04,
+   "cpu_p99": 52.65,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4344122,
+   "usage_run": 45306894517,
+   "folder": 2
+  },
+  "2026-11-24": {
+   "date": "2026-11-24",
+   "worker_req_this": 1623,
+   "errors": 0,
+   "cpu_p50": 7.03,
+   "cpu_p99": 54.91,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4321166,
+   "usage_run": 45527575586,
+   "folder": 2
+  },
+  "2026-11-25": {
+   "date": "2026-11-25",
+   "worker_req_this": 1595,
+   "errors": 0,
+   "cpu_p50": 6.65,
+   "cpu_p99": 50.5,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4232052,
+   "usage_run": 45737439605,
+   "folder": 2
+  },
+  "2026-11-26": {
+   "date": "2026-11-26",
+   "worker_req_this": 1628,
+   "errors": 0,
+   "cpu_p50": 5.99,
+   "cpu_p99": 51.81,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4222559,
+   "usage_run": 45923990684,
+   "folder": 2
+  },
+  "2026-11-27": {
+   "date": "2026-11-27",
+   "worker_req_this": 1645,
+   "errors": 0,
+   "cpu_p50": 6.19,
+   "cpu_p99": 54.43,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4241059,
+   "usage_run": 46094365180,
+   "folder": 2
+  },
+  "2026-11-28": {
+   "date": "2026-11-28",
+   "worker_req_this": 1614,
+   "errors": 0,
+   "cpu_p50": 5.15,
+   "cpu_p99": 42.68,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4244189,
+   "usage_run": 46212326741,
+   "folder": 2
+  },
+  "2026-11-29": {
+   "date": "2026-11-29",
+   "worker_req_this": 1603,
+   "errors": 0,
+   "cpu_p50": 5.78,
+   "cpu_p99": 44.82,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4237333,
+   "usage_run": 46336365786,
+   "folder": 2
+  },
+  "2026-11-30": {
+   "date": "2026-11-30",
+   "worker_req_this": 1707,
+   "errors": 0,
+   "cpu_p50": 5.94,
+   "cpu_p99": 58.81,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4184880,
+   "usage_run": 46555334314,
+   "folder": 2
+  },
+  "2026-12-01": {
+   "date": "2026-12-01",
+   "worker_req_this": 1007,
+   "errors": 0,
+   "cpu_p50": 8.7,
+   "cpu_p99": 80.54,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 1855905,
+   "usage_run": 46789217538,
+   "folder": 2
+  },
+  "2026-12-02": {
+   "date": "2026-12-02",
+   "worker_req_this": 2354,
+   "errors": 1,
+   "cpu_p50": 6.88,
+   "cpu_p99": 69.03,
+   "exceeded": 1,
+   "other": "-",
+   "d1_read": 4553641,
+   "usage_run": 47013634206,
+   "folder": 1
+  },
+  "2026-12-03": {
+   "date": "2026-12-03",
+   "worker_req_this": 1330,
+   "errors": 0,
+   "cpu_p50": 8.49,
+   "cpu_p99": 78.01,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4333148,
+   "usage_run": 47245581906,
+   "folder": 1
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "worker_req_this": 1301,
+   "errors": 0,
+   "cpu_p50": 7.72,
+   "cpu_p99": 62.12,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4309729,
+   "usage_run": 47462944073,
+   "folder": 1
+  },
+  "2026-12-05": {
+   "date": "2026-12-05",
+   "worker_req_this": 1821,
+   "errors": 1,
+   "cpu_p50": 5.71,
+   "cpu_p99": 54.13,
+   "exceeded": 1,
+   "other": "-",
+   "d1_read": 4693712,
+   "usage_run": 47594370008,
+   "folder": 1
+  },
+  "2026-12-06": {
+   "date": "2026-12-06",
+   "worker_req_this": 1323,
+   "errors": 0,
+   "cpu_p50": 6.48,
+   "cpu_p99": 65.73,
+   "exceeded": 0,
+   "other": "-",
+   "d1_read": 4330212,
+   "usage_run": 47730638541,
+   "folder": 1
+  },
+  "2026-12-07": {
+   "date": "2026-12-07",
+   "worker_req_this": 1860,
+   "errors": 6,
+   "cpu_p50": 6.09,
+   "cpu_p99": 70.97,
+   "exceeded": 6,
+   "other": "-",
+   "d1_read": 4654240,
+   "usage_run": 47964652315,
+   "folder": 1
+  },
+  "2026-12-08": null
+ },
+ "n_runs_sized": 41,
+ "n_runs_total": 42,
+ "n_snaps": 30,
+ "n_snaps_new": 29,
+ "runs": [
+  {
+   "run_id": 46899046836,
+   "day": "2026-12-02",
+   "created": "2026-12-02T14:07:47.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T14:08:09.360Z",
+   "R": 4195007,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-02T14:08:11.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 46819693466,
+   "day": "2026-12-02",
+   "created": "2026-12-02T05:47:30.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T05:47:41.226Z",
+   "R": 3697858,
+   "p": 62,
+   "counts": {
+    "done": 61,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-02T06:09:45.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 46812384889,
+   "day": "2026-12-02",
+   "created": "2026-12-02T04:47:28.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T04:47:43.798Z",
+   "R": 3003821,
+   "p": 120,
+   "counts": {
+    "done": 117,
+    "retry": 0,
+    "failed": 3
+   },
+   "end": "2026-12-02T05:17:07.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 46805147547,
+   "day": "2026-12-02",
+   "created": "2026-12-02T03:47:26.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T03:47:48.055Z",
+   "R": 2311438,
+   "p": 120,
+   "counts": {
+    "done": 116,
+    "retry": 0,
+    "failed": 4
+   },
+   "end": "2026-12-02T04:17:39.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 46797696285,
+   "day": "2026-12-02",
+   "created": "2026-12-02T02:47:23.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T02:47:42.757Z",
+   "R": 1597684,
+   "p": 120,
+   "counts": {
+    "done": 114,
+    "retry": 2,
+    "failed": 4
+   },
+   "end": "2026-12-02T03:19:24.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 46789995133,
+   "day": "2026-12-02",
+   "created": "2026-12-02T01:47:21.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T01:47:45.828Z",
+   "R": 922335,
+   "p": 120,
+   "counts": {
+    "done": 114,
+    "retry": 2,
+    "failed": 4
+   },
+   "end": "2026-12-02T02:13:35.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 46781846093,
+   "day": "2026-12-02",
+   "created": "2026-12-02T00:47:19.000Z",
+   "conclusion": "success",
+   "S": "2026-12-02T00:47:31.250Z",
+   "R": 232828,
+   "p": 120,
+   "counts": {
+    "done": 114,
+    "retry": 2,
+    "failed": 4
+   },
+   "end": "2026-12-02T01:15:03.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47155138270,
+   "day": "2026-12-03",
+   "created": "2026-12-03T16:49:17.000Z",
+   "conclusion": "success",
+   "S": "2026-12-03T16:49:36.324Z",
+   "R": 4333148,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-03T16:49:42.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47030329146,
+   "day": "2026-12-03",
+   "created": "2026-12-03T03:47:27.000Z",
+   "conclusion": "success",
+   "S": "2026-12-03T03:47:39.737Z",
+   "R": 3911435,
+   "p": 27,
+   "counts": {
+    "done": 26,
+    "retry": 1,
+    "failed": 0
+   },
+   "end": "2026-12-03T04:03:44.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47022515994,
+   "day": "2026-12-03",
+   "created": "2026-12-03T02:47:25.000Z",
+   "conclusion": "success",
+   "S": "2026-12-03T02:47:44.561Z",
+   "R": 2707799,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-03T03:22:26.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47014448875,
+   "day": "2026-12-03",
+   "created": "2026-12-03T01:47:22.000Z",
+   "conclusion": "success",
+   "S": "2026-12-03T01:47:36.236Z",
+   "R": 1497724,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-03T02:22:41.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47006148852,
+   "day": "2026-12-03",
+   "created": "2026-12-03T00:47:20.000Z",
+   "conclusion": "success",
+   "S": "2026-12-03T00:47:38.054Z",
+   "R": 358696,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-03T01:12:55.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47396344737,
+   "day": "2026-12-04",
+   "created": "2026-12-04T18:18:40.000Z",
+   "conclusion": "success",
+   "S": "2026-12-04T18:19:00.019Z",
+   "R": 4309729,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-04T18:19:03.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47304986280,
+   "day": "2026-12-04",
+   "created": "2026-12-04T09:16:27.000Z",
+   "conclusion": "success",
+   "S": "2026-12-04T09:16:46.822Z",
+   "R": 4309729,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-04T09:16:48.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47261785329,
+   "day": "2026-12-04",
+   "created": "2026-12-04T03:47:27.000Z",
+   "conclusion": "success",
+   "S": "2026-12-04T03:47:48.139Z",
+   "R": 3974108,
+   "p": 17,
+   "counts": {
+    "done": 17,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-04T04:05:01.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47254292065,
+   "day": "2026-12-04",
+   "created": "2026-12-04T02:47:25.000Z",
+   "conclusion": "success",
+   "S": "2026-12-04T02:47:45.400Z",
+   "R": 2766014,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-04T03:21:44.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47246437266,
+   "day": "2026-12-04",
+   "created": "2026-12-04T01:47:23.000Z",
+   "conclusion": "success",
+   "S": "2026-12-04T01:47:39.640Z",
+   "R": 1561652,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-04T02:22:33.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47238638706,
+   "day": "2026-12-04",
+   "created": "2026-12-04T00:47:21.000Z",
+   "conclusion": "success",
+   "S": "2026-12-04T00:47:58.615Z",
+   "R": 358918,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 2,
+    "failed": 0
+   },
+   "end": "2026-12-04T01:25:15.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47556543967,
+   "day": "2026-12-05",
+   "created": "2026-12-05T18:55:19.000Z",
+   "conclusion": "success",
+   "S": "2026-12-05T18:55:29.788Z",
+   "R": 4693712,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-05T18:55:31.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47505739733,
+   "day": "2026-12-05",
+   "created": "2026-12-05T09:43:51.000Z",
+   "conclusion": "success",
+   "S": "2026-12-05T09:44:11.715Z",
+   "R": 4693712,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-05T09:44:18.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47472528596,
+   "day": "2026-12-05",
+   "created": "2026-12-05T03:18:42.000Z",
+   "conclusion": "success",
+   "S": "2026-12-05T03:19:03.036Z",
+   "R": 3864277,
+   "p": 35,
+   "counts": {
+    "done": 35,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-05T03:38:46.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47466749408,
+   "day": "2026-12-05",
+   "created": "2026-12-05T02:18:40.000Z",
+   "conclusion": "success",
+   "S": "2026-12-05T02:19:00.730Z",
+   "R": 2656671,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-05T02:51:55.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47460480345,
+   "day": "2026-12-05",
+   "created": "2026-12-05T01:18:38.000Z",
+   "conclusion": "success",
+   "S": "2026-12-05T01:18:50.522Z",
+   "R": 1448962,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-05T01:51:03.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47456894667,
+   "day": "2026-12-05",
+   "created": "2026-12-05T00:47:19.000Z",
+   "conclusion": "success",
+   "S": "2026-12-05T00:47:36.166Z",
+   "R": 241167,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 1,
+    "failed": 0
+   },
+   "end": "2026-12-05T01:18:27.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47683598024,
+   "day": "2026-12-06",
+   "created": "2026-12-06T18:10:34.000Z",
+   "conclusion": "success",
+   "S": "2026-12-06T18:10:48.673Z",
+   "R": 4330212,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-06T18:10:51.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47633069559,
+   "day": "2026-12-06",
+   "created": "2026-12-06T09:25:48.000Z",
+   "conclusion": "success",
+   "S": "2026-12-06T09:25:59.582Z",
+   "R": 4330212,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-06T09:26:01.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47605006022,
+   "day": "2026-12-06",
+   "created": "2026-12-06T03:47:24.000Z",
+   "conclusion": "success",
+   "S": "2026-12-06T03:47:42.504Z",
+   "R": 3904830,
+   "p": 28,
+   "counts": {
+    "done": 26,
+    "retry": 1,
+    "failed": 1
+   },
+   "end": "2026-12-06T04:06:27.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47599998068,
+   "day": "2026-12-06",
+   "created": "2026-12-06T02:47:22.000Z",
+   "conclusion": "success",
+   "S": "2026-12-06T02:47:40.217Z",
+   "R": 2782140,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-06T03:16:26.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47594869545,
+   "day": "2026-12-06",
+   "created": "2026-12-06T01:47:20.000Z",
+   "conclusion": "success",
+   "S": "2026-12-06T01:47:29.784Z",
+   "R": 1566451,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 1,
+    "failed": 1
+   },
+   "end": "2026-12-06T02:19:09.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47591775046,
+   "day": "2026-12-06",
+   "created": "2026-12-06T01:11:28.000Z",
+   "conclusion": "success",
+   "S": null,
+   "R": null,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-06T01:20:02.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47589625945,
+   "day": "2026-12-06",
+   "created": "2026-12-06T00:47:18.000Z",
+   "conclusion": "success",
+   "S": "2026-12-06T00:47:30.270Z",
+   "R": 359354,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-06T01:19:33.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47942202699,
+   "day": "2026-12-07",
+   "created": "2026-12-07T23:13:26.000Z",
+   "conclusion": "success",
+   "S": "2026-12-07T23:13:38.249Z",
+   "R": 4654240,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T23:13:42.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47784766092,
+   "day": "2026-12-07",
+   "created": "2026-12-07T08:54:49.000Z",
+   "conclusion": "success",
+   "S": "2026-12-07T08:55:05.985Z",
+   "R": 4654240,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T08:55:10.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47744789727,
+   "day": "2026-12-07",
+   "created": "2026-12-07T03:47:29.000Z",
+   "conclusion": "success",
+   "S": "2026-12-07T03:47:49.497Z",
+   "R": 3953947,
+   "p": 20,
+   "counts": {
+    "done": 20,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T04:01:53.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47737959448,
+   "day": "2026-12-07",
+   "created": "2026-12-07T02:47:27.000Z",
+   "conclusion": "success",
+   "S": "2026-12-07T02:47:44.363Z",
+   "R": 2748786,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T03:22:47.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47731289102,
+   "day": "2026-12-07",
+   "created": "2026-12-07T01:47:25.000Z",
+   "conclusion": "success",
+   "S": "2026-12-07T01:47:34.755Z",
+   "R": 1760495,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-07T02:19:49.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47724729554,
+   "day": "2026-12-07",
+   "created": "2026-12-07T00:47:23.000Z",
+   "conclusion": "success",
+   "S": "2026-12-07T00:47:41.361Z",
+   "R": 546791,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 2,
+    "failed": 0
+   },
+   "end": "2026-12-07T01:18:48.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47723346885,
+   "day": "2026-12-07",
+   "created": "2026-12-07T00:34:58.000Z",
+   "conclusion": "failure",
+   "S": "2026-12-07T00:35:10.267Z",
+   "R": 234119,
+   "p": 33,
+   "counts": {
+    "done": 33,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T00:41:14.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 48020469881,
+   "day": "2026-12-08",
+   "created": "2026-12-08T08:31:58.000Z",
+   "conclusion": "success",
+   "S": "2026-12-08T08:32:14.702Z",
+   "R": 4019870,
+   "p": 0,
+   "counts": {
+    "done": 0,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-08T08:32:16.000Z",
+   "end_src": "collect"
+  },
+  {
+   "run_id": 47973647048,
+   "day": "2026-12-08",
+   "created": "2026-12-08T02:47:24.000Z",
+   "conclusion": "success",
+   "S": "2026-12-08T02:47:43.007Z",
+   "R": 2796695,
+   "p": 120,
+   "counts": {
+    "done": 117,
+    "retry": 1,
+    "failed": 2
+   },
+   "end": "2026-12-08T03:21:47.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47965492227,
+   "day": "2026-12-08",
+   "created": "2026-12-08T01:47:21.000Z",
+   "conclusion": "success",
+   "S": "2026-12-08T01:47:39.297Z",
+   "R": 1572333,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-08T02:18:36.000Z",
+   "end_src": "snapshot / deploy"
+  },
+  {
+   "run_id": 47956891023,
+   "day": "2026-12-08",
+   "created": "2026-12-08T00:47:19.000Z",
+   "conclusion": "success",
+   "S": "2026-12-08T00:47:29.884Z",
+   "R": 360144,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 2,
+    "failed": 0
+   },
+   "end": "2026-12-08T01:18:45.000Z",
+   "end_src": "snapshot / deploy"
+  }
+ ],
+ "intervals": [
+  {
+   "run_id": 46781846093,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T00:47:31.250Z",
+   "R_i": 232828,
+   "p": 120,
+   "counts": {
+    "done": 114,
+    "retry": 2,
+    "failed": 4
+   },
+   "end": "2026-12-02T01:15:03.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-02T01:47:45.828Z",
+   "R_next": 922335,
+   "next_run_id": 46789995133,
+   "gap_s": 1962.82818,
+   "snap_sum": 159910,
+   "snap_lines": [
+    {
+     "id": "bd33b6e9f8f0de09",
+     "run_id": 46781846093,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 159910,
+     "start": "2026-12-02T01:10:54.277Z",
+     "line_ts": "2026-12-02T01:14:32.791Z"
+    }
+   ],
+   "dR": 689507,
+   "a": 4413.308333333333,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/46781846093/143121777315.log",
+   "reasons": [
+    "끝난 뒤 1962.8초(32.7분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 46789995133,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T01:47:45.828Z",
+   "R_i": 922335,
+   "p": 120,
+   "counts": {
+    "done": 114,
+    "retry": 2,
+    "failed": 4
+   },
+   "end": "2026-12-02T02:13:35.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-02T02:47:42.757Z",
+   "R_next": 1597684,
+   "next_run_id": 46797696285,
+   "gap_s": 2047.757414,
+   "snap_sum": 160159,
+   "snap_lines": [
+    {
+     "id": "7e54c6b6f9769f88",
+     "run_id": 46789995133,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160159,
+     "start": "2026-12-02T02:09:36.051Z",
+     "line_ts": "2026-12-02T02:13:12.746Z"
+    }
+   ],
+   "dR": 675349,
+   "a": 4293.25,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/46789995133/143149711332.log",
+   "reasons": [
+    "끝난 뒤 2047.8초(34.1분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 46797696285,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T02:47:42.757Z",
+   "R_i": 1597684,
+   "p": 120,
+   "counts": {
+    "done": 114,
+    "retry": 2,
+    "failed": 4
+   },
+   "end": "2026-12-02T03:19:24.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-02T03:47:48.055Z",
+   "R_next": 2311438,
+   "next_run_id": 46805147547,
+   "gap_s": 1704.055216,
+   "snap_sum": 160306,
+   "snap_lines": [
+    {
+     "id": "1ac7669b4fd2a02a",
+     "run_id": 46797696285,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160306,
+     "start": "2026-12-02T03:15:10.768Z",
+     "line_ts": "2026-12-02T03:18:36.026Z"
+    }
+   ],
+   "dR": 713754,
+   "a": 4612.066666666667,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/46797696285/143175771948.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 46805147547,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T03:47:48.055Z",
+   "R_i": 2311438,
+   "p": 120,
+   "counts": {
+    "done": 116,
+    "retry": 0,
+    "failed": 4
+   },
+   "end": "2026-12-02T04:17:39.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-02T04:47:43.798Z",
+   "R_next": 3003821,
+   "next_run_id": 46812384889,
+   "gap_s": 1804.798561,
+   "snap_sum": 160447,
+   "snap_lines": [
+    {
+     "id": "c7f52c544dd03855",
+     "run_id": 46805147547,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160447,
+     "start": "2026-12-02T04:13:39.102Z",
+     "line_ts": "2026-12-02T04:17:17.135Z"
+    }
+   ],
+   "dR": 692383,
+   "a": 4432.8,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/46805147547/143201178753.log",
+   "reasons": [
+    "끝난 뒤 1804.8초(30.1분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 46812384889,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T04:47:43.798Z",
+   "R_i": 3003821,
+   "p": 120,
+   "counts": {
+    "done": 117,
+    "retry": 0,
+    "failed": 3
+   },
+   "end": "2026-12-02T05:17:07.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-02T05:47:41.226Z",
+   "R_next": 3697858,
+   "next_run_id": 46819693466,
+   "gap_s": 1834.226822,
+   "snap_sum": 160597,
+   "snap_lines": [
+    {
+     "id": "6538c46e06270ccc",
+     "run_id": 46812384889,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160597,
+     "start": "2026-12-02T05:13:18.199Z",
+     "line_ts": "2026-12-02T05:16:44.486Z"
+    }
+   ],
+   "dR": 694037,
+   "a": 4445.333333333333,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/46812384889/143225586075.log",
+   "reasons": [
+    "끝난 뒤 1834.2초(30.6분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 46819693466,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T05:47:41.226Z",
+   "R_i": 3697858,
+   "p": 62,
+   "counts": {
+    "done": 61,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-02T06:09:45.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-02T14:08:09.360Z",
+   "R_next": 4195007,
+   "next_run_id": 46899046836,
+   "gap_s": 28704.360933,
+   "snap_sum": 160663,
+   "snap_lines": [
+    {
+     "id": "53e8c24e78b18730",
+     "run_id": 46819693466,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160663,
+     "start": "2026-12-02T06:05:59.181Z",
+     "line_ts": "2026-12-02T06:09:25.239Z"
+    }
+   ],
+   "dR": 497149,
+   "a": 5427.193548387097,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/46819693466/143250048004.log",
+   "reasons": [
+    "끝난 뒤 28704.4초(478.4분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47006148852,
+   "day": "2026-12-03",
+   "S_i": "2026-12-03T00:47:38.054Z",
+   "R_i": 358696,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-03T01:12:55.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-03T01:47:36.236Z",
+   "R_next": 1497724,
+   "next_run_id": 47014448875,
+   "gap_s": 2081.236564,
+   "snap_sum": 160710,
+   "snap_lines": [
+    {
+     "id": "1ed2abfe65254730",
+     "run_id": 47006148852,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160710,
+     "start": "2026-12-03T01:09:04.595Z",
+     "line_ts": "2026-12-03T01:12:21.055Z"
+    }
+   ],
+   "dR": 1139028,
+   "a": 8152.65,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47006148852/143911702782.log",
+   "reasons": [
+    "끝난 뒤 2081.2초(34.7분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47014448875,
+   "day": "2026-12-03",
+   "S_i": "2026-12-03T01:47:36.236Z",
+   "R_i": 1497724,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-03T02:22:41.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-03T02:47:44.561Z",
+   "R_next": 2707799,
+   "next_run_id": 47022515994,
+   "gap_s": 1503.561418,
+   "snap_sum": 160747,
+   "snap_lines": [
+    {
+     "id": "c02d04a00f9500ae",
+     "run_id": 47014448875,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160747,
+     "start": "2026-12-03T02:18:36.845Z",
+     "line_ts": "2026-12-03T02:22:17.284Z"
+    }
+   ],
+   "dR": 1210075,
+   "a": 8744.4,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47014448875/143940295344.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47022515994,
+   "day": "2026-12-03",
+   "S_i": "2026-12-03T02:47:44.561Z",
+   "R_i": 2707799,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-03T03:22:26.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-03T03:47:39.737Z",
+   "R_next": 3911435,
+   "next_run_id": 47030329146,
+   "gap_s": 1513.737138,
+   "snap_sum": 160783,
+   "snap_lines": [
+    {
+     "id": "27791eb62aee68a2",
+     "run_id": 47022515994,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160783,
+     "start": "2026-12-03T03:18:10.786Z",
+     "line_ts": "2026-12-03T03:22:03.629Z"
+    }
+   ],
+   "dR": 1203636,
+   "a": 8690.441666666668,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47022515994/143967493301.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47030329146,
+   "day": "2026-12-03",
+   "S_i": "2026-12-03T03:47:39.737Z",
+   "R_i": 3911435,
+   "p": 27,
+   "counts": {
+    "done": 26,
+    "retry": 1,
+    "failed": 0
+   },
+   "end": "2026-12-03T04:03:44.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-03T16:49:36.324Z",
+   "R_next": 4333148,
+   "next_run_id": 47155138270,
+   "gap_s": 45952.324173,
+   "snap_sum": 160797,
+   "snap_lines": [
+    {
+     "id": "7e174f834a5795fd",
+     "run_id": 47030329146,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160797,
+     "start": "2026-12-03T03:59:46.346Z",
+     "line_ts": "2026-12-03T04:03:18.907Z"
+    }
+   ],
+   "dR": 421713,
+   "a": 9663.555555555555,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47030329146/143993330822.log",
+   "reasons": [
+    "끝난 뒤 45952.3초(765.9분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47238638706,
+   "day": "2026-12-04",
+   "S_i": "2026-12-04T00:47:58.615Z",
+   "R_i": 358918,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 2,
+    "failed": 0
+   },
+   "end": "2026-12-04T01:25:15.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-04T01:47:39.640Z",
+   "R_next": 1561652,
+   "next_run_id": 47246437266,
+   "gap_s": 1344.64097,
+   "snap_sum": 160826,
+   "snap_lines": [
+    {
+     "id": "4db92d218f6d202a",
+     "run_id": 47238638706,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160826,
+     "start": "2026-12-04T01:20:50.117Z",
+     "line_ts": "2026-12-04T01:24:49.681Z"
+    }
+   ],
+   "dR": 1202734,
+   "a": 8682.566666666668,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47238638706/144724207308.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47246437266,
+   "day": "2026-12-04",
+   "S_i": "2026-12-04T01:47:39.640Z",
+   "R_i": 1561652,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-04T02:22:33.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-04T02:47:45.400Z",
+   "R_next": 2766014,
+   "next_run_id": 47254292065,
+   "gap_s": 1512.400187,
+   "snap_sum": 160871,
+   "snap_lines": [
+    {
+     "id": "4188aec902d752ad",
+     "run_id": 47246437266,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160871,
+     "start": "2026-12-04T02:18:38.662Z",
+     "line_ts": "2026-12-04T02:22:09.600Z"
+    }
+   ],
+   "dR": 1204362,
+   "a": 8695.758333333333,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47246437266/144750785314.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47254292065,
+   "day": "2026-12-04",
+   "S_i": "2026-12-04T02:47:45.400Z",
+   "R_i": 2766014,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 0,
+    "failed": 1
+   },
+   "end": "2026-12-04T03:21:44.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-04T03:47:48.139Z",
+   "R_next": 3974108,
+   "next_run_id": 47261785329,
+   "gap_s": 1564.139271,
+   "snap_sum": 160922,
+   "snap_lines": [
+    {
+     "id": "7c2f3b3dae2d1105",
+     "run_id": 47254292065,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160922,
+     "start": "2026-12-04T03:17:42.499Z",
+     "line_ts": "2026-12-04T03:21:21.423Z"
+    }
+   ],
+   "dR": 1208094,
+   "a": 8726.433333333332,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47254292065/144777561614.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47261785329,
+   "day": "2026-12-04",
+   "S_i": "2026-12-04T03:47:48.139Z",
+   "R_i": 3974108,
+   "p": 17,
+   "counts": {
+    "done": 17,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-04T04:05:01.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-04T09:16:46.822Z",
+   "R_next": 4309729,
+   "next_run_id": 47304986280,
+   "gap_s": 18705.822653,
+   "snap_sum": 160929,
+   "snap_lines": [
+    {
+     "id": "faf5c848f804a202",
+     "run_id": 47261785329,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160929,
+     "start": "2026-12-04T04:00:45.813Z",
+     "line_ts": "2026-12-04T04:04:40.198Z"
+    }
+   ],
+   "dR": 335621,
+   "a": 10276.0,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47261785329/144802741755.log",
+   "reasons": [
+    "끝난 뒤 18705.8초(311.8분)에 다음 Size 줄: 30분 초과",
+    "p=17 < 20"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47456894667,
+   "day": "2026-12-05",
+   "S_i": "2026-12-05T00:47:36.166Z",
+   "R_i": 241167,
+   "p": 120,
+   "counts": {
+    "done": 119,
+    "retry": 1,
+    "failed": 0
+   },
+   "end": "2026-12-05T01:18:27.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-05T01:18:50.522Z",
+   "R_next": 1448962,
+   "next_run_id": 47460480345,
+   "gap_s": 23.522762,
+   "snap_sum": 160962,
+   "snap_lines": [
+    {
+     "id": "7b4b4f0c4dd31f08",
+     "run_id": 47456894667,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160962,
+     "start": "2026-12-05T01:14:55.893Z",
+     "line_ts": "2026-12-05T01:18:04.167Z"
+    }
+   ],
+   "dR": 1207795,
+   "a": 8723.608333333334,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47456894667/145472504662.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47460480345,
+   "day": "2026-12-05",
+   "S_i": "2026-12-05T01:18:50.522Z",
+   "R_i": 1448962,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-05T01:51:03.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-05T02:19:00.730Z",
+   "R_next": 2656671,
+   "next_run_id": 47466749408,
+   "gap_s": 1677.730239,
+   "snap_sum": 160991,
+   "snap_lines": [
+    {
+     "id": "38986b42704d7393",
+     "run_id": 47460480345,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 160991,
+     "start": "2026-12-05T01:47:11.570Z",
+     "line_ts": "2026-12-05T01:50:40.405Z"
+    }
+   ],
+   "dR": 1207709,
+   "a": 8722.65,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47460480345/145484529761.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47466749408,
+   "day": "2026-12-05",
+   "S_i": "2026-12-05T02:19:00.730Z",
+   "R_i": 2656671,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-05T02:51:55.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-05T03:19:03.036Z",
+   "R_next": 3864277,
+   "next_run_id": 47472528596,
+   "gap_s": 1628.036659,
+   "snap_sum": 161023,
+   "snap_lines": [
+    {
+     "id": "8323c440288dba18",
+     "run_id": 47466749408,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161023,
+     "start": "2026-12-05T02:48:04.556Z",
+     "line_ts": "2026-12-05T02:51:36.134Z"
+    }
+   ],
+   "dR": 1207606,
+   "a": 8721.525,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47466749408/145505340867.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47472528596,
+   "day": "2026-12-05",
+   "S_i": "2026-12-05T03:19:03.036Z",
+   "R_i": 3864277,
+   "p": 35,
+   "counts": {
+    "done": 35,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-05T03:38:46.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-05T09:44:11.715Z",
+   "R_next": 4693712,
+   "next_run_id": 47505739733,
+   "gap_s": 21925.715634,
+   "snap_sum": 161030,
+   "snap_lines": [
+    {
+     "id": "6918b7d5ee9c6a5c",
+     "run_id": 47472528596,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161030,
+     "start": "2026-12-05T03:34:28.432Z",
+     "line_ts": "2026-12-05T03:38:25.303Z"
+    }
+   ],
+   "dR": 829435,
+   "a": 19097.285714285714,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47472528596/145524259360.log",
+   "reasons": [
+    "끝난 뒤 21925.7초(365.4분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47589625945,
+   "day": "2026-12-06",
+   "S_i": "2026-12-06T00:47:30.270Z",
+   "R_i": 359354,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-06T01:19:33.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-06T01:47:29.784Z",
+   "R_next": 1566451,
+   "next_run_id": 47594869545,
+   "gap_s": 1676.784952,
+   "snap_sum": 161047,
+   "snap_lines": [
+    {
+     "id": "9a7f2f463d9a6b6a",
+     "run_id": 47589625945,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161047,
+     "start": "2026-12-06T01:15:35.866Z",
+     "line_ts": "2026-12-06T01:19:11.351Z"
+    }
+   ],
+   "dR": 1207097,
+   "a": 8717.083333333334,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47589625945/145892689358.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47594869545,
+   "day": "2026-12-06",
+   "S_i": "2026-12-06T01:47:29.784Z",
+   "R_i": 1566451,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 1,
+    "failed": 1
+   },
+   "end": "2026-12-06T02:19:09.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-06T02:47:40.217Z",
+   "R_next": 2782140,
+   "next_run_id": 47599998068,
+   "gap_s": 1711.217891,
+   "snap_sum": 161073,
+   "snap_lines": [
+    {
+     "id": "beec8aec2ab8e564",
+     "run_id": 47594869545,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161073,
+     "start": "2026-12-06T02:14:56.323Z",
+     "line_ts": "2026-12-06T02:18:48.176Z"
+    }
+   ],
+   "dR": 1215689,
+   "a": 8788.466666666667,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47594869545/145909392820.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47599998068,
+   "day": "2026-12-06",
+   "S_i": "2026-12-06T02:47:40.217Z",
+   "R_i": 2782140,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-06T03:16:26.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-06T03:47:42.504Z",
+   "R_next": 3904830,
+   "next_run_id": 47605006022,
+   "gap_s": 1876.504195,
+   "snap_sum": 161090,
+   "snap_lines": [
+    {
+     "id": "babf4182a388dba8",
+     "run_id": 47599998068,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161090,
+     "start": "2026-12-06T03:13:18.244Z",
+     "line_ts": "2026-12-06T03:16:04.822Z"
+    }
+   ],
+   "dR": 1122690,
+   "a": 8013.333333333333,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47599998068/145925779505.log",
+   "reasons": [
+    "끝난 뒤 1876.5초(31.3분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47605006022,
+   "day": "2026-12-06",
+   "S_i": "2026-12-06T03:47:42.504Z",
+   "R_i": 3904830,
+   "p": 28,
+   "counts": {
+    "done": 26,
+    "retry": 1,
+    "failed": 1
+   },
+   "end": "2026-12-06T04:06:27.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-06T09:25:59.582Z",
+   "R_next": 4330212,
+   "next_run_id": 47633069559,
+   "gap_s": 19172.582804,
+   "snap_sum": 161093,
+   "snap_lines": [
+    {
+     "id": "4567bb7ce15ec3d2",
+     "run_id": 47605006022,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161093,
+     "start": "2026-12-06T04:01:59.368Z",
+     "line_ts": "2026-12-06T04:06:06.101Z"
+    }
+   ],
+   "dR": 425382,
+   "a": 9438.892857142857,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47605006022/145941519209.log",
+   "reasons": [
+    "끝난 뒤 19172.6초(319.5분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47723346885,
+   "day": "2026-12-07",
+   "S_i": "2026-12-07T00:35:10.267Z",
+   "R_i": 234119,
+   "p": 33,
+   "counts": {
+    "done": 33,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T00:41:14.000Z",
+   "end_src": "collect",
+   "S_next": "2026-12-07T00:47:41.361Z",
+   "R_next": 546791,
+   "next_run_id": 47724729554,
+   "gap_s": 387.361962,
+   "snap_sum": 0,
+   "snap_lines": [],
+   "dR": 312672,
+   "a": 9474.90909090909,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47723346885/146315869392.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47724729554,
+   "day": "2026-12-07",
+   "S_i": "2026-12-07T00:47:41.361Z",
+   "R_i": 546791,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 2,
+    "failed": 0
+   },
+   "end": "2026-12-07T01:18:48.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-07T01:47:34.755Z",
+   "R_next": 1760495,
+   "next_run_id": 47731289102,
+   "gap_s": 1726.75521,
+   "snap_sum": 161150,
+   "snap_lines": [
+    {
+     "id": "28bc47cc9726720f",
+     "run_id": 47724729554,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161150,
+     "start": "2026-12-07T01:14:52.666Z",
+     "line_ts": "2026-12-07T01:18:24.357Z"
+    }
+   ],
+   "dR": 1213704,
+   "a": 8771.283333333333,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47724729554/146320223263.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47731289102,
+   "day": "2026-12-07",
+   "S_i": "2026-12-07T01:47:34.755Z",
+   "R_i": 1760495,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 0,
+    "failed": 2
+   },
+   "end": "2026-12-07T02:19:49.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-07T02:47:44.363Z",
+   "R_next": 2748786,
+   "next_run_id": 47737959448,
+   "gap_s": 1675.36301,
+   "snap_sum": 161250,
+   "snap_lines": [
+    {
+     "id": "b840ba73936b6b8a",
+     "run_id": 47731289102,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161250,
+     "start": "2026-12-07T02:15:37.806Z",
+     "line_ts": "2026-12-07T02:19:25.673Z"
+    }
+   ],
+   "dR": 988291,
+   "a": 6892.008333333333,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47731289102/146341025470.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47737959448,
+   "day": "2026-12-07",
+   "S_i": "2026-12-07T02:47:44.363Z",
+   "R_i": 2748786,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T03:22:47.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-07T03:47:49.497Z",
+   "R_next": 3953947,
+   "next_run_id": 47744789727,
+   "gap_s": 1502.497659,
+   "snap_sum": 161268,
+   "snap_lines": [
+    {
+     "id": "a078f9496da26afb",
+     "run_id": 47737959448,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161268,
+     "start": "2026-12-07T03:18:18.951Z",
+     "line_ts": "2026-12-07T03:22:20.908Z"
+    }
+   ],
+   "dR": 1205161,
+   "a": 8699.108333333334,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47737959448/146362339476.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": true,
+   "used3": false
+  },
+  {
+   "run_id": 47744789727,
+   "day": "2026-12-07",
+   "S_i": "2026-12-07T03:47:49.497Z",
+   "R_i": 3953947,
+   "p": 20,
+   "counts": {
+    "done": 20,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-07T04:01:53.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-07T08:55:05.985Z",
+   "R_next": 4654240,
+   "next_run_id": 47784766092,
+   "gap_s": 17592.9855,
+   "snap_sum": 161272,
+   "snap_lines": [
+    {
+     "id": "e359b21f1f1405c7",
+     "run_id": 47744789727,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161272,
+     "start": "2026-12-07T03:58:07.312Z",
+     "line_ts": "2026-12-07T04:01:25.803Z"
+    }
+   ],
+   "dR": 700293,
+   "a": 26951.05,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47744789727/146384009094.log",
+   "reasons": [
+    "끝난 뒤 17593.0초(293.2분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": true,
+   "used2": false,
+   "used3": false
+  },
+  {
+   "run_id": 47956891023,
+   "day": "2026-12-08",
+   "S_i": "2026-12-08T00:47:29.884Z",
+   "R_i": 360144,
+   "p": 120,
+   "counts": {
+    "done": 118,
+    "retry": 2,
+    "failed": 0
+   },
+   "end": "2026-12-08T01:18:45.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-08T01:47:39.297Z",
+   "R_next": 1572333,
+   "next_run_id": 47965492227,
+   "gap_s": 1734.29762,
+   "snap_sum": 161290,
+   "snap_lines": [
+    {
+     "id": "04f0f36787a1ef08",
+     "run_id": 47956891023,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161290,
+     "start": "2026-12-08T01:15:14.393Z",
+     "line_ts": "2026-12-08T01:18:23.168Z"
+    }
+   ],
+   "dR": 1212189,
+   "a": 8757.491666666667,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47956891023/147109014811.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47965492227,
+   "day": "2026-12-08",
+   "S_i": "2026-12-08T01:47:39.297Z",
+   "R_i": 1572333,
+   "p": 120,
+   "counts": {
+    "done": 120,
+    "retry": 0,
+    "failed": 0
+   },
+   "end": "2026-12-08T02:18:36.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-08T02:47:43.007Z",
+   "R_next": 2796695,
+   "next_run_id": 47973647048,
+   "gap_s": 1747.007487,
+   "snap_sum": 161305,
+   "snap_lines": [
+    {
+     "id": "04a0b1659d09adb4",
+     "run_id": 47965492227,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161305,
+     "start": "2026-12-08T02:14:56.525Z",
+     "line_ts": "2026-12-08T02:18:16.899Z"
+    }
+   ],
+   "dR": 1224362,
+   "a": 8858.808333333332,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47965492227/147138193618.log",
+   "reasons": [],
+   "used1": true,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": true,
+   "used3": true
+  },
+  {
+   "run_id": 47973647048,
+   "day": "2026-12-08",
+   "S_i": "2026-12-08T02:47:43.007Z",
+   "R_i": 2796695,
+   "p": 120,
+   "counts": {
+    "done": 117,
+    "retry": 1,
+    "failed": 2
+   },
+   "end": "2026-12-08T03:21:47.000Z",
+   "end_src": "snapshot / deploy",
+   "S_next": "2026-12-08T08:32:14.702Z",
+   "R_next": 4019870,
+   "next_run_id": 48020469881,
+   "gap_s": 18627.702661,
+   "snap_sum": 161328,
+   "snap_lines": [
+    {
+     "id": "bd951b5044ffbba5",
+     "run_id": 47973647048,
+     "workflow": "collect.yml",
+     "again": false,
+     "N": 161328,
+     "start": "2026-12-08T03:17:06.118Z",
+     "line_ts": "2026-12-08T03:21:22.537Z"
+    }
+   ],
+   "dR": 1223175,
+   "a": 8848.725,
+   "collect_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47973647048/147165618000.log",
+   "reasons": [
+    "끝난 뒤 18627.7초(310.5분)에 다음 Size 줄: 30분 초과"
+   ],
+   "used1": false,
+   "backup_overlap": false,
+   "in_L_day": false,
+   "used2": false,
+   "used3": false
+  }
+ ],
+ "snapshots": [
+  {
+   "id": "53e8c24e78b18730",
+   "run_id": 46819693466,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160663,
+   "hotels": 26945,
+   "queries": 204,
+   "start": "2026-12-02T06:05:59.181Z",
+   "line_ts": "2026-12-02T06:09:25.239Z"
+  },
+  {
+   "id": "6538c46e06270ccc",
+   "run_id": 46812384889,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160597,
+   "hotels": 26936,
+   "queries": 204,
+   "start": "2026-12-02T05:13:18.199Z",
+   "line_ts": "2026-12-02T05:16:44.486Z"
+  },
+  {
+   "id": "c7f52c544dd03855",
+   "run_id": 46805147547,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160447,
+   "hotels": 26912,
+   "queries": 204,
+   "start": "2026-12-02T04:13:39.102Z",
+   "line_ts": "2026-12-02T04:17:17.135Z"
+  },
+  {
+   "id": "1ac7669b4fd2a02a",
+   "run_id": 46797696285,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160306,
+   "hotels": 26892,
+   "queries": 204,
+   "start": "2026-12-02T03:15:10.768Z",
+   "line_ts": "2026-12-02T03:18:36.026Z"
+  },
+  {
+   "id": "7e54c6b6f9769f88",
+   "run_id": 46789995133,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160159,
+   "hotels": 26873,
+   "queries": 204,
+   "start": "2026-12-02T02:09:36.051Z",
+   "line_ts": "2026-12-02T02:13:12.746Z"
+  },
+  {
+   "id": "bd33b6e9f8f0de09",
+   "run_id": 46781846093,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 159910,
+   "hotels": 26853,
+   "queries": 204,
+   "start": "2026-12-02T01:10:54.277Z",
+   "line_ts": "2026-12-02T01:14:32.791Z"
+  },
+  {
+   "id": "7e174f834a5795fd",
+   "run_id": 47030329146,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160797,
+   "hotels": 26951,
+   "queries": 204,
+   "start": "2026-12-03T03:59:46.346Z",
+   "line_ts": "2026-12-03T04:03:18.907Z"
+  },
+  {
+   "id": "27791eb62aee68a2",
+   "run_id": 47022515994,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160783,
+   "hotels": 26951,
+   "queries": 204,
+   "start": "2026-12-03T03:18:10.786Z",
+   "line_ts": "2026-12-03T03:22:03.629Z"
+  },
+  {
+   "id": "c02d04a00f9500ae",
+   "run_id": 47014448875,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160747,
+   "hotels": 26951,
+   "queries": 204,
+   "start": "2026-12-03T02:18:36.845Z",
+   "line_ts": "2026-12-03T02:22:17.284Z"
+  },
+  {
+   "id": "1ed2abfe65254730",
+   "run_id": 47006148852,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160710,
+   "hotels": 26951,
+   "queries": 204,
+   "start": "2026-12-03T01:09:04.595Z",
+   "line_ts": "2026-12-03T01:12:21.055Z"
+  },
+  {
+   "id": "53e8c24e78b18730",
+   "run_id": 47002570096,
+   "workflow": "deploy.yml",
+   "job": "deploy",
+   "again": true,
+   "N": 10,
+   "hotels": 26945,
+   "queries": 1,
+   "start": "2026-12-03T00:31:01.634Z",
+   "line_ts": "2026-12-03T00:32:12.408Z"
+  },
+  {
+   "id": "faf5c848f804a202",
+   "run_id": 47261785329,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160929,
+   "hotels": 26953,
+   "queries": 205,
+   "start": "2026-12-04T04:00:45.813Z",
+   "line_ts": "2026-12-04T04:04:40.198Z"
+  },
+  {
+   "id": "7c2f3b3dae2d1105",
+   "run_id": 47254292065,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160922,
+   "hotels": 26953,
+   "queries": 205,
+   "start": "2026-12-04T03:17:42.499Z",
+   "line_ts": "2026-12-04T03:21:21.423Z"
+  },
+  {
+   "id": "4188aec902d752ad",
+   "run_id": 47246437266,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160871,
+   "hotels": 26952,
+   "queries": 204,
+   "start": "2026-12-04T02:18:38.662Z",
+   "line_ts": "2026-12-04T02:22:09.600Z"
+  },
+  {
+   "id": "4db92d218f6d202a",
+   "run_id": 47238638706,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160826,
+   "hotels": 26952,
+   "queries": 204,
+   "start": "2026-12-04T01:20:50.117Z",
+   "line_ts": "2026-12-04T01:24:49.681Z"
+  },
+  {
+   "id": "6918b7d5ee9c6a5c",
+   "run_id": 47472528596,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161030,
+   "hotels": 26954,
+   "queries": 209,
+   "start": "2026-12-05T03:34:28.432Z",
+   "line_ts": "2026-12-05T03:38:25.303Z"
+  },
+  {
+   "id": "8323c440288dba18",
+   "run_id": 47466749408,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161023,
+   "hotels": 26954,
+   "queries": 209,
+   "start": "2026-12-05T02:48:04.556Z",
+   "line_ts": "2026-12-05T02:51:36.134Z"
+  },
+  {
+   "id": "38986b42704d7393",
+   "run_id": 47460480345,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160991,
+   "hotels": 26954,
+   "queries": 209,
+   "start": "2026-12-05T01:47:11.570Z",
+   "line_ts": "2026-12-05T01:50:40.405Z"
+  },
+  {
+   "id": "7b4b4f0c4dd31f08",
+   "run_id": 47456894667,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 160962,
+   "hotels": 26953,
+   "queries": 205,
+   "start": "2026-12-05T01:14:55.893Z",
+   "line_ts": "2026-12-05T01:18:04.167Z"
+  },
+  {
+   "id": "4567bb7ce15ec3d2",
+   "run_id": 47605006022,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161093,
+   "hotels": 26957,
+   "queries": 206,
+   "start": "2026-12-06T04:01:59.368Z",
+   "line_ts": "2026-12-06T04:06:06.101Z"
+  },
+  {
+   "id": "babf4182a388dba8",
+   "run_id": 47599998068,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161090,
+   "hotels": 26957,
+   "queries": 206,
+   "start": "2026-12-06T03:13:18.244Z",
+   "line_ts": "2026-12-06T03:16:04.822Z"
+  },
+  {
+   "id": "beec8aec2ab8e564",
+   "run_id": 47594869545,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161073,
+   "hotels": 26956,
+   "queries": 206,
+   "start": "2026-12-06T02:14:56.323Z",
+   "line_ts": "2026-12-06T02:18:48.176Z"
+  },
+  {
+   "id": "9a7f2f463d9a6b6a",
+   "run_id": 47589625945,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161047,
+   "hotels": 26956,
+   "queries": 206,
+   "start": "2026-12-06T01:15:35.866Z",
+   "line_ts": "2026-12-06T01:19:11.351Z"
+  },
+  {
+   "id": "e359b21f1f1405c7",
+   "run_id": 47744789727,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161272,
+   "hotels": 26973,
+   "queries": 206,
+   "start": "2026-12-07T03:58:07.312Z",
+   "line_ts": "2026-12-07T04:01:25.803Z"
+  },
+  {
+   "id": "a078f9496da26afb",
+   "run_id": 47737959448,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161268,
+   "hotels": 26973,
+   "queries": 206,
+   "start": "2026-12-07T03:18:18.951Z",
+   "line_ts": "2026-12-07T03:22:20.908Z"
+  },
+  {
+   "id": "b840ba73936b6b8a",
+   "run_id": 47731289102,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161250,
+   "hotels": 26972,
+   "queries": 206,
+   "start": "2026-12-07T02:15:37.806Z",
+   "line_ts": "2026-12-07T02:19:25.673Z"
+  },
+  {
+   "id": "28bc47cc9726720f",
+   "run_id": 47724729554,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161150,
+   "hotels": 26959,
+   "queries": 206,
+   "start": "2026-12-07T01:14:52.666Z",
+   "line_ts": "2026-12-07T01:18:24.357Z"
+  },
+  {
+   "id": "bd951b5044ffbba5",
+   "run_id": 47973647048,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161328,
+   "hotels": 26975,
+   "queries": 206,
+   "start": "2026-12-08T03:17:06.118Z",
+   "line_ts": "2026-12-08T03:21:22.537Z"
+  },
+  {
+   "id": "04a0b1659d09adb4",
+   "run_id": 47965492227,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161305,
+   "hotels": 26974,
+   "queries": 206,
+   "start": "2026-12-08T02:14:56.525Z",
+   "line_ts": "2026-12-08T02:18:16.899Z"
+  },
+  {
+   "id": "04f0f36787a1ef08",
+   "run_id": 47956891023,
+   "workflow": "collect.yml",
+   "job": "snapshot / deploy",
+   "again": false,
+   "N": 161290,
+   "hotels": 26973,
+   "queries": 206,
+   "start": "2026-12-08T01:15:14.393Z",
+   "line_ts": "2026-12-08T01:18:23.168Z"
+  }
+ ],
+ "early_period": {
+  "days": [
+   {
+    "day": "2026-11-16",
+    "E": 1,
+    "T": 4733168,
+    "cpu_p99": 71.13,
+    "worker_req_this": 2172,
+    "usage_run": 43997469199
+   },
+   {
+    "day": "2026-11-17",
+    "E": 0,
+    "T": 4357258,
+    "cpu_p99": 63.73,
+    "worker_req_this": 1684,
+    "usage_run": 44217726219
+   },
+   {
+    "day": "2026-11-18",
+    "E": 0,
+    "T": 4260262,
+    "cpu_p99": 66.81,
+    "worker_req_this": 1648,
+    "usage_run": 44438778752
+   },
+   {
+    "day": "2026-11-19",
+    "E": 0,
+    "T": 4326173,
+    "cpu_p99": 56.33,
+    "worker_req_this": 1733,
+    "usage_run": 44655435181
+   },
+   {
+    "day": "2026-11-20",
+    "E": 0,
+    "T": 4328291,
+    "cpu_p99": 61.78,
+    "worker_req_this": 1636,
+    "usage_run": 44851642500
+   },
+   {
+    "day": "2026-11-21",
+    "E": 0,
+    "T": 4264717,
+    "cpu_p99": 56.45,
+    "worker_req_this": 1563,
+    "usage_run": 44972625560
+   },
+   {
+    "day": "2026-11-22",
+    "E": 0,
+    "T": 4329685,
+    "cpu_p99": 46.39,
+    "worker_req_this": 1623,
+    "usage_run": 45095960945
+   },
+   {
+    "day": "2026-11-23",
+    "E": 0,
+    "T": 4344122,
+    "cpu_p99": 52.65,
+    "worker_req_this": 1652,
+    "usage_run": 45306894517
+   },
+   {
+    "day": "2026-11-24",
+    "E": 0,
+    "T": 4321166,
+    "cpu_p99": 54.91,
+    "worker_req_this": 1623,
+    "usage_run": 45527575586
+   },
+   {
+    "day": "2026-11-25",
+    "E": 0,
+    "T": 4232052,
+    "cpu_p99": 50.5,
+    "worker_req_this": 1595,
+    "usage_run": 45737439605
+   },
+   {
+    "day": "2026-11-26",
+    "E": 0,
+    "T": 4222559,
+    "cpu_p99": 51.81,
+    "worker_req_this": 1628,
+    "usage_run": 45923990684
+   },
+   {
+    "day": "2026-11-27",
+    "E": 0,
+    "T": 4241059,
+    "cpu_p99": 54.43,
+    "worker_req_this": 1645,
+    "usage_run": 46094365180
+   },
+   {
+    "day": "2026-11-28",
+    "E": 0,
+    "T": 4244189,
+    "cpu_p99": 42.68,
+    "worker_req_this": 1614,
+    "usage_run": 46212326741
+   },
+   {
+    "day": "2026-11-29",
+    "E": 0,
+    "T": 4237333,
+    "cpu_p99": 44.82,
+    "worker_req_this": 1603,
+    "usage_run": 46336365786
+   },
+   {
+    "day": "2026-11-30",
+    "E": 0,
+    "T": 4184880,
+    "cpu_p99": 58.81,
+    "worker_req_this": 1707,
+    "usage_run": 46555334314
+   },
+   {
+    "day": "2026-12-01",
+    "E": 0,
+    "T": 1855905,
+    "cpu_p99": 80.54,
+    "worker_req_this": 1007,
+    "usage_run": 46789217538
+   },
+   {
+    "day": "2026-12-02",
+    "E": 1,
+    "T": 4553641,
+    "cpu_p99": 69.03,
+    "worker_req_this": 2354,
+    "usage_run": 47013634206
+   },
+   {
+    "day": "2026-12-03",
+    "E": 0,
+    "T": 4333148,
+    "cpu_p99": 78.01,
+    "worker_req_this": 1330,
+    "usage_run": 47245581906
+   },
+   {
+    "day": "2026-12-04",
+    "E": 0,
+    "T": 4309729,
+    "cpu_p99": 62.12,
+    "worker_req_this": 1301,
+    "usage_run": 47462944073
+   },
+   {
+    "day": "2026-12-05",
+    "E": 1,
+    "T": 4693712,
+    "cpu_p99": 54.13,
+    "worker_req_this": 1821,
+    "usage_run": 47594370008
+   },
+   {
+    "day": "2026-12-06",
+    "E": 0,
+    "T": 4330212,
+    "cpu_p99": 65.73,
+    "worker_req_this": 1323,
+    "usage_run": 47730638541
+   },
+   {
+    "day": "2026-12-07",
+    "E": 6,
+    "T": 4654240,
+    "cpu_p99": 70.97,
+    "worker_req_this": 1860,
+    "usage_run": 47964652315
+   },
+   {
+    "day": "2026-12-08",
+    "E": null,
+    "T": null,
+    "cpu_p99": null,
+    "worker_req_this": null,
+    "usage_run": null
+   }
+  ],
+  "over": {
+   "E_positive": [
+    "2026-11-16",
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "T_ge_4_5M": [
+    "2026-11-16",
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "both": [
+    "2026-11-16",
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "E_positive_only": [],
+   "T_only": []
+  }
+ },
+ "what_if_looser_30min": [
+  {
+   "gap_limit_s": 1900,
+   "brief": {
+    "stage1": {
+     "n_pool": 20,
+     "days": [
+      "2026-12-04",
+      "2026-12-08"
+     ],
+     "widened": true,
+     "n_used": 15,
+     "A": 9474.90909090909,
+     "M": 8722.65,
+     "verdict": "RAISE",
+     "value": 9500
+    },
+    "stage2": {
+     "n_pool": 20,
+     "days": [
+      "2026-12-04",
+      "2026-12-08"
+     ],
+     "widened": true,
+     "n_used": 15,
+     "A": 9474.90909090909,
+     "M": 8722.65,
+     "verdict": "RAISE",
+     "value": 9500
+    },
+    "stage3": {
+     "n_pool": 10,
+     "days": [
+      "2026-12-02",
+      "2026-12-08"
+     ],
+     "widened": true,
+     "n_used": 10,
+     "A": 8858.808333333332,
+     "M": 8721.758333333333,
+     "verdict": "RAISE",
+     "value": 8900
+    },
+    "V2_stage3": {
+     "days_range": [
+      "2026-12-02",
+      "2026-12-08"
+     ],
+     "Nmax": 161328,
+     "verdict": "RAISE",
+     "value": 170000
+    },
+    "V3": "RAISE",
+    "L": [
+     "2026-12-02",
+     "2026-12-05",
+     "2026-12-07"
+    ],
+    "O": [
+     "2026-12-02",
+     "2026-12-05",
+     "2026-12-07"
+    ]
+   },
+   "added_to_stage1": [
+    46805147547,
+    46812384889,
+    47599998068
+   ],
+   "added_to_stage3": [
+    47599998068
+   ],
+   "V3": "RAISE"
+  },
+  {
+   "gap_limit_s": 2100,
+   "brief": {
+    "stage1": {
+     "n_pool": 23,
+     "days": [
+      "2026-12-04",
+      "2026-12-08"
+     ],
+     "widened": true,
+     "n_used": 15,
+     "A": 9474.90909090909,
+     "M": 8722.65,
+     "verdict": "RAISE",
+     "value": 9500
+    },
+    "stage2": {
+     "n_pool": 23,
+     "days": [
+      "2026-12-04",
+      "2026-12-08"
+     ],
+     "widened": true,
+     "n_used": 15,
+     "A": 9474.90909090909,
+     "M": 8722.65,
+     "verdict": "RAISE",
+     "value": 9500
+    },
+    "stage3": {
+     "n_pool": 11,
+     "days": [
+      "2026-12-02",
+      "2026-12-08"
+     ],
+     "widened": true,
+     "n_used": 11,
+     "A": 8858.808333333332,
+     "M": 8717.083333333334,
+     "verdict": "RAISE",
+     "value": 8900
+    },
+    "V2_stage3": {
+     "days_range": [
+      "2026-12-02",
+      "2026-12-08"
+     ],
+     "Nmax": 161328,
+     "verdict": "RAISE",
+     "value": 170000
+    },
+    "V3": "RAISE",
+    "L": [
+     "2026-12-02",
+     "2026-12-05",
+     "2026-12-07"
+    ],
+    "O": [
+     "2026-12-02",
+     "2026-12-05",
+     "2026-12-07"
+    ]
+   },
+   "added_to_stage1": [
+    46781846093,
+    46789995133,
+    46805147547,
+    46812384889,
+    47006148852,
+    47599998068
+   ],
+   "added_to_stage3": [
+    47006148852,
+    47599998068
+   ],
+   "V3": "RAISE"
+  }
+ ],
+ "near_miss_30min": [
+  {
+   "run_id": 46781846093,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T00:47:31.250Z",
+   "gap_s": 1962.82818,
+   "p": 120,
+   "a": 4413.308333333333,
+   "in_L_day": true
+  },
+  {
+   "run_id": 46789995133,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T01:47:45.828Z",
+   "gap_s": 2047.757414,
+   "p": 120,
+   "a": 4293.25,
+   "in_L_day": true
+  },
+  {
+   "run_id": 46805147547,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T03:47:48.055Z",
+   "gap_s": 1804.798561,
+   "p": 120,
+   "a": 4432.8,
+   "in_L_day": true
+  },
+  {
+   "run_id": 46812384889,
+   "day": "2026-12-02",
+   "S_i": "2026-12-02T04:47:43.798Z",
+   "gap_s": 1834.226822,
+   "p": 120,
+   "a": 4445.333333333333,
+   "in_L_day": true
+  },
+  {
+   "run_id": 47006148852,
+   "day": "2026-12-03",
+   "S_i": "2026-12-03T00:47:38.054Z",
+   "gap_s": 2081.236564,
+   "p": 120,
+   "a": 8152.65,
+   "in_L_day": false
+  },
+  {
+   "run_id": 47599998068,
+   "day": "2026-12-06",
+   "S_i": "2026-12-06T02:47:40.217Z",
+   "gap_s": 1876.504195,
+   "p": 120,
+   "a": 8013.333333333333,
+   "in_L_day": false
+  }
+ ],
+ "pool": {
+  "stage1_used": [
+   {
+    "run_id": 46797696285,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T02:47:42.757Z",
+    "S_next": "2026-12-02T03:47:48.055Z",
+    "next_run_id": 46805147547,
+    "p": 120,
+    "dR": 713754,
+    "snap_sum": 160306,
+    "a": 4612.066666666667,
+    "gap_s": 1704.055216,
+    "why": null
+   },
+   {
+    "run_id": 47014448875,
+    "day": "2026-12-03",
+    "S_i": "2026-12-03T01:47:36.236Z",
+    "S_next": "2026-12-03T02:47:44.561Z",
+    "next_run_id": 47022515994,
+    "p": 120,
+    "dR": 1210075,
+    "snap_sum": 160747,
+    "a": 8744.4,
+    "gap_s": 1503.561418,
+    "why": null
+   },
+   {
+    "run_id": 47022515994,
+    "day": "2026-12-03",
+    "S_i": "2026-12-03T02:47:44.561Z",
+    "S_next": "2026-12-03T03:47:39.737Z",
+    "next_run_id": 47030329146,
+    "p": 120,
+    "dR": 1203636,
+    "snap_sum": 160783,
+    "a": 8690.441666666668,
+    "gap_s": 1513.737138,
+    "why": null
+   },
+   {
+    "run_id": 47238638706,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T00:47:58.615Z",
+    "S_next": "2026-12-04T01:47:39.640Z",
+    "next_run_id": 47246437266,
+    "p": 120,
+    "dR": 1202734,
+    "snap_sum": 160826,
+    "a": 8682.566666666668,
+    "gap_s": 1344.64097,
+    "why": null
+   },
+   {
+    "run_id": 47246437266,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T01:47:39.640Z",
+    "S_next": "2026-12-04T02:47:45.400Z",
+    "next_run_id": 47254292065,
+    "p": 120,
+    "dR": 1204362,
+    "snap_sum": 160871,
+    "a": 8695.758333333333,
+    "gap_s": 1512.400187,
+    "why": null
+   },
+   {
+    "run_id": 47254292065,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T02:47:45.400Z",
+    "S_next": "2026-12-04T03:47:48.139Z",
+    "next_run_id": 47261785329,
+    "p": 120,
+    "dR": 1208094,
+    "snap_sum": 160922,
+    "a": 8726.433333333332,
+    "gap_s": 1564.139271,
+    "why": null
+   },
+   {
+    "run_id": 47456894667,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T00:47:36.166Z",
+    "S_next": "2026-12-05T01:18:50.522Z",
+    "next_run_id": 47460480345,
+    "p": 120,
+    "dR": 1207795,
+    "snap_sum": 160962,
+    "a": 8723.608333333334,
+    "gap_s": 23.522762,
+    "why": null
+   },
+   {
+    "run_id": 47460480345,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T01:18:50.522Z",
+    "S_next": "2026-12-05T02:19:00.730Z",
+    "next_run_id": 47466749408,
+    "p": 120,
+    "dR": 1207709,
+    "snap_sum": 160991,
+    "a": 8722.65,
+    "gap_s": 1677.730239,
+    "why": null
+   },
+   {
+    "run_id": 47466749408,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T02:19:00.730Z",
+    "S_next": "2026-12-05T03:19:03.036Z",
+    "next_run_id": 47472528596,
+    "p": 120,
+    "dR": 1207606,
+    "snap_sum": 161023,
+    "a": 8721.525,
+    "gap_s": 1628.036659,
+    "why": null
+   },
+   {
+    "run_id": 47589625945,
+    "day": "2026-12-06",
+    "S_i": "2026-12-06T00:47:30.270Z",
+    "S_next": "2026-12-06T01:47:29.784Z",
+    "next_run_id": 47594869545,
+    "p": 120,
+    "dR": 1207097,
+    "snap_sum": 161047,
+    "a": 8717.083333333334,
+    "gap_s": 1676.784952,
+    "why": null
+   },
+   {
+    "run_id": 47594869545,
+    "day": "2026-12-06",
+    "S_i": "2026-12-06T01:47:29.784Z",
+    "S_next": "2026-12-06T02:47:40.217Z",
+    "next_run_id": 47599998068,
+    "p": 120,
+    "dR": 1215689,
+    "snap_sum": 161073,
+    "a": 8788.466666666667,
+    "gap_s": 1711.217891,
+    "why": null
+   },
+   {
+    "run_id": 47723346885,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T00:35:10.267Z",
+    "S_next": "2026-12-07T00:47:41.361Z",
+    "next_run_id": 47724729554,
+    "p": 33,
+    "dR": 312672,
+    "snap_sum": 0,
+    "a": 9474.90909090909,
+    "gap_s": 387.361962,
+    "why": null
+   },
+   {
+    "run_id": 47724729554,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T00:47:41.361Z",
+    "S_next": "2026-12-07T01:47:34.755Z",
+    "next_run_id": 47731289102,
+    "p": 120,
+    "dR": 1213704,
+    "snap_sum": 161150,
+    "a": 8771.283333333333,
+    "gap_s": 1726.75521,
+    "why": null
+   },
+   {
+    "run_id": 47731289102,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T01:47:34.755Z",
+    "S_next": "2026-12-07T02:47:44.363Z",
+    "next_run_id": 47737959448,
+    "p": 120,
+    "dR": 988291,
+    "snap_sum": 161250,
+    "a": 6892.008333333333,
+    "gap_s": 1675.36301,
+    "why": null
+   },
+   {
+    "run_id": 47737959448,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T02:47:44.363Z",
+    "S_next": "2026-12-07T03:47:49.497Z",
+    "next_run_id": 47744789727,
+    "p": 120,
+    "dR": 1205161,
+    "snap_sum": 161268,
+    "a": 8699.108333333334,
+    "gap_s": 1502.497659,
+    "why": null
+   },
+   {
+    "run_id": 47956891023,
+    "day": "2026-12-08",
+    "S_i": "2026-12-08T00:47:29.884Z",
+    "S_next": "2026-12-08T01:47:39.297Z",
+    "next_run_id": 47965492227,
+    "p": 120,
+    "dR": 1212189,
+    "snap_sum": 161290,
+    "a": 8757.491666666667,
+    "gap_s": 1734.29762,
+    "why": null
+   },
+   {
+    "run_id": 47965492227,
+    "day": "2026-12-08",
+    "S_i": "2026-12-08T01:47:39.297Z",
+    "S_next": "2026-12-08T02:47:43.007Z",
+    "next_run_id": 47973647048,
+    "p": 120,
+    "dR": 1224362,
+    "snap_sum": 161305,
+    "a": 8858.808333333332,
+    "gap_s": 1747.007487,
+    "why": null
+   }
+  ],
+  "stage1_excluded": [
+   {
+    "run_id": 46781846093,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T00:47:31.250Z",
+    "S_next": "2026-12-02T01:47:45.828Z",
+    "next_run_id": 46789995133,
+    "p": 120,
+    "dR": 689507,
+    "snap_sum": 159910,
+    "a": 4413.308333333333,
+    "gap_s": 1962.82818,
+    "why": [
+     "끝난 뒤 1962.8초(32.7분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46789995133,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T01:47:45.828Z",
+    "S_next": "2026-12-02T02:47:42.757Z",
+    "next_run_id": 46797696285,
+    "p": 120,
+    "dR": 675349,
+    "snap_sum": 160159,
+    "a": 4293.25,
+    "gap_s": 2047.757414,
+    "why": [
+     "끝난 뒤 2047.8초(34.1분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46805147547,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T03:47:48.055Z",
+    "S_next": "2026-12-02T04:47:43.798Z",
+    "next_run_id": 46812384889,
+    "p": 120,
+    "dR": 692383,
+    "snap_sum": 160447,
+    "a": 4432.8,
+    "gap_s": 1804.798561,
+    "why": [
+     "끝난 뒤 1804.8초(30.1분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46812384889,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T04:47:43.798Z",
+    "S_next": "2026-12-02T05:47:41.226Z",
+    "next_run_id": 46819693466,
+    "p": 120,
+    "dR": 694037,
+    "snap_sum": 160597,
+    "a": 4445.333333333333,
+    "gap_s": 1834.226822,
+    "why": [
+     "끝난 뒤 1834.2초(30.6분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46819693466,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T05:47:41.226Z",
+    "S_next": "2026-12-02T14:08:09.360Z",
+    "next_run_id": 46899046836,
+    "p": 62,
+    "dR": 497149,
+    "snap_sum": 160663,
+    "a": 5427.193548387097,
+    "gap_s": 28704.360933,
+    "why": [
+     "끝난 뒤 28704.4초(478.4분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47006148852,
+    "day": "2026-12-03",
+    "S_i": "2026-12-03T00:47:38.054Z",
+    "S_next": "2026-12-03T01:47:36.236Z",
+    "next_run_id": 47014448875,
+    "p": 120,
+    "dR": 1139028,
+    "snap_sum": 160710,
+    "a": 8152.65,
+    "gap_s": 2081.236564,
+    "why": [
+     "끝난 뒤 2081.2초(34.7분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47030329146,
+    "day": "2026-12-03",
+    "S_i": "2026-12-03T03:47:39.737Z",
+    "S_next": "2026-12-03T16:49:36.324Z",
+    "next_run_id": 47155138270,
+    "p": 27,
+    "dR": 421713,
+    "snap_sum": 160797,
+    "a": 9663.555555555555,
+    "gap_s": 45952.324173,
+    "why": [
+     "끝난 뒤 45952.3초(765.9분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47261785329,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T03:47:48.139Z",
+    "S_next": "2026-12-04T09:16:46.822Z",
+    "next_run_id": 47304986280,
+    "p": 17,
+    "dR": 335621,
+    "snap_sum": 160929,
+    "a": 10276.0,
+    "gap_s": 18705.822653,
+    "why": [
+     "끝난 뒤 18705.8초(311.8분)에 다음 Size 줄: 30분 초과",
+     "p=17 < 20"
+    ]
+   },
+   {
+    "run_id": 47472528596,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T03:19:03.036Z",
+    "S_next": "2026-12-05T09:44:11.715Z",
+    "next_run_id": 47505739733,
+    "p": 35,
+    "dR": 829435,
+    "snap_sum": 161030,
+    "a": 19097.285714285714,
+    "gap_s": 21925.715634,
+    "why": [
+     "끝난 뒤 21925.7초(365.4분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47599998068,
+    "day": "2026-12-06",
+    "S_i": "2026-12-06T02:47:40.217Z",
+    "S_next": "2026-12-06T03:47:42.504Z",
+    "next_run_id": 47605006022,
+    "p": 120,
+    "dR": 1122690,
+    "snap_sum": 161090,
+    "a": 8013.333333333333,
+    "gap_s": 1876.504195,
+    "why": [
+     "끝난 뒤 1876.5초(31.3분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47605006022,
+    "day": "2026-12-06",
+    "S_i": "2026-12-06T03:47:42.504Z",
+    "S_next": "2026-12-06T09:25:59.582Z",
+    "next_run_id": 47633069559,
+    "p": 28,
+    "dR": 425382,
+    "snap_sum": 161093,
+    "a": 9438.892857142857,
+    "gap_s": 19172.582804,
+    "why": [
+     "끝난 뒤 19172.6초(319.5분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47744789727,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T03:47:49.497Z",
+    "S_next": "2026-12-07T08:55:05.985Z",
+    "next_run_id": 47784766092,
+    "p": 20,
+    "dR": 700293,
+    "snap_sum": 161272,
+    "a": 26951.05,
+    "gap_s": 17592.9855,
+    "why": [
+     "끝난 뒤 17593.0초(293.2분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47973647048,
+    "day": "2026-12-08",
+    "S_i": "2026-12-08T02:47:43.007Z",
+    "S_next": "2026-12-08T08:32:14.702Z",
+    "next_run_id": 48020469881,
+    "p": 120,
+    "dR": 1223175,
+    "snap_sum": 161328,
+    "a": 8848.725,
+    "gap_s": 18627.702661,
+    "why": [
+     "끝난 뒤 18627.7초(310.5분)에 다음 Size 줄: 30분 초과"
+    ]
+   }
+  ],
+  "stage2_excluded_backup": [],
+  "stage3_excluded_L_day": [
+   {
+    "run_id": 46797696285,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T02:47:42.757Z",
+    "S_next": "2026-12-02T03:47:48.055Z",
+    "next_run_id": 46805147547,
+    "p": 120,
+    "dR": 713754,
+    "snap_sum": 160306,
+    "a": 4612.066666666667,
+    "gap_s": 1704.055216,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47456894667,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T00:47:36.166Z",
+    "S_next": "2026-12-05T01:18:50.522Z",
+    "next_run_id": 47460480345,
+    "p": 120,
+    "dR": 1207795,
+    "snap_sum": 160962,
+    "a": 8723.608333333334,
+    "gap_s": 23.522762,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47460480345,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T01:18:50.522Z",
+    "S_next": "2026-12-05T02:19:00.730Z",
+    "next_run_id": 47466749408,
+    "p": 120,
+    "dR": 1207709,
+    "snap_sum": 160991,
+    "a": 8722.65,
+    "gap_s": 1677.730239,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47466749408,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T02:19:00.730Z",
+    "S_next": "2026-12-05T03:19:03.036Z",
+    "next_run_id": 47472528596,
+    "p": 120,
+    "dR": 1207606,
+    "snap_sum": 161023,
+    "a": 8721.525,
+    "gap_s": 1628.036659,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47723346885,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T00:35:10.267Z",
+    "S_next": "2026-12-07T00:47:41.361Z",
+    "next_run_id": 47724729554,
+    "p": 33,
+    "dR": 312672,
+    "snap_sum": 0,
+    "a": 9474.90909090909,
+    "gap_s": 387.361962,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47724729554,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T00:47:41.361Z",
+    "S_next": "2026-12-07T01:47:34.755Z",
+    "next_run_id": 47731289102,
+    "p": 120,
+    "dR": 1213704,
+    "snap_sum": 161150,
+    "a": 8771.283333333333,
+    "gap_s": 1726.75521,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47731289102,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T01:47:34.755Z",
+    "S_next": "2026-12-07T02:47:44.363Z",
+    "next_run_id": 47737959448,
+    "p": 120,
+    "dR": 988291,
+    "snap_sum": 161250,
+    "a": 6892.008333333333,
+    "gap_s": 1675.36301,
+    "why": "백업 미완료 날(R0<330,000)"
+   },
+   {
+    "run_id": 47737959448,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T02:47:44.363Z",
+    "S_next": "2026-12-07T03:47:49.497Z",
+    "next_run_id": 47744789727,
+    "p": 120,
+    "dR": 1205161,
+    "snap_sum": 161268,
+    "a": 8699.108333333334,
+    "gap_s": 1502.497659,
+    "why": "백업 미완료 날(R0<330,000)"
+   }
+  ],
+  "stage3_used": [
+   {
+    "run_id": 47014448875,
+    "day": "2026-12-03",
+    "S_i": "2026-12-03T01:47:36.236Z",
+    "S_next": "2026-12-03T02:47:44.561Z",
+    "next_run_id": 47022515994,
+    "p": 120,
+    "dR": 1210075,
+    "snap_sum": 160747,
+    "a": 8744.4,
+    "gap_s": 1503.561418,
+    "why": null
+   },
+   {
+    "run_id": 47022515994,
+    "day": "2026-12-03",
+    "S_i": "2026-12-03T02:47:44.561Z",
+    "S_next": "2026-12-03T03:47:39.737Z",
+    "next_run_id": 47030329146,
+    "p": 120,
+    "dR": 1203636,
+    "snap_sum": 160783,
+    "a": 8690.441666666668,
+    "gap_s": 1513.737138,
+    "why": null
+   },
+   {
+    "run_id": 47238638706,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T00:47:58.615Z",
+    "S_next": "2026-12-04T01:47:39.640Z",
+    "next_run_id": 47246437266,
+    "p": 120,
+    "dR": 1202734,
+    "snap_sum": 160826,
+    "a": 8682.566666666668,
+    "gap_s": 1344.64097,
+    "why": null
+   },
+   {
+    "run_id": 47246437266,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T01:47:39.640Z",
+    "S_next": "2026-12-04T02:47:45.400Z",
+    "next_run_id": 47254292065,
+    "p": 120,
+    "dR": 1204362,
+    "snap_sum": 160871,
+    "a": 8695.758333333333,
+    "gap_s": 1512.400187,
+    "why": null
+   },
+   {
+    "run_id": 47254292065,
+    "day": "2026-12-04",
+    "S_i": "2026-12-04T02:47:45.400Z",
+    "S_next": "2026-12-04T03:47:48.139Z",
+    "next_run_id": 47261785329,
+    "p": 120,
+    "dR": 1208094,
+    "snap_sum": 160922,
+    "a": 8726.433333333332,
+    "gap_s": 1564.139271,
+    "why": null
+   },
+   {
+    "run_id": 47589625945,
+    "day": "2026-12-06",
+    "S_i": "2026-12-06T00:47:30.270Z",
+    "S_next": "2026-12-06T01:47:29.784Z",
+    "next_run_id": 47594869545,
+    "p": 120,
+    "dR": 1207097,
+    "snap_sum": 161047,
+    "a": 8717.083333333334,
+    "gap_s": 1676.784952,
+    "why": null
+   },
+   {
+    "run_id": 47594869545,
+    "day": "2026-12-06",
+    "S_i": "2026-12-06T01:47:29.784Z",
+    "S_next": "2026-12-06T02:47:40.217Z",
+    "next_run_id": 47599998068,
+    "p": 120,
+    "dR": 1215689,
+    "snap_sum": 161073,
+    "a": 8788.466666666667,
+    "gap_s": 1711.217891,
+    "why": null
+   },
+   {
+    "run_id": 47956891023,
+    "day": "2026-12-08",
+    "S_i": "2026-12-08T00:47:29.884Z",
+    "S_next": "2026-12-08T01:47:39.297Z",
+    "next_run_id": 47965492227,
+    "p": 120,
+    "dR": 1212189,
+    "snap_sum": 161290,
+    "a": 8757.491666666667,
+    "gap_s": 1734.29762,
+    "why": null
+   },
+   {
+    "run_id": 47965492227,
+    "day": "2026-12-08",
+    "S_i": "2026-12-08T01:47:39.297Z",
+    "S_next": "2026-12-08T02:47:43.007Z",
+    "next_run_id": 47973647048,
+    "p": 120,
+    "dR": 1224362,
+    "snap_sum": 161305,
+    "a": 8858.808333333332,
+    "gap_s": 1747.007487,
+    "why": null
+   }
+  ],
+  "L_day_intervals_already_excluded_at_stage1": [
+   {
+    "run_id": 46781846093,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T00:47:31.250Z",
+    "S_next": "2026-12-02T01:47:45.828Z",
+    "next_run_id": 46789995133,
+    "p": 120,
+    "dR": 689507,
+    "snap_sum": 159910,
+    "a": 4413.308333333333,
+    "gap_s": 1962.82818,
+    "why": [
+     "끝난 뒤 1962.8초(32.7분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46789995133,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T01:47:45.828Z",
+    "S_next": "2026-12-02T02:47:42.757Z",
+    "next_run_id": 46797696285,
+    "p": 120,
+    "dR": 675349,
+    "snap_sum": 160159,
+    "a": 4293.25,
+    "gap_s": 2047.757414,
+    "why": [
+     "끝난 뒤 2047.8초(34.1분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46805147547,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T03:47:48.055Z",
+    "S_next": "2026-12-02T04:47:43.798Z",
+    "next_run_id": 46812384889,
+    "p": 120,
+    "dR": 692383,
+    "snap_sum": 160447,
+    "a": 4432.8,
+    "gap_s": 1804.798561,
+    "why": [
+     "끝난 뒤 1804.8초(30.1분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46812384889,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T04:47:43.798Z",
+    "S_next": "2026-12-02T05:47:41.226Z",
+    "next_run_id": 46819693466,
+    "p": 120,
+    "dR": 694037,
+    "snap_sum": 160597,
+    "a": 4445.333333333333,
+    "gap_s": 1834.226822,
+    "why": [
+     "끝난 뒤 1834.2초(30.6분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 46819693466,
+    "day": "2026-12-02",
+    "S_i": "2026-12-02T05:47:41.226Z",
+    "S_next": "2026-12-02T14:08:09.360Z",
+    "next_run_id": 46899046836,
+    "p": 62,
+    "dR": 497149,
+    "snap_sum": 160663,
+    "a": 5427.193548387097,
+    "gap_s": 28704.360933,
+    "why": [
+     "끝난 뒤 28704.4초(478.4분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47472528596,
+    "day": "2026-12-05",
+    "S_i": "2026-12-05T03:19:03.036Z",
+    "S_next": "2026-12-05T09:44:11.715Z",
+    "next_run_id": 47505739733,
+    "p": 35,
+    "dR": 829435,
+    "snap_sum": 161030,
+    "a": 19097.285714285714,
+    "gap_s": 21925.715634,
+    "why": [
+     "끝난 뒤 21925.7초(365.4분)에 다음 Size 줄: 30분 초과"
+    ]
+   },
+   {
+    "run_id": 47744789727,
+    "day": "2026-12-07",
+    "S_i": "2026-12-07T03:47:49.497Z",
+    "S_next": "2026-12-07T08:55:05.985Z",
+    "next_run_id": 47784766092,
+    "p": 20,
+    "dR": 700293,
+    "snap_sum": 161272,
+    "a": 26951.05,
+    "gap_s": 17592.9855,
+    "why": [
+     "끝난 뒤 17593.0초(293.2분)에 다음 Size 줄: 30분 초과"
+    ]
+   }
+  ]
+ },
+ "rule_ambiguities": [
+  {
+   "id": 1,
+   "rule": "'(S_i,S_next) 사이에 시작한 다른 실행 가운데 쪽을 받은 것이 없다'",
+   "reading": "다른 실행의 Size 줄 시각이 (S_i,S_next) 안에 드는지(실행 하나는 한 점, p>=1인 실행만)",
+   "alternatives": "collect job started_at, run created_at (S_next를 낳은 실행은 뺌)",
+   "same_result": true,
+   "note": "S_next를 낳은 실행까지 세면 모든 구간이 빠지므로 규칙의 뜻이 아니라고 보고 돌리지 않았다"
+  },
+  {
+   "id": 2,
+   "rule": "'같은 UTC 날의 다음 Size 줄'",
+   "reading": "다음 Size 줄이 다른 UTC 날이면 S_next 없음",
+   "alternatives": "날 구분 없이 다음 Size 줄",
+   "same_result": true
+  },
+  {
+   "id": 3,
+   "rule": "'30분 이내'",
+   "reading": "S_next - 끝난 시각 <= 1800초, 끝난 시각은 manifest completed_at(초 단위)",
+   "alternatives": "1800초 미만",
+   "same_result": true,
+   "note": "규칙 읽기와 무관하게 30분 바로 위에 있는 구간이 있다(12-02 03:47 실행 1804.8초). 규칙 밖 what-if로 한도를 1,900초로 넓히면 12-06 02:47 구간(1876.5초)이 들어와 3단계 풀이 10개가 되어 ERROR가 RAISE(8,900)로 바뀐다. 3단계 ERROR는 이 문턱에 민감하다.",
+   "what_if": [
+    {
+     "gap_limit_s": 1900,
+     "brief": {
+      "stage1": {
+       "n_pool": 20,
+       "days": [
+        "2026-12-04",
+        "2026-12-08"
+       ],
+       "widened": true,
+       "n_used": 15,
+       "A": 9474.90909090909,
+       "M": 8722.65,
+       "verdict": "RAISE",
+       "value": 9500
+      },
+      "stage2": {
+       "n_pool": 20,
+       "days": [
+        "2026-12-04",
+        "2026-12-08"
+       ],
+       "widened": true,
+       "n_used": 15,
+       "A": 9474.90909090909,
+       "M": 8722.65,
+       "verdict": "RAISE",
+       "value": 9500
+      },
+      "stage3": {
+       "n_pool": 10,
+       "days": [
+        "2026-12-02",
+        "2026-12-08"
+       ],
+       "widened": true,
+       "n_used": 10,
+       "A": 8858.808333333332,
+       "M": 8721.758333333333,
+       "verdict": "RAISE",
+       "value": 8900
+      },
+      "V2_stage3": {
+       "days_range": [
+        "2026-12-02",
+        "2026-12-08"
+       ],
+       "Nmax": 161328,
+       "verdict": "RAISE",
+       "value": 170000
+      },
+      "V3": "RAISE",
+      "L": [
+       "2026-12-02",
+       "2026-12-05",
+       "2026-12-07"
+      ],
+      "O": [
+       "2026-12-02",
+       "2026-12-05",
+       "2026-12-07"
+      ]
+     },
+     "added_to_stage1": [
+      46805147547,
+      46812384889,
+      47599998068
+     ],
+     "added_to_stage3": [
+      47599998068
+     ],
+     "V3": "RAISE"
+    },
+    {
+     "gap_limit_s": 2100,
+     "brief": {
+      "stage1": {
+       "n_pool": 23,
+       "days": [
+        "2026-12-04",
+        "2026-12-08"
+       ],
+       "widened": true,
+       "n_used": 15,
+       "A": 9474.90909090909,
+       "M": 8722.65,
+       "verdict": "RAISE",
+       "value": 9500
+      },
+      "stage2": {
+       "n_pool": 23,
+       "days": [
+        "2026-12-04",
+        "2026-12-08"
+       ],
+       "widened": true,
+       "n_used": 15,
+       "A": 9474.90909090909,
+       "M": 8722.65,
+       "verdict": "RAISE",
+       "value": 9500
+      },
+      "stage3": {
+       "n_pool": 11,
+       "days": [
+        "2026-12-02",
+        "2026-12-08"
+       ],
+       "widened": true,
+       "n_used": 11,
+       "A": 8858.808333333332,
+       "M": 8717.083333333334,
+       "verdict": "RAISE",
+       "value": 8900
+      },
+      "V2_stage3": {
+       "days_range": [
+        "2026-12-02",
+        "2026-12-08"
+       ],
+       "Nmax": 161328,
+       "verdict": "RAISE",
+       "value": 170000
+      },
+      "V3": "RAISE",
+      "L": [
+       "2026-12-02",
+       "2026-12-05",
+       "2026-12-07"
+      ],
+      "O": [
+       "2026-12-02",
+       "2026-12-05",
+       "2026-12-07"
+      ]
+     },
+     "added_to_stage1": [
+      46781846093,
+      46789995133,
+      46805147547,
+      46812384889,
+      47006148852,
+      47599998068
+     ],
+     "added_to_stage3": [
+      47006148852,
+      47599998068
+     ],
+     "V3": "RAISE"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "rule": "'끝난 시각보다 뒤에 처음 나오는 Size 줄'",
+   "reading": "엄격히 뒤(>)",
+   "alternatives": "이상(>=)",
+   "same_result": true
+  },
+  {
+   "id": 5,
+   "rule": "'시작 시각은 줄의 시각에서 T ms를 뺀 값'",
+   "reading": "구간 판정에 시작 시각 사용",
+   "alternatives": "줄의 시각(끝난 시각) 사용",
+   "same_result": true,
+   "note": "다시 쓴 스냅숏 줄(N=10)이 드는 구간 수: 0 (포함·제외 어느 쪽이어도 같음)"
+  },
+  {
+   "id": 6,
+   "rule": "'중앙값'(짝수 개일 때)",
+   "reading": "가운데 두 값의 평균",
+   "alternatives": "아래쪽 값, 위쪽 값",
+   "same_result": true,
+   "note": "1·2단계 M만 8,722.65~8,723.61로 움직이고 판정(RAISE 9,500)은 같다. 3단계는 9개(홀수)라 영향 없음"
+  },
+  {
+   "id": 7,
+   "rule": "V2 'V1이 쓴 날들'",
+   "reading": "V1 창의 날 범위 전체(ERROR이면 이레 전체)",
+   "alternatives": "값으로 쓰인 구간이 있는 날만, 마지막 사흘만",
+   "same_result": true,
+   "note": "날 범위 표기만 달라지고 Nmax=161,328, RAISE, 170,000은 같다"
+  },
+  {
+   "id": 8,
+   "rule": "R0 '쪽이 0인 실행의 줄도 센다'",
+   "reading": "모든 Size 줄",
+   "alternatives": "p>=1 실행의 줄만",
+   "same_result": true
+  },
+  {
+   "id": 9,
+   "rule": "2단계 창 겹침 경계",
+   "reading": "S_i < 창 끝 이고 S_next > 창 시작",
+   "alternatives": "맞닿아도 겹침",
+   "same_result": true,
+   "note": "이번 자료에서는 창과 겹친 구간이 없다(2단계 제외 0개)"
+  },
+  {
+   "id": 10,
+   "rule": "실행의 '날'",
+   "reading": "Size 줄의 UTC 날",
+   "alternatives": "created_at의 UTC 날",
+   "same_result": true
+  },
+  {
+   "id": 11,
+   "rule": "ERROR일 때 A_2",
+   "reading": "2단계 V1이 쓴 5일 창(14개)의 최댓값 = 7일 풀(17개)의 최댓값",
+   "alternatives": "7일 풀 전체",
+   "same_result": true,
+   "note": "둘 다 9,474.9 (12-07 00:35 실행 47723346885)"
+  },
+  {
+   "id": 12,
+   "rule": "V3 '판정에는 3단계 값을 쓴다'",
+   "reading": "3단계 V1 = ERROR, O ⊆ L 이므로 BACKUP",
+   "alternatives": "1·2단계 V1(RAISE 9,500)을 쓰면 V3=RAISE",
+   "same_result": false,
+   "note": "규칙이 3단계를 쓰라고 적어 모호하지는 않지만, 읽는 단계에 따라 결과가 갈린다"
+  }
+ ],
+ "sensitivity": [
+  {
+   "key": "same_day",
+   "value": false,
+   "meaning": "다음 Size 줄이 다른 UTC 날이어도 S_next로 쓰기(규칙은 '같은 UTC 날'이라고 적음)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "within",
+   "value": "lt",
+   "meaning": "'30분 이내'를 1800초 미만으로 읽기(기본은 1800초 이하)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "next_cmp",
+   "value": "ge",
+   "meaning": "'끝난 시각보다 뒤'를 이상(>=)으로 읽기(기본은 초과)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "other_start",
+   "value": "job_start",
+   "meaning": "'사이에 시작한 다른 실행'을 collect job started_at 으로 읽기(기본은 그 실행의 Size 줄 시각)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "other_start",
+   "value": "created",
+   "meaning": "'사이에 시작한 다른 실행'을 실행 created_at 으로 읽기",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "snap_time",
+   "value": "line",
+   "meaning": "스냅숏 위치를 줄의 시각(끝난 시각)으로 읽기(기본은 줄 시각에서 T ms를 뺀 시작 시각)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "median",
+   "value": "low",
+   "meaning": "짝수 개일 때 중앙값을 아래쪽 값으로 읽기(기본은 두 값의 평균)",
+   "same_result": false,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [
+    {
+     "path": "/stage1/M",
+     "base": 8723.129166666666,
+     "alt": 8722.65
+    },
+    {
+     "path": "/stage2/M",
+     "base": 8723.129166666666,
+     "alt": 8722.65
+    }
+   ],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "median",
+   "value": "high",
+   "meaning": "짝수 개일 때 중앙값을 위쪽 값으로 읽기",
+   "same_result": false,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [
+    {
+     "path": "/stage1/M",
+     "base": 8723.129166666666,
+     "alt": 8723.608333333334
+    },
+    {
+     "path": "/stage2/M",
+     "base": 8723.129166666666,
+     "alt": 8723.608333333334
+    }
+   ],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "nmax_days",
+   "value": "with_intervals",
+   "meaning": "Nmax 날을 '값으로 쓰인 구간이 있는 날'로만 좁혀 읽기(기본은 V1이 쓴 날 범위 전체)",
+   "same_result": false,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [
+    {
+     "path": "/V2_stage3/days_range[0]",
+     "base": "2026-12-02",
+     "alt": "2026-12-03"
+    }
+   ],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "r0_source",
+   "value": "p1",
+   "meaning": "R0를 쪽 받은 실행의 Size 줄에서만 잡기(규칙은 쪽 0인 실행도 센다고 적음)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "nmax_days",
+   "value": "last3",
+   "meaning": "Nmax 날을 마지막 사흘(12-06~12-08)로 읽기",
+   "same_result": false,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [
+    {
+     "path": "/V2_stage3/days_range[0]",
+     "base": "2026-12-02",
+     "alt": "2026-12-06"
+    }
+   ],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "window",
+   "value": "closed",
+   "meaning": "백업 창 겹침에서 경계가 맞닿는 것도 겹침으로 읽기",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  },
+  {
+   "key": "day_of_run",
+   "value": "created",
+   "meaning": "실행의 날을 created_at 의 UTC 날로 읽기(기본은 Size 줄의 UTC 날)",
+   "same_result": true,
+   "verdicts_same_ignoring_M_and_day_labels": true,
+   "brief_differences": [],
+   "intervals_whose_used_flags_changed": [],
+   "intervals_whose_a_changed": [],
+   "days_whose_R0_or_pages_changed": []
+  }
+ ],
+ "control_a": {
+  "target_run_id": 47014448875,
+  "target_day": "2026-12-03",
+  "target_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47014448875/143940295344.log",
+  "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/a/c11/logs/47014448875/143940295344.log",
+  "broken_line_number": 199,
+  "diff_vs_original": {
+   "exit": 1,
+   "hunk_headers": [
+    "199c199"
+   ],
+   "hunk_count": 1,
+   "changed_line_count_lt_gt": 2,
+   "diff_head": [
+    "< 2026-12-03T02:08:47.4082933Z {\"url\": \"https://www.jalan.net/yad317073/\", \"status\": \"done\", \"reason\": null, \"providerCooldownSeconds\": 0, \"accepted\": 1, \"records\": 26998}",
+    "> 2026-12-03T02:08:47.4082933Z {\"url\": \"https://www.jalan.net/yad317073/\", \"statuX\": \"done\", \"reason\": null, \"providerCooldownSeconds\": 0, \"accepted\": 1, \"records\": 26998}"
+   ]
+  },
+  "p_before": 120,
+  "p_after": 119,
+  "a_before": 8744.4,
+  "a_after": 8817.882352941177,
+  "a_expected_after": 8817.882352941177,
+  "a_delta": 73.48235294117694,
+  "target_field_changes": [
+   {
+    "path": "/a",
+    "before": 8744.4,
+    "after": 8817.882352941177
+   },
+   {
+    "path": "/counts/done",
+    "before": 118,
+    "after": 117
+   },
+   {
+    "path": "/p",
+    "before": 120,
+    "after": 119
+   }
+  ],
+  "other_intervals_all_identical": true,
+  "other_intervals_changes": [],
+  "n_intervals_compared": 30,
+  "day_pages_sum_before": 387,
+  "day_pages_sum_after": 386,
+  "other_days_pages_sum_identical": true,
+  "brief_before": {
+   "stage1": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage2": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage3": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V2_stage3": {
+    "days_range": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "Nmax": 161328,
+    "verdict": "RAISE",
+    "value": 170000
+   },
+   "V3": "BACKUP",
+   "L": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "O": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ]
+  },
+  "brief_after": {
+   "stage1": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage2": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage3": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V2_stage3": {
+    "days_range": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "Nmax": 161328,
+    "verdict": "RAISE",
+    "value": 170000
+   },
+   "V3": "BACKUP",
+   "L": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "O": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ]
+  }
+ },
+ "control_a_second_target_A_interval": {
+  "target_run_id": 47965492227,
+  "target_day": "2026-12-08",
+  "target_log": "/tmp/claude-0/s/468063003109/scratchpad/c11/logs/47965492227/147138193618.log",
+  "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/a_Aint/c11/logs/47965492227/147138193618.log",
+  "broken_line_number": 199,
+  "diff_vs_original": {
+   "exit": 1,
+   "hunk_headers": [
+    "199c199"
+   ],
+   "hunk_count": 1,
+   "changed_line_count_lt_gt": 2,
+   "diff_head": [
+    "< 2026-12-08T02:06:51.9906432Z {\"url\": \"https://www.jalan.net/yad322780/\", \"status\": \"done\", \"reason\": null, \"providerCooldownSeconds\": 0, \"accepted\": 1, \"records\": 27020}",
+    "> 2026-12-08T02:06:51.9906432Z {\"url\": \"https://www.jalan.net/yad322780/\", \"statuX\": \"done\", \"reason\": null, \"providerCooldownSeconds\": 0, \"accepted\": 1, \"records\": 27020}"
+   ]
+  },
+  "p_before": 120,
+  "p_after": 119,
+  "a_before": 8858.808333333332,
+  "a_after": 8933.252100840336,
+  "a_expected_after": 8933.252100840336,
+  "a_delta": 74.44376750700394,
+  "target_field_changes": [
+   {
+    "path": "/a",
+    "before": 8858.808333333332,
+    "after": 8933.252100840336
+   },
+   {
+    "path": "/counts/done",
+    "before": 120,
+    "after": 119
+   },
+   {
+    "path": "/p",
+    "before": 120,
+    "after": 119
+   }
+  ],
+  "other_intervals_all_identical": true,
+  "other_intervals_changes": [],
+  "n_intervals_compared": 30,
+  "day_pages_sum_before": 360,
+  "day_pages_sum_after": 359,
+  "other_days_pages_sum_identical": true,
+  "brief_before": {
+   "stage1": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage2": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage3": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V2_stage3": {
+    "days_range": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "Nmax": 161328,
+    "verdict": "RAISE",
+    "value": 170000
+   },
+   "V3": "BACKUP",
+   "L": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "O": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ]
+  },
+  "brief_after": {
+   "stage1": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage2": {
+    "n_pool": 17,
+    "days": [
+     "2026-12-04",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 14,
+    "A": 9474.90909090909,
+    "M": 8723.129166666666,
+    "verdict": "RAISE",
+    "value": 9500
+   },
+   "stage3": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8933.252100840336,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V2_stage3": {
+    "days_range": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "Nmax": 161328,
+    "verdict": "RAISE",
+    "value": 170000
+   },
+   "V3": "BACKUP",
+   "L": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "O": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ]
+  }
+ },
+ "control_b": [
+  {
+   "day": "2026-12-02",
+   "run_id": 46781846093,
+   "original_R0": 232828,
+   "new_R0": 340000,
+   "edited_line_number": 186,
+   "diff_vs_original": {
+    "exit": 1,
+    "hunk_headers": [
+     "186c186"
+    ],
+    "hunk_count": 1,
+    "changed_line_count_lt_gt": 2,
+    "diff_head": [
+     "< 2026-12-02T00:47:31.2504022Z reason=today 0 rows written, 232828 read; writes allow 459 pages, reads 630, cap 120",
+     "> 2026-12-02T00:47:31.2504022Z reason=today 0 rows written, 340000 read; writes allow 459 pages, reads 630, cap 120"
+    ]
+   },
+   "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/b_2026-12-02_340000/c11/logs/46781846093/143121777315.log",
+   "R0_after": 340000,
+   "in_L_before": true,
+   "in_L_after": false,
+   "L_before": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "L_after": [
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "stage1_used_intervals_day_before": 1,
+   "stage1_used_intervals_day_after": 1,
+   "stage3_used_intervals_day_before": 0,
+   "stage3_used_intervals_day_after": 1,
+   "other_days_unchanged": true,
+   "brief_before": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "brief_after": {
+    "n_pool": 10,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 10,
+    "A": 8858.808333333332,
+    "M": 8721.758333333333,
+    "verdict": "RAISE",
+    "value": 8900
+   },
+   "V3_after": "RAISE"
+  },
+  {
+   "day": "2026-12-02",
+   "run_id": 46781846093,
+   "original_R0": 232828,
+   "new_R0": 320000,
+   "edited_line_number": 186,
+   "diff_vs_original": {
+    "exit": 1,
+    "hunk_headers": [
+     "186c186"
+    ],
+    "hunk_count": 1,
+    "changed_line_count_lt_gt": 2,
+    "diff_head": [
+     "< 2026-12-02T00:47:31.2504022Z reason=today 0 rows written, 232828 read; writes allow 459 pages, reads 630, cap 120",
+     "> 2026-12-02T00:47:31.2504022Z reason=today 0 rows written, 320000 read; writes allow 459 pages, reads 630, cap 120"
+    ]
+   },
+   "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/b_2026-12-02_320000/c11/logs/46781846093/143121777315.log",
+   "R0_after": 320000,
+   "in_L_before": true,
+   "in_L_after": true,
+   "L_before": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "L_after": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "stage1_used_intervals_day_before": 1,
+   "stage1_used_intervals_day_after": 1,
+   "stage3_used_intervals_day_before": 0,
+   "stage3_used_intervals_day_after": 0,
+   "other_days_unchanged": true,
+   "brief_before": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "brief_after": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V3_after": "BACKUP"
+  },
+  {
+   "day": "2026-12-04",
+   "run_id": 47238638706,
+   "original_R0": 358918,
+   "new_R0": 340000,
+   "edited_line_number": 187,
+   "diff_vs_original": {
+    "exit": 1,
+    "hunk_headers": [
+     "187c187"
+    ],
+    "hunk_count": 1,
+    "changed_line_count_lt_gt": 2,
+    "diff_head": [
+     "< 2026-12-04T00:47:58.6152034Z reason=today 0 rows written, 358918 read; writes allow 459 pages, reads 610, cap 120",
+     "> 2026-12-04T00:47:58.6152034Z reason=today 0 rows written, 340000 read; writes allow 459 pages, reads 610, cap 120"
+    ]
+   },
+   "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/b_2026-12-04_340000/c11/logs/47238638706/144724207308.log",
+   "R0_after": 340000,
+   "in_L_before": false,
+   "in_L_after": false,
+   "L_before": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "L_after": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "stage1_used_intervals_day_before": 3,
+   "stage1_used_intervals_day_after": 3,
+   "stage3_used_intervals_day_before": 3,
+   "stage3_used_intervals_day_after": 3,
+   "other_days_unchanged": true,
+   "brief_before": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "brief_after": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8744.4,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V3_after": "BACKUP"
+  },
+  {
+   "day": "2026-12-04",
+   "run_id": 47238638706,
+   "original_R0": 358918,
+   "new_R0": 320000,
+   "edited_line_number": 187,
+   "diff_vs_original": {
+    "exit": 1,
+    "hunk_headers": [
+     "187c187"
+    ],
+    "hunk_count": 1,
+    "changed_line_count_lt_gt": 2,
+    "diff_head": [
+     "< 2026-12-04T00:47:58.6152034Z reason=today 0 rows written, 358918 read; writes allow 459 pages, reads 610, cap 120",
+     "> 2026-12-04T00:47:58.6152034Z reason=today 0 rows written, 320000 read; writes allow 459 pages, reads 610, cap 120"
+    ]
+   },
+   "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/b_2026-12-04_320000/c11/logs/47238638706/144724207308.log",
+   "R0_after": 320000,
+   "in_L_before": false,
+   "in_L_after": true,
+   "L_before": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "L_after": [
+    "2026-12-02",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "stage1_used_intervals_day_before": 3,
+   "stage1_used_intervals_day_after": 3,
+   "stage3_used_intervals_day_before": 3,
+   "stage3_used_intervals_day_after": 0,
+   "other_days_unchanged": true,
+   "brief_before": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "brief_after": {
+    "n_pool": 6,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 6,
+    "A": 8858.808333333332,
+    "M": 8750.945833333333,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V3_after": "BACKUP"
+  },
+  {
+   "day": "2026-12-06",
+   "run_id": 47589625945,
+   "original_R0": 359354,
+   "new_R0": 340000,
+   "edited_line_number": 187,
+   "diff_vs_original": {
+    "exit": 1,
+    "hunk_headers": [
+     "187c187"
+    ],
+    "hunk_count": 1,
+    "changed_line_count_lt_gt": 2,
+    "diff_head": [
+     "< 2026-12-06T00:47:30.2707621Z reason=today 0 rows written, 359354 read; writes allow 459 pages, reads 610, cap 120",
+     "> 2026-12-06T00:47:30.2707621Z reason=today 0 rows written, 340000 read; writes allow 459 pages, reads 610, cap 120"
+    ]
+   },
+   "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/b_2026-12-06_340000/c11/logs/47589625945/145892689358.log",
+   "R0_after": 340000,
+   "in_L_before": false,
+   "in_L_after": false,
+   "L_before": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "L_after": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "stage1_used_intervals_day_before": 2,
+   "stage1_used_intervals_day_after": 2,
+   "stage3_used_intervals_day_before": 2,
+   "stage3_used_intervals_day_after": 2,
+   "other_days_unchanged": true,
+   "brief_before": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "brief_after": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8878.366666666667,
+    "M": 8744.4,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V3_after": "BACKUP"
+  },
+  {
+   "day": "2026-12-06",
+   "run_id": 47589625945,
+   "original_R0": 359354,
+   "new_R0": 320000,
+   "edited_line_number": 187,
+   "diff_vs_original": {
+    "exit": 1,
+    "hunk_headers": [
+     "187c187"
+    ],
+    "hunk_count": 1,
+    "changed_line_count_lt_gt": 2,
+    "diff_head": [
+     "< 2026-12-06T00:47:30.2707621Z reason=today 0 rows written, 359354 read; writes allow 459 pages, reads 610, cap 120",
+     "> 2026-12-06T00:47:30.2707621Z reason=today 0 rows written, 320000 read; writes allow 459 pages, reads 610, cap 120"
+    ]
+   },
+   "copy_log": "/tmp/claude-0/s/468063003109/scratchpad/recount-c11/ctrl/b_2026-12-06_320000/c11/logs/47589625945/145892689358.log",
+   "R0_after": 320000,
+   "in_L_before": false,
+   "in_L_after": true,
+   "L_before": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-07"
+   ],
+   "L_after": [
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07"
+   ],
+   "stage1_used_intervals_day_before": 2,
+   "stage1_used_intervals_day_after": 2,
+   "stage3_used_intervals_day_before": 2,
+   "stage3_used_intervals_day_after": 0,
+   "other_days_unchanged": true,
+   "brief_before": {
+    "n_pool": 9,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 9,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "brief_after": {
+    "n_pool": 7,
+    "days": [
+     "2026-12-02",
+     "2026-12-08"
+    ],
+    "widened": true,
+    "n_used": 7,
+    "A": 8858.808333333332,
+    "M": 8726.433333333332,
+    "verdict": "ERROR",
+    "value": null
+   },
+   "V3_after": "BACKUP"
+  }
+ ]
+}

@@ -24,21 +24,23 @@ export const BUDGET=Object.freeze({
                        // (compare-progress.mjs; the run's last queue read wrote them until C07 plan 2).
                        // Each run re-reads today's usage, so a high value only shortens the run the
                        // write share stops; a low one lets that run pass 85%.
- readsPerPage:6100,    // 2026-11-23 (C07R, docs/C07R-20261123.md): the account's reads between two "Size the
-                       // run" lines of the collect.yml runs of 11-20..11-22, less the snapshot builds in
-                       // between, were at most 6,065.9 rows a page (run 44846126076, 120 pages: 885,044 -
-                       // 157,136 = 727,908 rows; median of the 10 intervals 5,898.4). The one interval that
-                       // held the 00:13Z backup (8,652.6) is left out (the C07R 2nd-stage rule). With 4,600 a day's last
-                       // run passed 85% (11-17: 4,357,258 read, 87.1%). 4,600 was measured on a
-                       // production-size D1 on 2026-10-18 (3,481 + 525 + 582); since then the Jalan bath
-                       // claim (docs/C07-20261019.md) reads more as details are completed. Measure again
-                       // after that query is fixed and lower the value by the rules written then.
- snapshotReads:169000, // 2026-12-02 (C10): raised from 168,000 by the V2 rule of docs/C07R-20261123.md
-                       // (`Nmax * 1.05 <= 168,000` keeps it, else `ceil(Nmax * 1.05 / 1000) * 1000`).
-                       // The snapshot build of run 46805147547, job 143207967687 (collect.yml, finished
-                       // 2026-12-02T04:17Z) read 160,447 rows (26,912 hotels, 204 queries): 160,447 * 1.05 =
-                       // 168,469.35 > 168,000, so 169,000. The builds read 155,113-157,293 rows on
-                       // 11-16..11-22 and 158,738 on 11-26 (C07R), growing about 250-360 rows a day.
+ readsPerPage:8900,    // 2026-12-08 (C11, docs/C11-20261208.md): the account's reads between two "Size the
+                       // run" lines of the collect.yml runs of 12-03..12-08, less the snapshot builds in
+                       // between, were at most 8,858.8 rows a page (run 47965492227, 120 pages, 12-08 01:47Z;
+                       // median of the 9 intervals 8,726.4, all within 8,683..8,859). 6,100 (11-23, C07R, from
+                       // 11-20..11-22: at most 6,065.9) left each 120-page run about 43% short (12-05: 1,207,795 rows
+                       // for 120 pages). The rule of C11 (days with the 00:13Z backup unfinished left out) kept 9
+                       // intervals of the 10 it wants, so its verdict was ERROR; the parent session judged the 9
+                       // enough and took their maximum (12-08T15:3xZ). The 33-page run of 12-07 (9,474.9, a run
+                       // that ended early) is not the basis. The Worker code (lib, app) has not changed since 11-25
+                       // (#334): why a page reads about 50% more than on 11-26 is not found. The 9 intervals rise
+                       // about 20 rows a page a day, so measure again by the V1 rule of docs/C07R-20261123.md.
+ snapshotReads:170000, // 2026-12-08 (C11): raised from 169,000 by the V2 rule of docs/C07R-20261123.md
+                       // (`Nmax * 1.05 <= 169,000` keeps it, else `ceil(Nmax * 1.05 / 1000) * 1000`).
+                       // The snapshot build of run 47973647048 (collect.yml, started 2026-12-08T03:17Z) read
+                       // 161,328 rows: 161,328 * 1.05 = 169,394.4 > 169,000, so 170,000. The builds read
+                       // 160,447 on 12-02 (C10, run 46805147547) and 155,113-157,293 on 11-16..11-22, growing
+                       // about 250 rows a day: Nmax above 161,904 needs the next rise.
  runReads:100          // 2026-10-20 (C07 plan 2): a run's own preparation and readback (9 + 14 rows on
                        // the 10-18 D1) and, in its snapshot deploy, the counter and sequence read and the
                        // stored count (4 + 10 rows, docs/evidence/c07-20261019/progress-normal.json). The run-end queue

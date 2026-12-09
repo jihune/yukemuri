@@ -1,0 +1,28 @@
+{
+ "measuredAt": "2026-12-08T15:33:28.798Z",
+ "node": "v22.23.5",
+ "tables": {
+  "hotels": 12271,
+  "crawl_jobs": 15418,
+  "visitor_favorites": 1
+ },
+ "prepareCallsAfterGrowth": 1,
+ "limitMs": 5,
+ "maintenanceLimitMs": 10,
+ "results": [
+  {
+   "key": "exportJobs",
+   "label": "catalog-export crawl_jobs 한 쪽(1,000행)",
+   "method": "GET",
+   "path": "/api/catalog-export?table=crawl_jobs&limit=1000",
+   "status": 200,
+   "coldMs": 5.45,
+   "warmMs": 4.308,
+   "warmP95Ms": 8.121,
+   "coldDbMs": 5.85,
+   "coldMaxMs": 7.21,
+   "maintenance": true
+  }
+ ],
+ "note": "JavaScript CPU (user+system) of the route handler in Node, minus CPU spent inside the node:sqlite D1 stand-in. cold = median (and max) of 9 first requests in new processes; warm = median (and p95) of 200 requests after 200 warm-up requests. Isolate start, script parse and workerd overhead are not included."
+}
